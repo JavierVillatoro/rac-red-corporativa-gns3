@@ -1,0 +1,13 @@
+# HQ-SRV-STO2 - Fase 3.6. Pegar en Edit config del nodo (/etc/network/interfaces) y reiniciar el nodo.
+# VLAN 70: IPv4 fija .11, pasarela .1 (VRRP). IPv6 fija ::11 (ULA); la pasarela llega por RA de los dos DIST.
+auto eth0
+iface eth0 inet static
+	address 10.1.70.11
+	netmask 255.255.255.0
+	gateway 10.1.70.1
+iface eth0 inet6 static
+	address fdce:f6ae:a8d8:1070::11
+	netmask 64
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/disable_ipv6
+	pre-up echo 1 > /proc/sys/net/ipv6/conf/eth0/accept_ra
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/autoconf

@@ -1,0 +1,13 @@
+# HQ-SRV-CPU1 - Fase 3.6. Pegar en Edit config del nodo (/etc/network/interfaces) y reiniciar el nodo.
+# VLAN 80: IPv4 fija .10, pasarela .1 (VRRP). IPv6 fija ::10 (ULA); la pasarela llega por RA de los dos DIST.
+auto eth0
+iface eth0 inet static
+	address 10.1.80.10
+	netmask 255.255.255.0
+	gateway 10.1.80.1
+iface eth0 inet6 static
+	address fdce:f6ae:a8d8:1080::10
+	netmask 64
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/disable_ipv6
+	pre-up echo 1 > /proc/sys/net/ipv6/conf/eth0/accept_ra
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/autoconf

@@ -91,7 +91,7 @@ Registro de cada decisión tomada durante la configuración: **qué** se decidi�
 
 | Decisión | Motivo | Alternativas descartadas |
 |---|---|---|
-| DHCP y RA solo en las VLAN 10-60 (usuarios e invitados) | Las VLAN 70, 80 y 99 tienen direcciones fijas: un servidor DHCP allí sería un servicio innecesario que puede fallar o ser atacado | DHCP en todas las VLAN |
+| DHCP y RA solo en las VLAN 10-60 (usuarios e invitados) | Las VLAN 70, 80 y 99 tienen direcciones fijas: un servidor DHCP allí sería un servicio innecesario que puede fallar o ser atacado. *(En el paso 3.6 se activó el RA en las VLAN 70, 80 y 99 para dar la pasarela IPv6 a los servidores; DHCP sigue sin haber)* | DHCP en todas las VLAN |
 | DHCPv4 entrega como pasarela la `.1` (VRRP), no la `.2` o `.3` del DIST que responde | El equipo se beneficia de VRRP le haya dado la dirección quien se la haya dado | Entregar la dirección propia de cada DIST |
 | Rangos sin solape: DIST1 `.100–.174` y DIST2 `.175–.250` (75 + 75 por VLAN) | Nunca dan la misma IP a dos equipos. Aunque caiga un DIST, quedan 75 direcciones por VLAN, más que los puestos del mayor departamento (Investigación, 60) | Un único servidor con todo el rango |
 | `authoritative=no` en los servidores DHCP | Un servidor autoritario responde NAK a las peticiones de IP que no conoce; con dos servidores, al renovar una IP del otro DIST, el equipo la perdería | Autoritario (el valor por defecto) |
@@ -120,13 +120,44 @@ Registro de cada decisión tomada durante la configuración: **qué** se decidi�
 - HQ-PC-GUEST: `10.1.60.250` y **solo GUA**, sin ULA, como se diseñó.
 - Desde HQ-PC-INV: ping a HQ-PC-CUR en IPv4 y en IPv6 (TTL 63: un router en medio, el DIST); ping a la loopback de HQ-BORDER1 en IPv4 y en IPv6 (TTL 61); traceroute `10.1.10.2` (DIST1) → `10.1.255.49` (CORE1) → `10.1.255.33` (FW2) → `10.1.254.1` (BORDER1).
 
+### Paso 3.6: zona de servidores
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| Servidores en parejas repartidas entre los dos switches: STO1 y CPU1 en SW-HQ-SRV1, STO2 y CPU2 en SW-HQ-SRV2 | Si cae un switch o un servidor, su pareja sigue dando servicio | Los dos de cada tipo en el mismo switch (punto único de fallo) |
+| Cada switch de servidores con dos troncales (a DIST1 y a DIST2) con las VLAN 70, 80 y 99, RSTP con prioridad 61440 y puertos de servidor como *edge* | Mismo esquema que los switches de acceso: redundancia sin bucles y los switches nunca son raíz | Un solo uplink por switch |
+| Primero RSTP en los OVS y después ether6/ether7 en el bridge de los DIST | Un OVS sin RSTP descarta los BPDU: los DIST no se verían a través de él, nadie bloquearía y habría tormenta de broadcast | Otro orden |
+| Direcciones fijas: `.10` y `.11` en IPv4 y `::10` y `::11` en ULA; pasarela IPv4 `.1` (VRRP) | La dirección de un servidor no debe cambiar. Rango de fijas `.4–.99` y servicios desde `::10`, según el plan de direcciones | DHCP con reservas |
+| Pasarela IPv6 aprendida por RA de los dos DIST, con `accept_ra=1` y `autoconf=0` en el servidor | En IPv6 no hay VRRP: una pasarela fija (la dirección de un DIST) se perdería al caer ese DIST. Con `autoconf=0` el servidor no crea direcciones por SLAAC y conserva solo la fija | Ruta por defecto estática hacia un DIST |
+| Prefijo ULA anunciado (`advertise=yes`) en las VLAN 70, 80 y 99 | **Cambio respecto al paso 3.4:** RouterOS no envía RA si la interfaz no tiene ningún prefijo que anunciar (comprobado con `/tool sniffer`: ningún RA con `advertise=no`) | RA sin prefijos (no funciona en RouterOS) |
+| HQ-MON, HQ-GRAFANA y HQ-RADIUS sin configurar | Están por decidir en la fase 6; sus puertos ya están en la VLAN 99 | — |
+
+**Ficheros:** `SW-HQ-SRV1/08_vlan_rstp.sh` y `SW-HQ-SRV2/08_vlan_rstp.sh` (se pegan en la consola), `HQ-DIST1/08_servidores.rsc` y `HQ-DIST2/08_servidores.rsc` (con `push_config.py 08`), y `HQ-SRVs/09_<servidor>.interfaces` (en *Edit config*).
+
+**Pruebas del paso 3.6 (08/12/2026):**
+- SW-HQ-SRV1 (`ovs-appctl rstp/show`): raíz con prioridad 4096 (`0x1000`) y la MAC de DIST1; puerto raíz `eth0` (a DIST1). En HQ-DIST2, `ether6` (a SW-HQ-SRV1) es `alternate-port` y no reenvía: el bucle se corta en DIST2, como en los switches de acceso.
+- HQ-SRV-STO1 → `10.1.70.1` (pasarela VRRP, TTL 64) y → HQ-SRV-CPU2 `10.1.80.11` (otra VLAN y otro switch, TTL 63). HQ-PC-INV → `10.1.70.10` (TTL 63).
+- Fallo encontrado: con `advertise=no` el servidor no tenía ruta IPv6 por defecto (solo `fdce:f6ae:a8d8:1070::/64`), así que no respondía a otras VLAN. Tras anunciar el prefijo: dos rutas `default via fe80::` (una por DIST), ninguna dirección SLAAC y ping IPv6 de HQ-PC-INV a `fdce:f6ae:a8d8:1070::10` correcto.
+
 ## Pruebas generales y pendientes
 
 - **Persistencia comprobada (17/11/2026):** tras cerrar y reabrir GNS3, HQ-DIST1 conservaba sus direcciones y sus 6 vecinos OSPF. La configuración se guarda en el disco de cada nodo.
 - **Pendiente:** HQ-MON (Prometheus) no arranca (en rojo) y provoca un aviso de uBridge al iniciar el proyecto. Se revisará en la fase 6 (falta `prometheus.yml` o la imagen Docker).
 - **Pendiente (seguridad):** los puertos libres de los OVS (sin `tag` ni `trunks`) aceptan todas las VLAN. Aquí no tienen cable; en una red real se desactivarían.
 - Añadido `*.gns3.backup` al `.gitignore` (copia que crea GNS3 al guardar).
-- **Pendiente (paso 3.5):** prueba de fallo completa: un PC haciendo ping continuo mientras se apaga HQ-DIST1 en GNS3, para contar los segundos perdidos (VRRP, RSTP y OSPF). Al parar un nodo en GNS3 el puerto del vecino no se cae, así que es posible que OSPF tarde hasta 40 s (*dead-interval*) en retirar las rutas del DIST caído; en ese caso se probará BFD (`03_bfd_opcional.rsc`).
-- **Pendiente (paso 3.5):** configurar los switches de servidores SW-HQ-SRV1/2 (VLAN 70 y 80) y meter ether6/ether7 en el bridge de los DIST.
+- **Prueba de fallo completa (08/12/2026):** HQ-DIST1 parado en GNS3 (Stop) con tres pings continuos (uno por segundo) a las loopbacks de HQ-BORDER1:
+
+  | Equipo | Pasarela | Destino | Perdidos | Corte |
+  |---|---|---|---|---|
+  | HQ-PC-INV (VLAN 10) | DIST1 | `10.1.254.1` | 16 de 54 | ~16 s |
+  | HQ-PC-COM (VLAN 20) | DIST1 | `fdce:f6ae:a8d8:10fe::1` | 18 seguidos + 2 más tarde (20 de 53) | ~18 s |
+  | HQ-PC-CUR (VLAN 40) | DIST2 | `10.1.254.1` | 5 de 53 | ~5 s |
+
+  - La red se recupera sola en los tres casos. Con DIST1 parado: DIST2 en `RM` en las 9 VLAN (prioridad 100, sigue siendo la suya), DIST2 raíz de RSTP (`root-bridge: yes`, 3 puertos designados) y HQ-CORE1 con una sola ruta a `10.1.10.0/24`, por DIST2 (sin `+`).
+  - HQ-PC-CUR pierde 5 s aunque su pasarela no cae: RSTP tenía bloqueado el enlace directo SW-HQ-ACC2 → DIST2 (`alternate`), así que su tráfico iba por ACC2 → DIST1 → DIST2. Los ~5 s son lo que tarda RSTP en desbloquearlo (3 BPDUs perdidos de 2 s). Ese coste lo pagan todas las VLAN.
+  - VLAN 10: a los ~5 s de RSTP se suman los ~3 s de VRRP; el resto hasta 16 s no se ha medido por protocolo (no se guardaron los registros). No se llegó a los 40 s del *dead-interval* de OSPF: probablemente el reparto ECMP devolvía este ping por DIST2, pero otras conexiones sí podrían esperar 40 s.
+  - IPv6: sin VRRP, el equipo tiene que detectar que DIST1 no responde (NUD) antes de usar DIST2; por eso tarda algo más. El corte posterior de 2 s coincide aproximadamente con la caducidad del RA de DIST1 (30 s); es una hipótesis.
+  - **Conclusión:** la alta disponibilidad funciona, pero 16–18 s es mejorable. Pendiente: activar BFD (`03_bfd_opcional.rsc`) y repetir la prueba; si el corte baja, el tiempo era de OSPF, y si no, de RSTP. No se midió la vuelta de DIST1 (*preemption*).
+- **Pendiente (paso 3.7):** DHCP centralizado con *relay* (recomendado por el profesor): dos servidores DHCP dedicados (HQ-DHCP1 en SW-HQ-SRV1 y HQ-DHCP2 en SW-HQ-SRV2) y los DIST como *relay*, en lugar del DHCP de los DIST. Falta elegir el software: en los contenedores de GNS3 lo instalado con `apk add` no persiste.
 - **Pendiente (fase 4):** salida a Internet (NAT en los bordes y ruta por defecto por OSPF) y firewall: hoy HQ-PC-GUEST alcanza los equipos internos porque los DIST enrutan entre todas las VLAN.
 - **Pendiente (fase 4):** Alpine (busybox) no procesa la opción RDNSS del RA; el DNS les llega por DHCPv4. Valorar si hace falta.

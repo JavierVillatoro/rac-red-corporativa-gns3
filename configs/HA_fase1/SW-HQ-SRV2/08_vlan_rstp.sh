@@ -1,0 +1,8 @@
+# SW-HQ-SRV2 (Open vSwitch) - Fase 3.6. Pegar en la consola del nodo (bash) ANTES del 08 de los DIST.
+# eth0 -> HQ-DIST1 ether7, eth1 -> HQ-DIST2 ether7 (troncales) | eth2 STO2, eth3 CPU2, eth4 RADIUS (acceso)
+ovs-vsctl set bridge br0 rstp_enable=true other_config:rstp-priority=61440
+ovs-vsctl set port eth0 trunks=70,80,99
+ovs-vsctl set port eth1 trunks=70,80,99
+ovs-vsctl set port eth2 tag=70 other_config:rstp-port-admin-edge=true
+ovs-vsctl set port eth3 tag=80 other_config:rstp-port-admin-edge=true
+ovs-vsctl set port eth4 tag=99 other_config:rstp-port-admin-edge=true

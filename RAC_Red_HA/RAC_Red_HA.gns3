@@ -10,7 +10,7 @@
     "scene_height": 2300,
     "scene_width": 7400,
     "show_grid": false,
-    "show_interface_labels": false,
+    "show_interface_labels": true,
     "show_layers": false,
     "snap_to_grid": false,
     "supplier": null,
@@ -22,8 +22,8 @@
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"1404\" height=\"256\"><rect width=\"1404\" height=\"256\" fill=\"#f4f4f4\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#7f7f7f\" /></svg>",
-                "x": -1786,
-                "y": -1067,
+                "x": -1773,
+                "y": -1060,
                 "z": 0
             },
             {
@@ -39,10 +39,10 @@
                 "drawing_id": "bdffc754-282c-5d4f-851b-15f197e8a3d3",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg height=\"1755\" width=\"3307\"><rect fill=\"#eaf1fb\" fill-opacity=\"1.0\" height=\"1755\" stroke=\"#1f497d\" stroke-width=\"2\" width=\"3307\" /></svg>",
-                "x": -3577,
-                "y": -689,
-                "z": 0
+                "svg": "<svg width=\"3553\" height=\"1912\"><rect width=\"3553\" height=\"1912\" fill=\"#aaffff\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#ff5500\" /></svg>",
+                "x": -3615,
+                "y": -879,
+                "z": -1
             },
             {
                 "drawing_id": "70d8d48e-f03c-5c31-bf8a-386d328eac80",
@@ -93,18 +93,18 @@
                 "drawing_id": "18836511-51f7-51db-befc-298db188559b",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg height=\"1350\" width=\"1350\"><rect fill=\"#fdf0e6\" fill-opacity=\"1.0\" height=\"1350\" stroke=\"#a65a1e\" stroke-width=\"2\" width=\"1350\" /></svg>",
-                "x": 2227,
-                "y": -689,
+                "svg": "<svg width=\"1350\" height=\"1350\"><rect width=\"1350\" height=\"1350\" fill=\"#fdf0e6\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#a65a1e\" /></svg>",
+                "x": 1557,
+                "y": -1076,
                 "z": 0
             },
             {
                 "drawing_id": "c6f46b68-1aff-5940-a5c3-8aaf93df5873",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg height=\"22\" width=\"398\"><text fill=\"#000000\" fill-opacity=\"1.0\" font-family=\"TypeWriter\" font-size=\"14.0\" font-weight=\"bold\" x=\"0\" y=\"14\">SUCURSAL B2 - 10 puestos - solo IPv4</text></svg>",
-                "x": 2242,
-                "y": 621,
+                "svg": "<svg width=\"378\" height=\"31\"><text font-family=\"TypeWriter\" font-size=\"14.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">SUCURSAL B2 - 10 puestos - solo IPv4</text></svg>",
+                "x": 1572,
+                "y": 233,
                 "z": 2
             },
             {
@@ -165,9 +165,9 @@
                 "drawing_id": "21a9e4c6-6172-5973-b8f3-f584d8e0ead7",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg width=\"195\" height=\"27\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">OBSERVABILIDAD Y AAA</text></svg>",
-                "x": -1251,
-                "y": 540,
+                "svg": "<svg width=\"194\" height=\"26\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">OBSERVABILIDAD Y AAA</text></svg>",
+                "x": -1262,
+                "y": 529,
                 "z": 2
             },
             {
@@ -363,37 +363,46 @@
                 "drawing_id": "cf49b211-fd95-50b8-81da-cbcc9b4663a2",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg height=\"17\" width=\"134\"><text fill=\"#000000\" fill-opacity=\"1.0\" font-family=\"TypeWriter\" font-size=\"9.0\" font-weight=\"normal\" x=\"0\" y=\"9\">V10 Investig. (6)</text></svg>",
-                "x": 2475,
-                "y": 464,
+                "svg": "<svg width=\"102\" height=\"22\"><text font-family=\"TypeWriter\" font-size=\"9.0\" fill=\"#000000\" fill-opacity=\"1.0\">V10 Investig. (6)</text></svg>",
+                "x": 1805,
+                "y": 76,
                 "z": 2
             },
             {
                 "drawing_id": "42511024-f42a-5a6b-ba90-db201d01670b",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg height=\"17\" width=\"114\"><text fill=\"#000000\" fill-opacity=\"1.0\" font-family=\"TypeWriter\" font-size=\"9.0\" font-weight=\"normal\" x=\"0\" y=\"9\">V40 Cursos (4)</text></svg>",
-                "x": 2754,
-                "y": 464,
+                "svg": "<svg width=\"90\" height=\"22\"><text font-family=\"TypeWriter\" font-size=\"9.0\" fill=\"#000000\" fill-opacity=\"1.0\">V40 Cursos (4)</text></svg>",
+                "x": 2084,
+                "y": 76,
                 "z": 2
             },
             {
                 "drawing_id": "d06b0759-a12d-5993-8caf-a1aa75793495",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg height=\"17\" width=\"107\"><text fill=\"#000000\" fill-opacity=\"1.0\" font-family=\"TypeWriter\" font-size=\"9.0\" font-weight=\"normal\" x=\"0\" y=\"9\">V60 Invitados</text></svg>",
-                "x": 3027,
-                "y": 464,
+                "svg": "<svg width=\"83\" height=\"22\"><text font-family=\"TypeWriter\" font-size=\"9.0\" fill=\"#000000\" fill-opacity=\"1.0\">V60 Invitados</text></svg>",
+                "x": 2357,
+                "y": 76,
                 "z": 2
             },
             {
                 "drawing_id": "7f4e5367-612a-5dd6-b384-df8f4de049c3",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg height=\"17\" width=\"161\"><text fill=\"#000000\" fill-opacity=\"1.0\" font-family=\"TypeWriter\" font-size=\"9.0\" font-weight=\"normal\" x=\"0\" y=\"9\">Wi-Fi corp./invitados</text></svg>",
-                "x": 3272,
-                "y": 464,
+                "svg": "<svg width=\"118\" height=\"22\"><text font-family=\"TypeWriter\" font-size=\"9.0\" fill=\"#000000\" fill-opacity=\"1.0\">Wi-Fi corp./invitados</text></svg>",
+                "x": 2602,
+                "y": 76,
                 "z": 2
+            },
+            {
+                "drawing_id": "df1887ab-cdac-49a5-bb57-887ece930661",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"1500\" height=\"628\"><rect width=\"1500\" height=\"628\" fill=\"#ffff7f\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#ff5500\" /></svg>",
+                "x": -1829,
+                "y": 264,
+                "z": 0
             }
         ],
         "links": [
@@ -619,8 +628,11 @@
                     {
                         "adapter_number": 4,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "4/0"
+                            "text": "4/0",
+                            "x": 69,
+                            "y": 36
                         },
                         "node_id": "789eb0dd-bf65-52ab-bc9f-71af5b5e4037",
                         "port_number": 0
@@ -628,8 +640,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": -9,
+                            "y": 23
                         },
                         "node_id": "5a651cea-e3c1-570b-8ecd-67014c51a588",
                         "port_number": 0
@@ -649,8 +664,11 @@
                     {
                         "adapter_number": 4,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "4/0"
+                            "text": "4/0",
+                            "x": 69,
+                            "y": 36
                         },
                         "node_id": "12c69b76-d36b-5415-9ae9-853cc5e98bc3",
                         "port_number": 0
@@ -658,8 +676,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": -9,
+                            "y": 23
                         },
                         "node_id": "8aa8da81-ad21-5bc5-ba7e-f6ae1fae4cda",
                         "port_number": 0
@@ -1519,8 +1540,11 @@
                     {
                         "adapter_number": 3,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "3/0"
+                            "text": "3/0",
+                            "x": 30,
+                            "y": 69
                         },
                         "node_id": "f43c2a95-38f6-56c0-a078-b78255e10456",
                         "port_number": 0
@@ -1528,8 +1552,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": 32,
+                            "y": -10
                         },
                         "node_id": "886ee4c6-cbad-5e4a-a5ba-90aeba8e9b4f",
                         "port_number": 0
@@ -1639,8 +1666,11 @@
                     {
                         "adapter_number": 4,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "4/0"
+                            "text": "4/0",
+                            "x": 54,
+                            "y": 61
                         },
                         "node_id": "bdf257b7-4bb9-5152-8a41-97aca45defe9",
                         "port_number": 0
@@ -1648,8 +1678,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": 8,
+                            "y": -2
                         },
                         "node_id": "e8653e68-37dc-57de-8679-bc6c154a8a5e",
                         "port_number": 0
@@ -2269,8 +2302,11 @@
                     {
                         "adapter_number": 1,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "1/0"
+                            "text": "1/0",
+                            "x": 70,
+                            "y": 30
                         },
                         "node_id": "5a651cea-e3c1-570b-8ecd-67014c51a588",
                         "port_number": 0
@@ -2278,8 +2314,11 @@
                     {
                         "adapter_number": 1,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "1/0"
+                            "text": "1/0",
+                            "x": -10,
+                            "y": 30
                         },
                         "node_id": "8aa8da81-ad21-5bc5-ba7e-f6ae1fae4cda",
                         "port_number": 0
@@ -2299,8 +2338,11 @@
                     {
                         "adapter_number": 2,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "2/0"
+                            "text": "2/0",
+                            "x": 30,
+                            "y": 70
                         },
                         "node_id": "5a651cea-e3c1-570b-8ecd-67014c51a588",
                         "port_number": 0
@@ -2308,8 +2350,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": 30,
+                            "y": -10
                         },
                         "node_id": "d797647c-24bf-5cf0-a60c-2c056b62979e",
                         "port_number": 0
@@ -2329,8 +2374,11 @@
                     {
                         "adapter_number": 2,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "2/0"
+                            "text": "2/0",
+                            "x": -3,
+                            "y": 51
                         },
                         "node_id": "8aa8da81-ad21-5bc5-ba7e-f6ae1fae4cda",
                         "port_number": 0
@@ -2338,8 +2386,11 @@
                     {
                         "adapter_number": 1,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "1/0"
+                            "text": "1/0",
+                            "x": 63,
+                            "y": 8
                         },
                         "node_id": "d797647c-24bf-5cf0-a60c-2c056b62979e",
                         "port_number": 0
@@ -2359,8 +2410,11 @@
                     {
                         "adapter_number": 3,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "3/0"
+                            "text": "3/0",
+                            "x": 63,
+                            "y": 51
                         },
                         "node_id": "5a651cea-e3c1-570b-8ecd-67014c51a588",
                         "port_number": 0
@@ -2368,8 +2422,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": -3,
+                            "y": 8
                         },
                         "node_id": "f8748542-02d8-5197-8c4f-4015213c4348",
                         "port_number": 0
@@ -2389,8 +2446,11 @@
                     {
                         "adapter_number": 3,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "3/0"
+                            "text": "3/0",
+                            "x": 30,
+                            "y": 70
                         },
                         "node_id": "8aa8da81-ad21-5bc5-ba7e-f6ae1fae4cda",
                         "port_number": 0
@@ -2398,8 +2458,11 @@
                     {
                         "adapter_number": 1,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "1/0"
+                            "text": "1/0",
+                            "x": 30,
+                            "y": -10
                         },
                         "node_id": "f8748542-02d8-5197-8c4f-4015213c4348",
                         "port_number": 0
@@ -2419,8 +2482,11 @@
                     {
                         "adapter_number": 2,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "2/0"
+                            "text": "2/0",
+                            "x": 14,
+                            "y": 66
                         },
                         "node_id": "d797647c-24bf-5cf0-a60c-2c056b62979e",
                         "port_number": 0
@@ -2428,8 +2494,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": 48,
+                            "y": -7
                         },
                         "node_id": "ed64ffd8-24cb-553e-8631-1a0e44cfdf4e",
                         "port_number": 0
@@ -2449,8 +2518,11 @@
                     {
                         "adapter_number": 3,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "3/0"
+                            "text": "3/0",
+                            "x": 46,
+                            "y": 66
                         },
                         "node_id": "d797647c-24bf-5cf0-a60c-2c056b62979e",
                         "port_number": 0
@@ -2458,8 +2530,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": 16,
+                            "y": -7
                         },
                         "node_id": "29b7aa98-593d-5d7c-b447-5c6621ba1141",
                         "port_number": 0
@@ -2479,8 +2554,11 @@
                     {
                         "adapter_number": 2,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "2/0"
+                            "text": "2/0",
+                            "x": 14,
+                            "y": 66
                         },
                         "node_id": "f8748542-02d8-5197-8c4f-4015213c4348",
                         "port_number": 0
@@ -2488,8 +2566,11 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": 48,
+                            "y": -7
                         },
                         "node_id": "32a29672-3488-54a4-979a-c3b86c7c95fb",
                         "port_number": 0
@@ -2509,8 +2590,11 @@
                     {
                         "adapter_number": 3,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "3/0"
+                            "text": "3/0",
+                            "x": 46,
+                            "y": 66
                         },
                         "node_id": "f8748542-02d8-5197-8c4f-4015213c4348",
                         "port_number": 0
@@ -2518,10 +2602,85 @@
                     {
                         "adapter_number": 0,
                         "label": {
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
-                            "text": "0/0"
+                            "text": "0/0",
+                            "x": 16,
+                            "y": -7
                         },
                         "node_id": "cbf6082a-6450-5c49-8fa3-2fb42767ec83",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "ba61a4b6-6e84-46e0-bae7-d3a60fd32b0f",
+                "link_style": {
+                    "color": "#000000",
+                    "type": 1,
+                    "width": 2
+                },
+                "nodes": [
+                    {
+                        "adapter_number": 6,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth6",
+                            "x": 65,
+                            "y": 49
+                        },
+                        "node_id": "ee979c18-3100-57fb-89d8-b9e1c673846a",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth0",
+                            "x": -2,
+                            "y": 10
+                        },
+                        "node_id": "24ee8c9f-f4f7-4b79-8883-fbf6ceb30e7c",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "1df29963-3a4b-447a-83f0-ce16d46dbc97",
+                "link_style": {
+                    "color": "#000000",
+                    "type": 1,
+                    "width": 2
+                },
+                "nodes": [
+                    {
+                        "adapter_number": 5,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth5",
+                            "x": 63,
+                            "y": 52
+                        },
+                        "node_id": "4058c496-ac22-5a05-a5af-bca9507e27f8",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth0",
+                            "x": 0,
+                            "y": 7
+                        },
+                        "node_id": "98a7f362-ee39-4b4b-8b41-928745cbfd26",
                         "port_number": 0
                     }
                 ],
@@ -2734,7 +2893,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "1f62f67dab0873ee76ff87ad98e54c45253d70d04bf135a693f4ee31e2041dad",
+                    "container_id": "efefccc22f3042e316a3449d3131cea0894b122395cdaeff3854fca635ae3a01",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3057,7 +3216,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "d82da17304e3e1df8b5c26472805db5fc8b0d02d89096458042081873457686c",
+                    "container_id": "7da3ed97575383547dbb171aae132a75062d921ff53c132d7e5a789104ae7a83",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3100,7 +3259,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "a78f873ed8c7006a42eed11e80209e3b470074d7fb99a09220932bc1c86802a2",
+                    "container_id": "be5d6beb980151b56e15231ee5389dd50c5813494e71be5639849800a3fdca0d",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3423,7 +3582,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "9717496c4526c56d176688c72b6aef60c3c66d737511092d411f98b709cd76e8",
+                    "container_id": "8acb30f7e42c14f38c13185f9ee284b1263f74f346a82744bf83283c1a123b60",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3466,7 +3625,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "c1e89318fec8b15e83df4b7e72801d5254c203eddc2695deaf5212263c060ed9",
+                    "container_id": "49c1db3ca47305c9a0fcf2e087989427b60e9457bc12d76654935d40ae556ce0",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3509,7 +3668,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "d49af866bad0982db829e33e5782180f81496cbed08381d70293fe5641db6ce6",
+                    "container_id": "b4374967d8e28655a1545818885a2a781d05cf407c11a9fa7aee0cd0c6528bcf",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3552,7 +3711,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "92b7195f4a4f3cbe87d6932f2c4db2d69c3bbcf3f2c7c9e679b41294186a7981",
+                    "container_id": "97c5c0baaaac36fdceea91ab211787546b77b717e0462d8aaf04871143428057",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3595,7 +3754,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "7f405ec523289ff0e3e06c93af069d4ab4ceefc1eea92f4b32370cd3f3c81407",
+                    "container_id": "ed50ee5977b0441c64df1d00a5f2cfda66ca962ccbad0a9f4a9b8d8f61239ac0",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3638,7 +3797,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "7cfa529a0deb3b377e5e2d2b54d155023b6e984fe691a229d7ff6e3e21b714ce",
+                    "container_id": "01dfaf46b704416f43dc355fffc1029dc760d4943f6ba50b7620226987b615b0",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3681,7 +3840,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "cdd84b1abf94076fa30acba740a071c5d1160ebde1a26c89fbd4d8094fbe05aa",
+                    "container_id": "01f2fe99d32199a671e09845991b6bb0f17d5ff57bde432080567dace3a68cf9",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3724,7 +3883,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "555e5de806aceed60509d129f1978daed1a38ebf377254eb8d38fa3ef18ee749",
+                    "container_id": "1a35e918fee63a08d2a21fe3f3374ad7dbc108d2e3bd69ebe72c538b488420fe",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3767,7 +3926,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "534309f8981ea66285a2aa418eabbb220bcf6eb5b106f83202f1c69778e11fda",
+                    "container_id": "b8d7e91e6f7f18d545563235f35b5aedf282f04541284351ff470f9a5b68c806",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3810,7 +3969,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "64208d3fec796850f97e24f18c885f8e05c29aade3b2912b3270a489f00d3b0c",
+                    "container_id": "9ba2063ce6e900118dcccf8acc082aa3c9e7da6a1bcf98630dd46f63ab2ebb75",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3853,7 +4012,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "eb84c16a2d3783f5080de03f08a0271c1ca2daf40afce6b68ad1b19654ec9311",
+                    "container_id": "08119ed620aecb8f09f522de6bb7191a9cb368a4e156c9782edd5d2a914896d6",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3896,13 +4055,13 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "27e2afbff00bc539903d8e841bb8f6c41e796d60f475974f2fa4f355ab78c955",
-                    "environment": null,
-                    "extra_hosts": null,
+                    "container_id": "5388e0ac70f356ade8594147fb0b5402cdc9933d8bb54ec4fff23bef42bf5a89",
+                    "environment": "",
+                    "extra_hosts": "",
                     "extra_volumes": [],
                     "image": "alpine:latest",
                     "mac_address": "02:42:2b:47:d0:00",
-                    "start_command": null,
+                    "start_command": "-k --port=0 --log-dhcp --log-facility=- --dhcp-option=option:dns-server,8.8.8.8",
                     "usage": ""
                 },
                 "symbol": ":/symbols/server.svg",
@@ -3939,7 +4098,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "7622112dde2be9049d252a5819052b680faddc629d39442e3d6ac57951fb7ff8",
+                    "container_id": "132bb79f536a7146029f1a3a4d23b764b754cc455536c7b893818e7c44f9d568",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3982,7 +4141,7 @@
                     "console_http_path": "/",
                     "console_http_port": 9090,
                     "console_resolution": "1024x768",
-                    "container_id": "2bb4dfb8df5100b08a1700a714d5259dc6c558ca5e1a043e9586a8b6adb259be",
+                    "container_id": "069326933e86ab7230892d3a9d24d10afc20e2322afd7516fbc9ad7394528f4a",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4025,7 +4184,7 @@
                     "console_http_path": "/",
                     "console_http_port": 3000,
                     "console_resolution": "1024x768",
-                    "container_id": "1fc4cebf03e783cd08e789def582d124afd3592e02cc277ab84462efd65e6025",
+                    "container_id": "7abb779b8f5b885135a44c56554bc3c850b370e7f3d27ea6b2c6ca20ffdc39cd",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4068,7 +4227,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "fee778f6f7f37d4bb3c50e9839c5ae0464b0a1cc41f42c629dd12e65f418312f",
+                    "container_id": "9c1cf9702702fc599a27646ba65261c7ff087309b7b3dda857ab8eb651adbeb5",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4111,7 +4270,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "10a601bab4f2dea5283efe3c5289c17d7c189775d415c5731f2bc267b7aa0eff",
+                    "container_id": "e01001bdec4b6f17795cfec84b3a1eeea868ed3c2091d699c74be11a71a163a6",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4154,7 +4313,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "14c737671810861fb7929e08c69ae09f80356cc1c15b2f2eafba6bd40788961e",
+                    "container_id": "1abed72371fc0c2e40e037fa0eabbc1ffb0e315708c99f0b18df840850201215",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4337,7 +4496,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "a77c13b34e2d63fd30fe449d08b92c64f355f808a5eec27aafe3df629fb73e81",
+                    "container_id": "2211e6db8eda7dbf9562eb153499e977a85325b50474e1e71832aed6bdaba76d",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4380,7 +4539,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "a23c49668a6cf11df5a4c905a7ea5b3d61b4296b85abd5a1f8f74d21ef263b4b",
+                    "container_id": "2cab7dc22129485705551dbebe4540351ff5af6e909d25b24e63720229683b62",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4423,7 +4582,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "0d362f95bda3ec74feb0a8ab9c7f18ceb2f9e4ef2a0022f1fe01ed4cce5266ce",
+                    "container_id": "64a146297bd92f35b24f69e91afa1621e447518e53b43b961f2005a933b2286a",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4466,7 +4625,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "de47034b83ec20389e749ad8af0c6bb38e991250c64c3216a1fae246b9bf7314",
+                    "container_id": "66832c7b2117ff5be27ff8e1c47b88cd65e3cb8f8d465512cb012e6506e03423",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4509,7 +4668,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "a7003f68acbc881a913cffe77b051d78e800b5db76f892ea404de269de30385f",
+                    "container_id": "1cb52337cda3c1fb8c03d3908aa4fb2be061dd2b34cb79f6d78cb2490011f37e",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4552,7 +4711,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "715ea9660d289a5497f1b82b9a61d89a224a99e9ef2f08d9f1ce1d8e032146f9",
+                    "container_id": "2b36cca618da623619364885ff11f809fc94e0bd5a9fd150522024dd21ad62bc",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4595,7 +4754,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "2213ea677acb8a6e1021c01a7703b97ac96b55eb93919206c2186a5024c246f2",
+                    "container_id": "e233ecd2f5c3edc2eca3e892521f54223ab7d3084b926eb482d24691fddbace1",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4638,7 +4797,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "3d4db0a7da8845e0219f8b511fdddc42c709ea1f51aaff18ae92a6ba551ff586",
+                    "container_id": "667fb35a2689f001796f373322cd506cb85667ea1a871cd1285aaa8ec2ffa376",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4681,7 +4840,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "e1b16bd90655951c5ab1fea68c053f947c981b279803b91c47a7c4b77b073d57",
+                    "container_id": "0fbee3954073676f80f256b5f17d21550435fe8707ab2aa856874905c687e34f",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4763,8 +4922,8 @@
                 "symbol": ":/symbols/affinity/circle/red/router.svg",
                 "template_id": "08e94f84-bb59-4561-925c-0addbf390110",
                 "width": 60,
-                "x": 2632,
-                "y": -284,
+                "x": 1962,
+                "y": -671,
                 "z": 1
             },
             {
@@ -4833,8 +4992,8 @@
                 "symbol": ":/symbols/affinity/circle/red/router.svg",
                 "template_id": "08e94f84-bb59-4561-925c-0addbf390110",
                 "width": 60,
-                "x": 3172,
-                "y": -284,
+                "x": 2502,
+                "y": -671,
                 "z": 1
             },
             {
@@ -4864,7 +5023,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "ec477714f42c7cdd66764e99cef7dece8682e9f30ca99198f38b60a878042313",
+                    "container_id": "0f88bab5f91dff89eefef5d23eca1d1ea613ac7cafeca61e6190990b81d164f6",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4876,8 +5035,8 @@
                 "symbol": ":/symbols/affinity/square/green/switch.svg",
                 "template_id": "7b8dc427-05ac-4297-a1d5-71a8c349c12f",
                 "width": 60,
-                "x": 2632,
-                "y": 54,
+                "x": 1962,
+                "y": -333,
                 "z": 1
             },
             {
@@ -4907,7 +5066,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "c564991dbfe929d8bac8ec3ef85a5f44b9dd2106bc59c923adefa368f5dcdfdf",
+                    "container_id": "274c448a6e8462cf60ea67213e693902ad3a5727627db2b42e17abcc424566b2",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4919,8 +5078,8 @@
                 "symbol": ":/symbols/affinity/square/green/switch.svg",
                 "template_id": "7b8dc427-05ac-4297-a1d5-71a8c349c12f",
                 "width": 60,
-                "x": 3172,
-                "y": 54,
+                "x": 2502,
+                "y": -333,
                 "z": 1
             },
             {
@@ -4950,7 +5109,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "423c3fb35eb632ca40710ff8c5558ecd7e8e3bab5f5dfdeb5c671c24128130fd",
+                    "container_id": "bd404ed88a695782df7325c3507c407055b9fc4dff88a0fdceaaab17cb462a39",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4962,8 +5121,8 @@
                 "symbol": ":/symbols/computer.svg",
                 "template_id": "41f9c04c-4fe4-48b0-8dbc-a94037871668",
                 "width": 65,
-                "x": 2497,
-                "y": 364,
+                "x": 1827,
+                "y": -23,
                 "z": 1
             },
             {
@@ -4993,7 +5152,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "c1347288d41012fff53d1c136254b5ec481f1cbcf363001cc9e9caed4db1ddd3",
+                    "container_id": "2421f1f63075ef766ed3797a2f86fbfa35d492756c7a6505aaee16c542bc507f",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -5005,8 +5164,8 @@
                 "symbol": ":/symbols/computer.svg",
                 "template_id": "41f9c04c-4fe4-48b0-8dbc-a94037871668",
                 "width": 65,
-                "x": 2767,
-                "y": 364,
+                "x": 2097,
+                "y": -23,
                 "z": 1
             },
             {
@@ -5036,7 +5195,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "c0291f8dff30a4395c54c9961eb7bfeb5702aa762d5239fa8aa4fbbeaff87866",
+                    "container_id": "dfe2ca058f55c1d6e99d47a8d7c2755a43fe53f890a2a74901824b6fd9890d35",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -5048,8 +5207,8 @@
                 "symbol": ":/symbols/computer.svg",
                 "template_id": "41f9c04c-4fe4-48b0-8dbc-a94037871668",
                 "width": 65,
-                "x": 3037,
-                "y": 364,
+                "x": 2367,
+                "y": -23,
                 "z": 1
             },
             {
@@ -5079,7 +5238,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "af8ac0d95ad846060a4e5ed695af55c8c1d2e3b3377cce10220b25e447a0587d",
+                    "container_id": "964d1d6fd5c23c004c105ad3358a4a625e6e15510e9bd0241eb23d31dbd9a662",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -5091,8 +5250,94 @@
                 "symbol": ":/symbols/wireless_router.svg",
                 "template_id": "41f9c04c-4fe4-48b0-8dbc-a94037871668",
                 "width": 65,
-                "x": 3307,
-                "y": 364,
+                "x": 2637,
+                "y": -23,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5093,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 70,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "HQ-DHCP2",
+                    "x": -4,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "HQ-DHCP2",
+                "node_id": "98a7f362-ee39-4b4b-8b41-928745cbfd26",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 1,
+                    "aux": 5094,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "b0861744c35f6531fc4e028817e03f4d6ccb79da9ba29bab587a884145491f49",
+                    "environment": "",
+                    "extra_hosts": "",
+                    "extra_volumes": [],
+                    "image": "4km3/dnsmasq:2.90-r3-alpine-3.21",
+                    "mac_address": "02:42:a7:f3:62:00",
+                    "start_command": "-k --port=0 --log-dhcp --log-facility=- --dhcp-option=option:dns-server,8.8.8.8 --dhcp-range=set:v10,10.1.10.175,10.1.10.250,255.255.255.0,1h --dhcp-option=tag:v10,option:router,10.1.10.1 --dhcp-range=set:v20,10.1.20.175,10.1.20.250,255.255.255.0,1h --dhcp-option=tag:v20,option:router,10.1.20.1 --dhcp-range=set:v30,10.1.30.175,10.1.30.250,255.255.255.0,1h --dhcp-option=tag:v30,option:router,10.1.30.1 --dhcp-range=set:v40,10.1.40.175,10.1.40.250,255.255.255.0,1h --dhcp-option=tag:v40,option:router,10.1.40.1 --dhcp-range=set:v50,10.1.50.175,10.1.50.250,255.255.255.0,1h --dhcp-option=tag:v50,option:router,10.1.50.1 --dhcp-range=set:v60,10.1.60.175,10.1.60.250,255.255.255.0,1h --dhcp-option=tag:v60,option:router,10.1.60.1",
+                    "usage": ""
+                },
+                "symbol": ":/symbols/classic/server.svg",
+                "template_id": "fa315509-fd39-4ab8-8383-59ef04995d7d",
+                "width": 49,
+                "x": -433,
+                "y": 596,
+                "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5091,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 70,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "HQ-DHCP1",
+                    "x": -4,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "HQ-DHCP1",
+                "node_id": "24ee8c9f-f4f7-4b79-8883-fbf6ceb30e7c",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 1,
+                    "aux": 5092,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "c99753a366718b84174528420c7415fac268539abf1721c4a6378f71e4898aa5",
+                    "environment": "",
+                    "extra_hosts": "",
+                    "extra_volumes": [],
+                    "image": "4km3/dnsmasq:2.90-r3-alpine-3.21",
+                    "mac_address": "02:42:ee:8c:9f:00",
+                    "start_command": "-k --port=0 --log-dhcp --log-facility=- --dhcp-option=option:dns-server,8.8.8.8 --dhcp-range=set:v10,10.1.10.100,10.1.10.174,255.255.255.0,1h --dhcp-option=tag:v10,option:router,10.1.10.1 --dhcp-range=set:v20,10.1.20.100,10.1.20.174,255.255.255.0,1h --dhcp-option=tag:v20,option:router,10.1.20.1 --dhcp-range=set:v30,10.1.30.100,10.1.30.174,255.255.255.0,1h --dhcp-option=tag:v30,option:router,10.1.30.1 --dhcp-range=set:v40,10.1.40.100,10.1.40.174,255.255.255.0,1h --dhcp-option=tag:v40,option:router,10.1.40.1 --dhcp-range=set:v50,10.1.50.100,10.1.50.174,255.255.255.0,1h --dhcp-option=tag:v50,option:router,10.1.50.1 --dhcp-range=set:v60,10.1.60.100,10.1.60.174,255.255.255.0,1h --dhcp-option=tag:v60,option:router,10.1.60.1",
+                    "usage": ""
+                },
+                "symbol": ":/symbols/classic/server.svg",
+                "template_id": "fa315509-fd39-4ab8-8383-59ef04995d7d",
+                "width": 49,
+                "x": -1054,
+                "y": 650,
                 "z": 1
             }
         ]
@@ -5100,5 +5345,5 @@
     "type": "topology",
     "variables": null,
     "version": "2.2.61",
-    "zoom": 84
+    "zoom": 59
 }

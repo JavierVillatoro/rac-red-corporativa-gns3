@@ -1,0 +1,8 @@
+# HQ-DHCP2 - Fase 3.7. Imagen 4km3/dnsmasq (ENTRYPOINT = dnsmasq). Copiar SOLO la ultima linea en
+# GNS3 > Configure > Start command. Son los argumentos de dnsmasq:
+#   -k                      en primer plano (si dnsmasq termina, el contenedor se para)
+#   --port=0                sin servidor DNS, solo DHCP
+#   --log-dhcp --log-facility=-   registra cada peticion DHCP en la consola del nodo
+#   --dhcp-range=set:vXX,...      rango .175-.250 de la VLAN XX (mascara obligatoria: la red no es local, llega por relay), prestamo 1h
+#   --dhcp-option=tag:vXX,option:router,10.1.XX.1   pasarela VRRP de esa VLAN; DNS 8.8.8.8 para todas
+-k --port=0 --log-dhcp --log-facility=- --dhcp-option=option:dns-server,8.8.8.8 --dhcp-range=set:v10,10.1.10.175,10.1.10.250,255.255.255.0,1h --dhcp-option=tag:v10,option:router,10.1.10.1 --dhcp-range=set:v20,10.1.20.175,10.1.20.250,255.255.255.0,1h --dhcp-option=tag:v20,option:router,10.1.20.1 --dhcp-range=set:v30,10.1.30.175,10.1.30.250,255.255.255.0,1h --dhcp-option=tag:v30,option:router,10.1.30.1 --dhcp-range=set:v40,10.1.40.175,10.1.40.250,255.255.255.0,1h --dhcp-option=tag:v40,option:router,10.1.40.1 --dhcp-range=set:v50,10.1.50.175,10.1.50.250,255.255.255.0,1h --dhcp-option=tag:v50,option:router,10.1.50.1 --dhcp-range=set:v60,10.1.60.175,10.1.60.250,255.255.255.0,1h --dhcp-option=tag:v60,option:router,10.1.60.1

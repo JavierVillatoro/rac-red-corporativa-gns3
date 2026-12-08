@@ -139,6 +139,29 @@ Registro de cada decisión tomada durante la configuración: **qué** se decidi�
 - HQ-SRV-STO1 → `10.1.70.1` (pasarela VRRP, TTL 64) y → HQ-SRV-CPU2 `10.1.80.11` (otra VLAN y otro switch, TTL 63). HQ-PC-INV → `10.1.70.10` (TTL 63).
 - Fallo encontrado: con `advertise=no` el servidor no tenía ruta IPv6 por defecto (solo `fdce:f6ae:a8d8:1070::/64`), así que no respondía a otras VLAN. Tras anunciar el prefijo: dos rutas `default via fe80::` (una por DIST), ninguna dirección SLAAC y ping IPv6 de HQ-PC-INV a `fdce:f6ae:a8d8:1070::10` correcto.
 
+### Paso 3.7: DHCP centralizado con *relay*
+
+Recomendación del profesor tras la presentación de estado. Sustituye al DHCP de los DIST del paso 3.4.
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| Servidor DHCP central y los DIST como *relay* | Así se hace en una empresa: concesiones, rangos y reservas en un solo sitio, que podrá servir también a B1 y B2; los routers solo enrutan. El broadcast del equipo no atraviesa routers: el *relay* lo recoge en la VLAN y lo reenvía en unicast al servidor | DHCP en los DIST (paso 3.4) |
+| Dos servidores, HQ-DHCP1 (`10.1.70.20`, SW-HQ-SRV1) y HQ-DHCP2 (`10.1.70.21`, SW-HQ-SRV2), con los rangos repartidos (`.100–.174` y `.175–.250`) | Un único servidor sería un punto único de fallo. Rangos sin solape: nunca dan la misma IP, igual que en el paso 3.4 | Un solo servidor; dos servidores con el mismo rango |
+| dnsmasq (imagen `4km3/dnsmasq:2.90-r3-alpine-3.21` de Docker Hub) | Imagen pública de ~5 MB basada en Alpine que GNS3 descarga sola (también en el equipo del profesor); configuración corta; atiende peticiones que llegan por *relay*. Versión fija para que el proyecto use siempre la misma | Kea de ISC (alta disponibilidad con concesiones compartidas, pero sin imagen oficial en Docker Hub y configuración JSON larga); un MikroTik CHR como servidor (más memoria); instalar con `apk add` en un Alpine (en GNS3 no persiste) |
+| Configuración de dnsmasq en el *Start command* del nodo (son los argumentos del programa) | Se guarda en el proyecto de GNS3 y sobrevive a los reinicios sin depender de ficheros dentro del contenedor | Fichero de configuración en un directorio persistente |
+| Servidores DHCP en la VLAN 70 (servidores) | Al renovar (T1, a los 30 min), el equipo habla directamente con el servidor, sin *relay*: los usuarios deben poder llegar a él. A la VLAN 70 ya tienen que llegar; la 99 (gestión) estará cerrada a los usuarios por el firewall | VLAN 99 |
+| Cada DIST reenvía a los dos servidores, con `local-address` = su IP real en la VLAN (`.2` o `.3`) | Si cae un servidor responde el otro; si cae un DIST reenvía el otro. `local-address` es el *giaddr*: el servidor elige el rango por él y le devuelve la respuesta. No se usa la `.1` porque cambia de router con VRRP | Reenviar a un solo servidor; `local-address` automático |
+| Se borran servidor, redes y rangos DHCP de los DIST | En RouterOS una interfaz no puede ser a la vez servidor DHCP y *relay* | Mantener los dos |
+| Opciones: pasarela `.1` (VRRP) por VLAN, DNS `8.8.8.8`, préstamo 1 h; máscara explícita en cada rango | Las mismas del paso 3.4. La máscara es obligatoria porque las redes de usuarios no son locales para el servidor | — |
+
+**Ficheros:** `HQ-DHCP1/` y `HQ-DHCP2/` (`09_interfaces` en *Edit config* y `10_start_command.txt` en *Configure → Start command*), `SW-HQ-SRV1/10_puerto_dhcp.sh` y `SW-HQ-SRV2/10_puerto_dhcp.sh` (en la consola), y `HQ-DIST1/10_dhcp_relay.rsc` y `HQ-DIST2/10_dhcp_relay.rsc` (con `push_config.py 10`). Plantilla de GNS3 `dnsmasq` (Docker, 1 adaptador, consola telnet). Esta vez cambia la topología, así que se sube también `RAC_Red_HA.gns3`.
+
+**Pruebas del paso 3.7 (08/12/2026):**
+- HQ-PC-INV: `10.1.10.237` de HQ-DHCP2 (`10.1.70.21`); HQ-PC-CUR: `10.1.40.199` de HQ-DHCP2. El servidor elige el rango de la VLAN correcta gracias al *giaddr*.
+- Redundancia: con HQ-DHCP2 parado, HQ-PC-INV recibe `10.1.10.139` de HQ-DHCP1 (`10.1.70.20`), en su rango `.100–.174`. En la consola de HQ-DHCP1 se ve la petición (`tags: v10`) y las opciones enviadas: pasarela `10.1.10.1`, DNS `8.8.8.8`, préstamo 1 h, T1 30 min y T2 52 min 30 s.
+- Cada petición aparece dos veces en el servidor porque la reenvían los dos DIST; el servidor responde a las dos y el equipo se queda con la primera respuesta.
+- Fallo de manejo: al copiar el *Start command* desde VS Code con ajuste de línea se copió solo el principio, y dnsmasq arrancó sin rangos (no aparecían las líneas `DHCP, IP range`).
+
 ## Pruebas generales y pendientes
 
 - **Persistencia comprobada (17/11/2026):** tras cerrar y reabrir GNS3, HQ-DIST1 conservaba sus direcciones y sus 6 vecinos OSPF. La configuración se guarda en el disco de cada nodo.
@@ -158,6 +181,7 @@ Registro de cada decisión tomada durante la configuración: **qué** se decidi�
   - VLAN 10: a los ~5 s de RSTP se suman los ~3 s de VRRP; el resto hasta 16 s no se ha medido por protocolo (no se guardaron los registros). No se llegó a los 40 s del *dead-interval* de OSPF: probablemente el reparto ECMP devolvía este ping por DIST2, pero otras conexiones sí podrían esperar 40 s.
   - IPv6: sin VRRP, el equipo tiene que detectar que DIST1 no responde (NUD) antes de usar DIST2; por eso tarda algo más. El corte posterior de 2 s coincide aproximadamente con la caducidad del RA de DIST1 (30 s); es una hipótesis.
   - **Conclusión:** la alta disponibilidad funciona, pero 16–18 s es mejorable. Pendiente: activar BFD (`03_bfd_opcional.rsc`) y repetir la prueba; si el corte baja, el tiempo era de OSPF, y si no, de RSTP. No se midió la vuelta de DIST1 (*preemption*).
-- **Pendiente (paso 3.7):** DHCP centralizado con *relay* (recomendado por el profesor): dos servidores DHCP dedicados (HQ-DHCP1 en SW-HQ-SRV1 y HQ-DHCP2 en SW-HQ-SRV2) y los DIST como *relay*, en lugar del DHCP de los DIST. Falta elegir el software: en los contenedores de GNS3 lo instalado con `apk add` no persiste.
+- **Pendiente:** las concesiones de dnsmasq se guardan dentro del contenedor y se pierden al reiniciarlo. No es grave (los equipos renuevan y dnsmasq comprueba con ping que una IP está libre antes de darla), pero queda anotado.
+- **Pendiente:** B1 y B2 podrían usar estos servidores con sus routers como *relay*, pero si cae el túnel la sucursal se quedaría sin DHCP. Decidir en la fase de sucursales (DHCP local, o *relay* con servidor local de respaldo).
 - **Pendiente (fase 4):** salida a Internet (NAT en los bordes y ruta por defecto por OSPF) y firewall: hoy HQ-PC-GUEST alcanza los equipos internos porque los DIST enrutan entre todas las VLAN.
 - **Pendiente (fase 4):** Alpine (busybox) no procesa la opción RDNSS del RA; el DNS les llega por DHCPv4. Valorar si hace falta.

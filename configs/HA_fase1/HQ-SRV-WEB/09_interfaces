@@ -1,0 +1,13 @@
+# HQ-SRV-WEB - Fase 4. Edit config del nodo (/etc/network/interfaces). DMZ: IPv4 fija .10, pasarela .1 (VRRP de HQ-FW1/2).
+# IPv6 GUA fija ::10 y pasarela fija ::1, tambien con VRRP (sin RA: el servidor sale siempre por el firewall activo).
+auto eth0
+iface eth0 inet static
+	address 10.1.90.10
+	netmask 255.255.255.0
+	gateway 10.1.90.1
+iface eth0 inet6 static
+	address 2001:db8:1:90::10
+	netmask 64
+	gateway 2001:db8:1:90::1
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/disable_ipv6
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/accept_ra

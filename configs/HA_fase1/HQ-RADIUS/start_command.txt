@@ -1,0 +1,1 @@
+sh -c "cp /data/clients.conf /etc/freeradius/clients.conf && cp /data/authorize /etc/freeradius/mods-config/files/authorize && exec freeradius -f -l stdout"

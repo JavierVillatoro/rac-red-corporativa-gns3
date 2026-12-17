@@ -1,0 +1,6 @@
+# HQ-SNMP - Fase 6 (exportador-SNMP). Edit config del nodo (/etc/network/interfaces). VLAN 99 (gestion): IPv4 fija .12, pasarela .1 (VRRP).
+auto eth0
+iface eth0 inet static
+	address 10.1.99.12
+	netmask 255.255.255.0
+	gateway 10.1.99.1

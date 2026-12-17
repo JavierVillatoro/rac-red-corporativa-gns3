@@ -1,0 +1,11 @@
+# HQ-SNMP (prom/snmp-exporter) - Fase 6. Credenciales SNMPv3 para leer los routers. Va en /data/auth.yml.
+# Plantilla: subir_servicios.py cambia ${...} por los valores de .env al subirlo al nodo (aqui NO hay claves).
+auths:
+  snmpv3_rac:
+    version: 3
+    username: monitor
+    security_level: authPriv
+    auth_protocol: SHA
+    password: ${SNMP_AUTH}
+    priv_protocol: AES
+    priv_password: ${SNMP_PRIV}

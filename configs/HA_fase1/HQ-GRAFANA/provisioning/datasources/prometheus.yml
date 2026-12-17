@@ -1,0 +1,9 @@
+# HQ-GRAFANA - Fase 6. Origen de datos: el Prometheus de HQ-MON.
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: prometheus-rac
+    type: prometheus
+    access: proxy
+    url: http://10.1.99.10:9090
+    isDefault: true

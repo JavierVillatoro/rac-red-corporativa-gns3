@@ -1,0 +1,17 @@
+# HQ-MON - Fase 6. Reglas de alerta (se ven en Prometheus > Alerts y en el panel de Grafana).
+groups:
+  - name: red-corporativa
+    rules:
+      - alert: RouterSinRespuesta
+        expr: up{job="routers"} == 0
+        for: 30s
+        labels: {severity: critica}
+        annotations:
+          summary: "{{ $labels.router }} ({{ $labels.sede }}) no responde a SNMP"
+      - alert: InterfazCaida
+        # caida ahora, administrativamente activa y que estuvo activa en la ultima hora (asi no avisa de puertos sin cable)
+        expr: ifOperStatus{job="routers"} == 2 and ifAdminStatus{job="routers"} == 1 and min_over_time(ifOperStatus{job="routers"}[1h]) == 1
+        for: 20s
+        labels: {severity: aviso}
+        annotations:
+          summary: "{{ $labels.router }}: la interfaz {{ $labels.ifName }} se ha caido"

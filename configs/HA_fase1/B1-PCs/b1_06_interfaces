@@ -1,0 +1,11 @@
+# PCs de B1 (Docker Alpine) - B1 paso 3. Parar el PC, Edit config, pegar este bloque y arrancar.
+# Solo cambia hostname: B1-PC-INV (VLAN 10), B1-PC-COM (20), B1-PC-VEN (30), B1-PC-CUR (40), B1-PC-SOP (50),
+# B1-PC-GUEST (60), B1-AP-WIFI (60). B1 tiene doble pila: IPv4 por DHCP (B1-R1/R2) e IPv6 por SLAAC.
+
+auto eth0
+iface eth0 inet dhcp
+	hostname B1-PC-INV
+iface eth0 inet6 manual
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/disable_ipv6
+	pre-up echo 1 > /proc/sys/net/ipv6/conf/eth0/accept_ra
+	pre-up echo 1 > /proc/sys/net/ipv6/conf/eth0/autoconf

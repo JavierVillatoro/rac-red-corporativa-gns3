@@ -1,0 +1,12 @@
+# TELETRAB - Fase 5. Edit config del nodo (/etc/network/interfaces). Teletrabajador en casa, conectado a ISP2.
+# Direccion publica 203.0.113.26/30 (pasarela ISP2 .25) e IPv6 2001:db8:ffff:5::2/64. El tunel WireGuard esta en /etc/wireguard/wg0.conf.
+auto eth0
+iface eth0 inet static
+	address 203.0.113.26
+	netmask 255.255.255.252
+	gateway 203.0.113.25
+iface eth0 inet6 static
+	address 2001:db8:ffff:5::2
+	netmask 64
+	gateway 2001:db8:ffff:5::1
+	pre-up echo 0 > /proc/sys/net/ipv6/conf/eth0/disable_ipv6

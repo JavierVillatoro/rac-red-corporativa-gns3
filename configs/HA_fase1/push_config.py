@@ -139,6 +139,30 @@ def run_lines(con, lines):
     return res
 
 
+def secretos():
+    """Valores para ${VARIABLE} en los .rsc: variables de entorno o fichero .env de esta carpeta (no se sube)."""
+    v = {}
+    f = os.path.join(HERE, ".env")
+    if os.path.exists(f):
+        for ln in open(f, encoding="utf-8"):
+            if "=" in ln and not ln.lstrip().startswith("#"):
+                k, val = ln.strip().split("=", 1)
+                v[k.strip()] = val.strip()
+    v.update({k: os.environ[k] for k in v if k in os.environ})
+    return v
+
+
+def sustituir(lines, sec):
+    out = []
+    for ln in lines:
+        for k in re.findall(r"\$\{(\w+)\}", ln):
+            if k not in sec:
+                raise SystemExit("Falta la variable %s (ponla en .env o como variable de entorno)" % k)
+            ln = ln.replace("${%s}" % k, sec[k])
+        out.append(ln)
+    return out
+
+
 def consolas():
     p = json.load(open(PROYECTO, encoding="utf-8"))
     return {n["name"]: n["console"] for n in p["topology"]["nodes"] if n["node_type"] == "qemu" and n.get("console")}
@@ -187,6 +211,7 @@ def main():
     with open(logf, "w", encoding="utf-8") as lg:
         for n in nodos:
             lines = [l for l in open(ficheros[n], encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
+            lines = sustituir(lines, secretos())
             try:
                 con = Con(a.host, ports[n])
             except OSError as e:
@@ -199,7 +224,10 @@ def main():
                 bad = [r for r in res if r[1] in ("ERROR", "TIMEOUT")]
                 ya = [r for r in res if r[1] == "ya existia"]
                 lg.write("===== %s (%s)\n" % (n, ficheros[n]))
+                sec = secretos()
                 for ln, st, out in res:
+                    for val in sec.values():          # las claves no se escriben en el log
+                        ln, out = ln.replace(val, "***"), out.replace(val, "***")
                     lg.write("--- [%s] %s\n%s\n" % (st, ln, out.strip()))
                 resumen.append((n, "OK" if not bad else "CON ERRORES", len(bad), len(ya)))
                 print("%-11s %-12s comandos=%d errores=%d ya_existian=%d" % (n, "OK" if not bad else "ERRORES", len(res), len(bad), len(ya)))

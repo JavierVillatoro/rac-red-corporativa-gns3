@@ -1,0 +1,3 @@
+# HQ-RADIUS - Fase 6. Usuarios administradores (va en /data/authorize). Mikrotik-Group = grupo del usuario en el router.
+netadmin Cleartext-Password := "${RADIUS_ADMIN_PASS}"
+	Mikrotik-Group := full

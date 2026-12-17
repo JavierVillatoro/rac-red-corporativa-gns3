@@ -1,0 +1,1 @@
+--config.file=/etc/snmp_exporter/snmp.yml --config.file=/data/auth.yml

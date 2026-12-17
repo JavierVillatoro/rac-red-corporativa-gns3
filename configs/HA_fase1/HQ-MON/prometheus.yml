@@ -1,0 +1,51 @@
+# HQ-MON (Prometheus) - Fase 6. Va en /data/prometheus.yml. Recoge cada 15 s las metricas de los 12 routers de la
+# empresa por SNMPv3 a traves del exportador HQ-SNMP (10.1.99.12) y evalua las alertas de alertas.yml.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+rule_files:
+  - /data/alertas.yml
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+  - job_name: snmp_exporter
+    static_configs:
+      - targets: ['10.1.99.12:9116']
+  - job_name: routers
+    metrics_path: /snmp
+    params:
+      module: [if_mib, system]
+      auth: [snmpv3_rac]
+    static_configs:
+      - targets: ['10.1.254.1']
+        labels: {router: HQ-BORDER1, sede: HQ}
+      - targets: ['10.1.254.2']
+        labels: {router: HQ-BORDER2, sede: HQ}
+      - targets: ['10.1.254.3']
+        labels: {router: HQ-FW1, sede: HQ}
+      - targets: ['10.1.254.4']
+        labels: {router: HQ-FW2, sede: HQ}
+      - targets: ['10.1.254.11']
+        labels: {router: HQ-CORE1, sede: HQ}
+      - targets: ['10.1.254.12']
+        labels: {router: HQ-CORE2, sede: HQ}
+      - targets: ['10.1.254.21']
+        labels: {router: HQ-DIST1, sede: HQ}
+      - targets: ['10.1.254.22']
+        labels: {router: HQ-DIST2, sede: HQ}
+      - targets: ['10.2.254.1']
+        labels: {router: B1-R1, sede: B1}
+      - targets: ['10.2.254.2']
+        labels: {router: B1-R2, sede: B1}
+      - targets: ['10.3.254.1']
+        labels: {router: B2-R1, sede: B2}
+      - targets: ['10.3.254.2']
+        labels: {router: B2-R2, sede: B2}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: 10.1.99.12:9116

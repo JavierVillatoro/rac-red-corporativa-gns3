@@ -1,0 +1,8 @@
+# HQ-GRAFANA - Fase 6. Carga los paneles de /data/dashboards.
+apiVersion: 1
+providers:
+  - name: rac
+    folder: Red corporativa
+    type: file
+    options:
+      path: /data/dashboards

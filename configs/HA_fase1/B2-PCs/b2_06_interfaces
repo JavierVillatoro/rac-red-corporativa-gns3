@@ -1,0 +1,6 @@
+# PCs de B2 (Docker Alpine) - B2 paso 3. Parar el PC, Edit config, pegar este bloque y arrancar.
+# Solo cambia hostname: B2-PC-INV (VLAN 10), B2-PC-CUR (40), B2-PC-GUEST (60). B2 es solo IPv4: sin bloque inet6.
+
+auto eth0
+iface eth0 inet dhcp
+	hostname B2-PC-INV

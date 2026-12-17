@@ -162,6 +162,36 @@ Recomendación del profesor tras la presentación de estado. Sustituye al DHCP d
 - Cada petición aparece dos veces en el servidor porque la reenvían los dos DIST; el servidor responde a las dos y el equipo se queda con la primera respuesta.
 - Fallo de manejo: al copiar el *Start command* desde VS Code con ajuste de línea se copió solo el principio, y dnsmasq arrancó sin rangos (no aparecían las líneas `DHCP, IP range`).
 
+## Sede B2 (solo IPv4)
+
+B2-R1 y B2-R2 hacen a la vez de borde (R1 por ISP1, R2 por ISP2) y de distribución. Mismo esquema que HQ a menor escala, con las VLAN 10, 40, 60 y 99.
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| Bridge con RSTP en los dos routers: R1 raíz (`0x1000`), R2 raíz de respaldo (`0x2000`), switches 61440 | Igual que en HQ: dos caminos por switch sin bucles y raíz elegida por nosotros | Dejar la elección de raíz al azar de las MAC |
+| El enlace R1–R2 (ether2) es troncal y su red `10.3.255.0/30` pasa a la VLAN 255 | El mismo cable lleva las VLAN (y los anuncios VRRP) y el enlace entre routers | Enlace solo enrutado: VRRP dependería únicamente de los switches |
+| Todas las VLAN, también la 255, por todos los troncales | Si falla ether2, R1 y R2 se siguen viendo por los switches. Con 10 puestos, el broadcast de más es despreciable | Llevar a cada switch solo sus VLAN, como en HQ |
+| VRRP: R1 maestro en la VLAN 10; R2 en la 40, 60 y 99 | Reparte la carga entre los dos routers y, por tanto, entre los dos ISP | Un solo maestro |
+| DHCP en los propios routers, con rangos repartidos (R1 `.100–.174`, R2 `.175–.250`) | La sede da direcciones aunque caiga el túnel o HQ | *Relay* hacia HQ-DHCP1/2: sin túnel, la sede se queda sin DHCP |
+| Sin OSPF de momento | Los dos routers están conectados directamente a todas las VLAN. Hará falta con los túneles, para aprender las redes de HQ | — |
+| Ficheros con prefijo `b2_` | `push_config.py b2_04` solo afecta a B2; con el prefijo `04` se volvería a aplicar también a HQ | Reutilizar los números de HQ |
+
+**Ficheros:** `SW-B2-ACC1/` y `SW-B2-ACC2/b2_04_vlan_rstp.sh` (en la consola, antes que los routers), `B2-R1/` y `B2-R2/` (`b2_04_vlan_rstp.rsc` y `b2_05_ip_vrrp_dhcp.rsc`, con `push_config.py`) y `B2-PCs/b2_06_interfaces` (en *Edit config*).
+
+**Pruebas (17/12/2026):**
+- RSTP: en B2-R2, `ether2` es `root-port` y `ether3`/`ether4` son `alternate-port`. Ping entre routers por la VLAN 255, 3/3.
+- VRRP: R1 `RM` en la VLAN 10 y `B` en el resto; R2 al revés.
+- DHCP: B2-PC-INV `10.3.10.174` de B2-R1 y B2-PC-CUR `10.3.40.174`. B2-PC-GUEST también recibe dirección. Ping de la VLAN 10 a la 40 correcto (TTL 63).
+- Fallo de B2-R1 (Stop en GNS3) con ping de la VLAN 10 a la 40: 4 paquetes perdidos, unos 4 s.
+- Arranque: B2-R1 y B2-R2 recuperan el enlace y sus papeles VRRP tras Stop/Start.
+
+**Incidencia: B2-R1 aislado aunque RSTP decía `forwarding`.** Ningún PC recibía IP.
+- *Síntomas:* `/interface bridge port monitor` mostraba los puertos reenviando, pero `/interface bridge host print where !local` salía vacío, el ping a B2-R2 fallaba y las cuatro VLAN estaban en `RM` en R1 (dos maestros a la vez).
+- *Diagnóstico:* los contadores y la tabla de MAC del switch indicaban que las peticiones DHCP salían hacia R1; `/tool sniffer quick interface=ether3` confirmó que llegaban con su etiqueta de VLAN. El fallo estaba dentro del bridge de R1.
+- *Solución:* `/interface bridge set br-b2 vlan-filtering=no` y después `vlan-filtering=yes`.
+- *Estado:* apareció tras aplicar la configuración y de nuevo en un arranque (Stop/Start). Después de reiniciar el filtrado no se ha repetido, ni con `/system reboot` ni con Stop/Start. **La causa no está identificada**, así que puede volver a aparecer.
+- *Comprobación rápida al abrir el proyecto:* en B2-R1, `/ping 10.3.255.2 count=3`. Si no responde, aplicar la solución. Vale también para B1, que tendrá el mismo esquema.
+
 ## Pruebas generales y pendientes
 
 - **Persistencia comprobada (17/11/2026):** tras cerrar y reabrir GNS3, HQ-DIST1 conservaba sus direcciones y sus 6 vecinos OSPF. La configuración se guarda en el disco de cada nodo.
@@ -182,6 +212,7 @@ Recomendación del profesor tras la presentación de estado. Sustituye al DHCP d
   - IPv6: sin VRRP, el equipo tiene que detectar que DIST1 no responde (NUD) antes de usar DIST2; por eso tarda algo más. El corte posterior de 2 s coincide aproximadamente con la caducidad del RA de DIST1 (30 s); es una hipótesis.
   - **Conclusión:** la alta disponibilidad funciona, pero 16–18 s es mejorable. Pendiente: activar BFD (`03_bfd_opcional.rsc`) y repetir la prueba; si el corte baja, el tiempo era de OSPF, y si no, de RSTP. No se midió la vuelta de DIST1 (*preemption*).
 - **Pendiente:** las concesiones de dnsmasq se guardan dentro del contenedor y se pierden al reiniciarlo. No es grave (los equipos renuevan y dnsmasq comprueba con ping que una IP está libre antes de darla), pero queda anotado.
-- **Pendiente:** B1 y B2 podrían usar estos servidores con sus routers como *relay*, pero si cae el túnel la sucursal se quedaría sin DHCP. Decidir en la fase de sucursales (DHCP local, o *relay* con servidor local de respaldo).
+- **Pendiente (B1):** decidir si usa DHCP local, como B2, o *relay* hacia HQ-DHCP1/2. Con *relay*, si cae el túnel la sucursal se queda sin DHCP.
+- **Pendiente (B2):** salida a Internet (NAT, con paso al otro ISP si falla uno), túneles con HQ y aislamiento de invitados: hoy la VLAN 60 alcanza las demás, igual que en HQ. B2-AP-WIFI sin configurar.
 - **Pendiente (fase 4):** salida a Internet (NAT en los bordes y ruta por defecto por OSPF) y firewall: hoy HQ-PC-GUEST alcanza los equipos internos porque los DIST enrutan entre todas las VLAN.
 - **Pendiente (fase 4):** Alpine (busybox) no procesa la opción RDNSS del RA; el DNS les llega por DHCPv4. Valorar si hace falta.

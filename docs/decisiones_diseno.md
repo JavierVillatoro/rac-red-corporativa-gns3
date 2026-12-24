@@ -301,7 +301,21 @@ HQ-CORE1 (2,6 s) y B2-R1 (4,0 s) solo se midieron con BFD. El reparto de la últ
 **Incidencia: la sucursal se quedaba aislada al volver su router.** Es la misma que apareció en B2 el 17/12. Se reprodujo en B1 en una prueba de fallo.
 - *Diagnóstico:* las tramas de VLAN llegaban a `ether2` (`/tool sniffer`), pero el contador de recepción del *bridge* seguía a cero y lo que enviaba no salía por los puertos. RSTP decía `forwarding` y los dos routers se creían maestros VRRP.
 - *Causa:* sin confirmar. Es intermitente: 0 de 8 arranques al intentar repetirlo. Apunta a RouterOS al arrancar o a su combinación con las tarjetas virtuales de QEMU.
-- *Solución:* cada 10 s se mira si el *bridge* ha recibido algo; si no, se reinicia el filtrado de VLAN y se avisa al syslog. Provocado a mano, se recupera perdiendo un ping.
+- *Primera solución (insuficiente):* mirar cada 10 s si el *bridge* había recibido algo. El 24/12, en la copia importada, fallaron solo los puertos de HQ-DIST1 hacia los conmutadores; el enlace DIST1-DIST2 funcionaba y la tarea no lo vio (17/40 pruebas).
+- *Solución actual:* cada 10 s se miden las tramas que salen por cada puerto en 5 s. Averiado: 2-5 en 4 s; sano: 13 o más en 3 s. Con menos de 12 en 5 s se reinicia el filtrado de VLAN y se avisa al syslog. Reiniciarlo a mano recuperó los puertos. La tarea nueva actuó al arrancar B1-R1 y B1-R2; no se sabe si era el fallo o un aviso de más. No detecta el retraso del enlace DIST1-DIST2 (pendiente, ver README).
+
+**Incidencia: MAC repetida.** En el mismo arranque, HQ-PC-SOP y HQ-AP-WIFI tenían la misma MAC y la misma IP (25-60 % de pérdidas); la MAC saltaba de puerto en `ovs-appctl fdb/show br0` de SW-HQ-ACC2. GNS3 no aplicó la del proyecto; causa sin confirmar. *Solución:* `fijar_mac.py` la fija en el `/etc/network/interfaces` de los 34 contenedores.
+
+## Fase 7b: calidad de servicio
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| Cola FQ-CoDel en cada interfaz, a 800 kbps (límite del CHR: 1 Mbps). Con 900 la cola se formaba en el limitador de la licencia y un ping tardaba 5,4 s durante una descarga; con 800, 11 ms | Una descarga llenaba el límite y se perdían los paquetes de BFD: se daban por caídos vecinos sanos | Relajar BFD (volvería a tardar en detectar fallos reales); colas por prioridad (obligan a clasificar) |
+| Túneles a 350 kbps | La suma de las sucursales tiene que caber en el enlace de HQ con cada proveedor | 750 kbps (saturaba al proveedor: 10 falsas caídas) |
+
+**Prueba (`test_carga.py`, 25 s, misma carga):** sin QoS, 33 falsas caídas, 96 % de pérdidas y 2.359 ms de retardo para otro usuario; con la configuración final (tres medidas), 0 falsas caídas, 24-40 % y 321-612 ms. Con el primer ajuste (900 y 400 kbps) salió 12 % y 38 ms, pero se atascaba con descargas reales.
+
+**Exportación:** se hace con `exportar.py`. La exportación normal de GNS3 no se podía importar en Windows: el perfil de Firefox tiene nombres de más de 260 caracteres con la ruta. Las imágenes Docker van con versión fija, porque `latest` ya había cambiado.
 
 ## Pruebas generales y pendientes
 

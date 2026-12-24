@@ -1,0 +1,24 @@
+\chapter*{Resumen ejecutivo}
+\addcontentsline{toc}{chapter}{Resumen ejecutivo}
+\markboth{Resumen ejecutivo}{}
+
+La empresa nos pide una red nueva para una sede central de 200 puestos (HQ) y dos sucursales, B1 con 50 y B2 con 10, con Internet en todas ellas, una página web pública, servidores propios de almacenamiento y cómputo, acceso para invitados y teletrabajo. Todas las comunicaciones tienen que ser seguras.
+
+Proponemos una red en la que \textbf{ninguna sede depende de un solo equipo ni de un solo proveedor}. Cada sede tiene dos proveedores de Internet, y cada router, firewall y conmutador principal tiene una pareja que ocupa su lugar si falla. No es una promesa sobre el papel: hemos construido la red completa en un simulador, hemos apagado sus equipos uno a uno y hemos medido qué notan los usuarios.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}P{4.4cm}L@{}}
+\toprule
+\textbf{Qué gana la empresa} & \textbf{Qué hemos comprobado} \\
+\midrule
+Continuidad & Si cae un equipo principal, el servicio vuelve solo en \textbf{menos de 6 segundos}. Antes de ajustar el diseño eran hasta 39 \\
+Seguridad & Cada departamento llega solo a lo que necesita. Las 40 pruebas de acceso dan el resultado previsto, y los ataques de prueba a la web se detectan y generan una alerta \\
+Control & Dos paneles muestran en directo el estado de la red y los intentos de intrusión en las tres sedes \\
+Crecimiento & La configuración es un conjunto de ficheros que se aplican con un programa: añadir una sede es repetir el proceso, no empezar de cero \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+El presupuesto orientativo es de unos \textbf{62.300~€ sin IVA}, con equipos reales, montaje, formación y un margen para imprevistos. La implantación se plantea en ocho semanas, con las sucursales al final para no interrumpir su trabajo.
+
+Se puede empezar por la sede central y añadir las sucursales después: el diseño lo contempla.

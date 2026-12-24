@@ -1,0 +1,272 @@
+\chapter{Diseño lógico}
+
+\section{Topología}\label{sec:topo}
+La red sigue el modelo jerárquico: cada capa hace una cosa y se puede ampliar sin tocar las demás. La figura~\ref{fig:capas} resume la idea y la \ref{fig:topologia} es el mapa del proyecto en GNS3.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.32cm and 0.5cm]
+  \node[eqa,minimum width=3.6cm] (i1) {ISP1}; \node[eqa,minimum width=3.6cm,right=of i1] (i2) {ISP2};
+  \node[eq,minimum width=3.6cm,below=of i1] (b1) {HQ-BORDER1}; \node[eq,minimum width=3.6cm,right=of b1] (b2) {HQ-BORDER2};
+  \node[eqr,minimum width=3.6cm,below=of b1] (f1) {HQ-FW1 (activo)}; \node[eqr,minimum width=3.6cm,right=of f1] (f2) {HQ-FW2 (pasivo)};
+  \node[eq,minimum width=3.6cm,below=of f1] (c1) {HQ-CORE1}; \node[eq,minimum width=3.6cm,right=of c1] (c2) {HQ-CORE2};
+  \node[eq,minimum width=3.6cm,below=of c1] (d1) {HQ-DIST1}; \node[eq,minimum width=3.6cm,right=of d1] (d2) {HQ-DIST2};
+  \node[eq,minimum width=3.6cm,below=of d1] (a1) {Acceso (2)}; \node[eq,minimum width=3.6cm,right=of a1] (a2) {Servidores (2)};
+  \foreach \a/\b in {i1/b1,i2/b2,b1/f1,b1/f2,b2/f1,b2/f2,f1/c1,f1/c2,f2/c1,f2/c2,c1/d1,c1/d2,c2/d1,c2/d2,d1/a1,d1/a2,d2/a1,d2/a2,b1/b2,f1/f2,c1/c2,d1/d2,i1/i2}{\draw[ugrgray] (\a) -- (\b);}
+  \foreach \n/\t in {i2/{Dos proveedores independientes},b2/{Salida a Internet, NAT y túneles},f2/{Política entre zonas y DMZ},c2/{Reenvío rápido, sin políticas},d2/{Pasarela de cada VLAN y filtros entre ellas},a2/{Conexión de puestos, Wi-Fi y servidores}}
+    \node[et,right=0.35cm of \n,anchor=west,align=left] {\t};
+  \foreach \n/\t in {i1/Internet,b1/Borde,f1/Seguridad,c1/Core,d1/Distribución,a1/Acceso} \node[font=\footnotesize\bfseries,left=0.3cm of \n] {\t};
+\end{tikzpicture}
+\caption{Capas de la sede central. Cada equipo está unido a los dos de la capa siguiente.}\label{fig:capas}
+\end{figure}
+
+Las sucursales usan una versión reducida: dos routers que hacen a la vez de borde, firewall y pasarela, y dos conmutadores de acceso conectados a ambos.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{topologia.png}
+\caption{Mapa general del proyecto en GNS3: 58 nodos. Las figuras \ref{fig:z1} a \ref{fig:z4} amplían cada zona.}\label{fig:topologia}
+\end{figure}
+
+En los detalles, la etiqueta junto a cada cable es el puerto: \texttt{e1} es \texttt{ether1} en un router y \texttt{eth1}, el puerto de un conmutador.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{z_nucleo.png}
+\caption{HQ, núcleo: borde, firewalls, core y distribución, con la DMZ y el IDS a la derecha.}\label{fig:z1}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{z_puestos.png}
+\caption{HQ, puestos de usuario. Cada PC representa a todo su departamento (entre paréntesis, los puestos reales).}\label{fig:z2}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{z_serv1.png}\\[4pt]
+\includegraphics[width=0.72\linewidth]{z_serv2.png}
+\caption{HQ, servidores y gestión, repartidos entre dos conmutadores para que el fallo de uno no deje sin servicio a ninguna pareja.}\label{fig:z3}
+\end{figure}
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.61\linewidth}\centering\includegraphics[width=\linewidth]{z_b1.png}\end{minipage}\hfill
+\begin{minipage}[t]{0.374\linewidth}\centering\includegraphics[width=\linewidth]{z_b2.png}\end{minipage}\\[5pt]
+\includegraphics[width=0.85\linewidth]{z_internet.png}
+\caption{Sucursales B1 y B2, y el Internet simulado con los dos proveedores y el teletrabajador.}\label{fig:z4}
+\end{figure}
+
+\section{Direccionamiento, VLAN y nombres}\label{sec:dir}
+La regla es que la dirección se lea sola: \textbf{el segundo octeto es la sede y el tercero, la VLAN}. Así, 10.2.40.15 es un equipo de Cursos en B1. Cada sede cabe en un solo prefijo, que es lo que permite resumirla en una ruta.
+
+\begin{table}[H]\centering\small
+\caption{Bloques de cada sede.}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & \textbf{IPv4} & \textbf{IPv6 global (GUA)} & \textbf{IPv6 interna (ULA)} \\
+\midrule
+HQ & 10.1.0.0/16 & 2001:db8:1::/48 & fdce:f6ae:a8d8:1000::/52 \\
+B1 & 10.2.0.0/16 & 2001:db8:2::/48 & fdce:f6ae:a8d8:2000::/52 \\
+B2 & 10.3.0.0/16 & \multicolumn{2}{l}{Solo IPv4, por enunciado} \\
+Túneles y teletrabajo & 10.255.0.0/16 & -- & fdce:f6ae:a8d8:ff00::/56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{VLAN de HQ. En todas, \texttt{.1} es la pasarela virtual y \texttt{.2} y \texttt{.3} los dos equipos de distribución.}\label{tab:vlan}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+\textbf{VLAN} & \textbf{Uso} & \textbf{IPv4} & \textbf{IPv6} & \textbf{Asignación} & \textbf{Maestro} \\
+\midrule
+10 & Investigación & 10.1.10.0/24 & GUA + ULA & DHCP + SLAAC & DIST1 \\
+20 & Comercial & 10.1.20.0/24 & GUA + ULA & DHCP + SLAAC & DIST1 \\
+30 & Ventas & 10.1.30.0/24 & GUA + ULA & DHCP + SLAAC & DIST1 \\
+40 & Cursos & 10.1.40.0/24 & GUA + ULA & DHCP + SLAAC & DIST2 \\
+50 & Soporte técnico & 10.1.50.0/24 & GUA + ULA & DHCP + SLAAC & DIST2 \\
+60 & Invitados & 10.1.60.0/24 & Solo GUA & DHCP + SLAAC & DIST2 \\
+70 & Almacenamiento & 10.1.70.0/24 & Solo ULA & Fija & DIST1 \\
+80 & Cómputo & 10.1.80.0/24 & Solo ULA & Fija & DIST2 \\
+90 & DMZ & 10.1.90.0/24 & Solo GUA & Fija & HQ-FW1 \\
+99 & Gestión & 10.1.99.0/24 & Solo ULA & Fija & DIST2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La columna de IPv6 es una decisión de seguridad. Los servidores internos \textbf{no tienen dirección global}: aunque el firewall fallara, desde Internet no habría a dónde apuntar. Los invitados están en el caso contrario: solo necesitan salir, así que solo tienen dirección global.
+
+Los nombres siguen el patrón \cod{SEDE-FUNCIÓN} (\cod{HQ-FW1}, \cod{B1-PC-VEN}), con número cuando hay pareja.
+
+\section{Conmutación: VLAN y RSTP}\label{sec:l2}
+Cada conmutador de acceso tiene un cable a cada equipo de distribución. Eso da redundancia, pero también crea bucles, y un bucle de nivel 2 tumba la red en segundos. \textbf{RSTP} bloquea los cables que sobran y los activa si falla el principal. La raíz es HQ-DIST1, elegida por prioridad y no por azar, y HQ-DIST2 es la de reserva.
+
+Tres medidas más: cada troncal lleva solo las VLAN que necesita, los troncales descartan tramas sin etiqueta, y los puertos de usuario pasan a enviar sin esperar a RSTP. Los servidores van por parejas, uno en cada conmutador (almacenamiento 1 y cómputo 1 en SW-HQ-SRV1; los segundos, en SW-HQ-SRV2).
+
+\section{Pasarela redundante: VRRP}\label{sec:vrrp}
+Un equipo solo admite una pasarela. Si apuntara a HQ-DIST1 y este cayera, se quedaría aislado aunque HQ-DIST2 funcionase. Con \textbf{VRRP} la pasarela es una dirección virtual (la \texttt{.1}) que atiende el maestro; si deja de anunciarse, la asume el otro con la misma MAC y los equipos ni se enteran. Repartimos los maestros por VLAN para que trabajen los dos (tabla~\ref{tab:vlan}). Preferimos VRRP a HSRP porque es un estándar abierto.
+
+\begin{consola}{HQ-DIST1: maestro (M) en sus VLAN y respaldo (B) en el resto}
+[admin@HQ-DIST1] > /interface vrrp print
+Flags: R - RUNNING; M - MASTER, B - BACKUP
+#    NAME          INTERFACE     MAC-ADDRESS        VRID  PRIORITY  INTERVAL  VERSION
+0 RM vrrp10-INV    vlan10-INV    00:00:5E:00:01:0A    10       200  1s              3
+1 RM vrrp20-COM    vlan20-COM    00:00:5E:00:01:14    20       200  1s              3
+2 RM vrrp30-VEN    vlan30-VEN    00:00:5E:00:01:1E    30       200  1s              3
+3  B vrrp40-CUR    vlan40-CUR    00:00:5E:00:01:28    40       100  1s              3
+4  B vrrp50-SOP    vlan50-SOP    00:00:5E:00:01:32    50       100  1s              3
+6 RM vrrp70-STO    vlan70-STO    00:00:5E:00:01:46    70       200  1s              3
+\end{consola}
+
+En IPv6 no hace falta VRRP en las VLAN de usuarios: los dos equipos se anuncian por RA y el PC guarda las dos rutas.
+
+\section{Asignación de direcciones: DHCP con \textit{relay} y SLAAC}\label{sec:dhcp}
+En HQ hay \textbf{dos servidores DHCP centrales} en la VLAN~70. Las peticiones de un PC son de difusión y no salen de su VLAN, así que los equipos de distribución hacen de \textit{relay}: las recogen y las reenvían a ambos servidores.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=1.9cm]
+  \node[eq] (pc) {HQ-PC-INV\\VLAN 10};
+  \node[eqr,right=2.6cm of pc] (d) {HQ-DIST1 / 2\\\textit{relay}};
+  \node[eqa,above right=0.15cm and 3.1cm of d] (s1) {HQ-DHCP1 (10.1.70.20)\\da .100 a .174};
+  \node[eqa,below right=0.15cm and 3.1cm of d] (s2) {HQ-DHCP2 (10.1.70.21)\\da .175 a .250};
+  \draw[fl] ([yshift=4pt]pc.east) -- node[et,above]{1. difusión} ([yshift=4pt]d.west);
+  \draw[fl] ([yshift=-4pt]d.west) -- node[et,below]{4. oferta} ([yshift=-4pt]pc.east);
+  \draw[fl] (d.15) -- node[et,above,sloped]{2. unicast (\textit{giaddr})} (s1.west);
+  \draw[fl] (d.-15) -- node[et,below,sloped]{2. unicast} (s2.west);
+  \node[et,right=0.1cm of s1,align=left]{3. elige el rango\\por el \textit{giaddr}};
+\end{tikzpicture}
+\caption{DHCP centralizado. Los rangos no se solapan, así que los dos servidores pueden responder sin repetir direcciones.}
+\end{figure}
+
+Al principio el DHCP lo daban los propios equipos de distribución. Lo cambiamos tras la recomendación del profesor en la presentación: con servidores centrales, rangos y concesiones están en un solo sitio y los routers solo enrutan. Las \textbf{sucursales conservan DHCP local}, para que sigan dando direcciones aunque caigan sus túneles.
+
+En IPv6 los equipos se configuran solos (SLAAC) con los prefijos que anuncian los routers:
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.86\linewidth]{s14_0.png}
+\caption{Un PC de Investigación con su dirección IPv4 por DHCP y sus dos direcciones IPv6 por SLAAC, interna y global.}
+\end{figure}
+
+\section{Encaminamiento: OSPF y BFD}\label{sec:ospf}
+\textbf{OSPF} calcula las rutas en las tres sedes, en su versión 2 para IPv4 y 3 para IPv6, con un área única: con 12 routers, dividirla solo complicaría. Las redes de usuarios se anuncian como \textit{pasivas}, para que un PC no pueda hacerse pasar por router e inyectar rutas.
+
+Donde hay dos caminos iguales los usa a la vez (ECMP). La excepción son los firewalls: un firewall con estado necesita ver la ida y la vuelta de cada conexión, así que los enlaces de HQ-FW2 tienen coste 100 y solo se usan si cae HQ-FW1.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{s05_0.png}
+\caption{Dos rutas activas (\texttt{+}, ECMP) del core hacia la VLAN 10, una por cada equipo de distribución.}
+\end{figure}
+
+\subsection{BFD: detectar el fallo a tiempo}
+OSPF tiene un punto débil. Si un router se apaga y el cable no lo delata, sus vecinos esperan \textbf{40 segundos} sin noticias antes de darlo por muerto. \textbf{BFD} \cite{rfc5880} resuelve justo eso: los vecinos se mandan un paquete mínimo cada 300~ms y, si faltan cuatro seguidos, avisa a OSPF en 1,2~s. BFD solo detecta; el cambio de ruta lo hace OSPF.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=0.235cm,y=1cm]
+  \foreach \y/\n in {1.5/{Solo OSPF},0/{OSPF + BFD}} \node[font=\footnotesize\bfseries,anchor=east] at (-0.6,\y) {\n};
+  \draw[fl] (0,1.5) -- (47,1.5); \draw[fl] (0,0) -- (47,0);
+  \fill[ugrred!75] (2,1.3) rectangle (42,1.7); \node[text=white,font=\footnotesize] at (22,1.5) {40 s sin servicio esperando al temporizador};
+  \fill[grafazul] (2,-0.2) rectangle (3.2,0.2); \node[et,anchor=west] at (3.6,0.32) {1,2 s};
+  \draw[ugrgray,dashed] (2,-0.5) -- (2,2.1); \node[et,above] at (2,2.1) {se apaga el router};
+  \node[et] at (24,0.32) {tráfico por el camino alternativo};
+  \foreach \t in {10,20,30,40} {\draw (\t+2,-0.08) -- (\t+2,0.08); \node[et,below] at (\t+2,-0.1) {\t\,s};}
+\end{tikzpicture}
+\caption{Tiempo teórico de detección con y sin BFD. Los tiempos medidos están en la sección~\ref{sec:fallos}.}
+\end{figure}
+
+\begin{conf}{HQ-CORE1/14\_ha.rsc}
+/routing bfd configuration add interfaces=all min-tx=300ms min-rx=300ms multiplier=4
+/routing ospf interface-template set [find where !passive] use-bfd=yes
+\end{conf}
+
+\begin{consola}{HQ-CORE1: una sesión BFD por vecino (2 de 10)}
+[admin@HQ-CORE1] > /routing bfd session print
+Flags: U - UP, I - INACTIVE
+ 0 U multihop=no vrf=main remote-address=10.1.255.25%ether1 local-address=10.1.255.26%ether1 state=up
+     desired-tx-interval=300ms remote-min-tx=300ms multiplier=4 hold-time=1s200ms packets-rx=6814 packets-tx=6799
+ 1 U multihop=no vrf=main remote-address=10.1.255.33%ether2 local-address=10.1.255.34%ether2 state=up
+     desired-tx-interval=300ms remote-min-tx=300ms multiplier=4 hold-time=1s200ms packets-rx=6808 packets-tx=6809
+\end{consola}
+
+\section{Salida a Internet}\label{sec:wan}
+Cada sede sale por sus propios proveedores: el tráfico de Internet de una sucursal no gasta su túnel ni depende de HQ. En IPv4 los bordes traducen las direcciones (NAT); en IPv6 no hace falta. La ruta por defecto se vigila con un ping al proveedor: si deja de responder, se retira y el tráfico va por el otro borde.
+
+En la maqueta, ISP1 está unido al Internet real a través del ordenador, así que \textbf{se puede navegar desde dentro}. Para comprobarlo añadimos un equipo con Firefox:
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{nav_ugr.png}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering\includegraphics[width=\linewidth]{nav_empresa.png}\end{minipage}
+\caption{Firefox en la red de Investigación: a la izquierda, la web de la UGR a través del Internet real; a la derecha, la web de la empresa en la DMZ.}\label{fig:navegador}
+\end{figure}
+
+\section{Interconexión de sedes y teletrabajo}\label{sec:tuneles}
+Las sedes se unen por Internet con túneles \textbf{WireGuard}. Cada sucursal tiene \textbf{dos, uno por proveedor}, y OSPF corre por encima: si cae un ISP, un borde o un router de sucursal, el tráfico pasa al otro túnel sin intervención.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+  \node[eq] (h1) at (0,1.5) {HQ-BORDER1}; \node[eq] (h2) at (0,0) {HQ-BORDER2};
+  \node[eqa] (i1) at (4.4,1.5) {ISP1}; \node[eqa] (i2) at (4.4,0) {ISP2};
+  \node[eq] (b1) at (9.2,2.25) {B1-R1}; \node[eq] (c1) at (9.2,1.35) {B2-R1};
+  \node[eq] (b2) at (9.2,0.3) {B1-R2}; \node[eq] (c2) at (9.2,-0.6) {B2-R2}; \node[eq] (t) at (9.2,-1.5) {Teletrabajador};
+  \foreach \a in {b1,c1}{\draw[flr,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (h1.east) -- (i1.west); \draw[flr,{Stealth[length=2mm]}-] (\a.west) -- (i1.east);}
+  \foreach \a in {b2,c2,t}{\draw[flr,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (h2.east) -- (i2.west); \draw[flr,{Stealth[length=2mm]}-] (\a.west) -- (i2.east);}
+  \draw[ugrgray,thick] (h1) -- (h2); \draw[ugrgray,thick] (i1) -- (i2);
+\end{tikzpicture}
+\caption{Túneles WireGuard (rojo). Ninguna sucursal depende de un solo proveedor ni de un solo borde de HQ.}
+\end{figure}
+
+Elegimos WireGuard frente a IPsec por su sencillez: un par de claves por extremo, sin una lista de algoritmos que tengan que coincidir. Cada equipo genera su clave privada y no sale de él; un script intercambia solo las públicas.
+
+El teletrabajador entra por HQ-BORDER2 y llega únicamente al almacenamiento y a la web. La VLAN de invitados de las sucursales no se anuncia a HQ.
+
+\begin{consola}{HQ-PC-INV: camino hasta B1 por el túnel del ISP2}
+/ # traceroute -n 10.2.10.2
+ 1  10.1.10.2      2.771 ms    (HQ-DIST1)
+ 2  10.1.255.57    3.506 ms    (HQ-CORE2)
+ 3  10.1.255.29    4.226 ms    (HQ-FW1)
+ 4  10.1.255.9     3.802 ms    (HQ-BORDER2)
+ 5  10.255.1.6    13.534 ms    (B1-R2, salida del túnel)
+ 6  10.2.10.2     18.446 ms    (B1-R1)
+\end{consola}
+
+\section{Wi-Fi}\label{sec:wifi}
+El enunciado pide conexiones adicionales para trabajadores y para invitados, así que cada punto de acceso emite \textbf{dos redes} y su cable es un troncal con las dos VLAN.
+
+\begin{table}[H]\centering\small
+\caption{Redes Wi-Fi.}
+\begin{tabularx}{\linewidth}{@{}llLL@{}}
+\toprule
+\textbf{Red} & \textbf{VLAN} & \textbf{Acceso} & \textbf{Llega a} \\
+\midrule
+Empleados & La de su departamento & Usuario y clave de cada empleado, contra RADIUS (WPA2/3-Enterprise) & Lo mismo que con cable \\
+Invitados & 60 & Clave que cambia periódicamente & Solo Internet \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+GNS3 no simula la radio. En la maqueta el punto de acceso es un equipo conectado a las dos VLAN a la vez (50 en HQ, 10 en B1 y 40 en B2 como red de empleados), lo que permite comprobar el DHCP y los permisos, pero no la autenticación inalámbrica.
+
+\begin{consola}{HQ-AP-WIFI: la red de empleados (emp) llega al almacenamiento; la de invitados (inv), no}
+    inet 10.1.50.102/24 scope global emp
+    inet 10.1.60.220/24 scope global inv
+/ # ping -c 2 -I emp 10.1.70.10
+2 packets transmitted, 2 packets received, 0% packet loss
+/ # ping -c 2 -I inv 10.1.70.10
+2 packets transmitted, 0 packets received, 100% packet loss
+\end{consola}
+
+\section{Calidad de servicio}\label{sec:qos}
+Cada interfaz tiene una \textbf{cola justa} (FQ-CoDel \cite{rfc8290}) ajustada por debajo del caudal real del enlace (800~kbps de 1~Mbps en la maqueta). Hace dos cosas: reparte el enlace entre las conexiones, de modo que una descarga no lo acapara, y deja pasar enseguida las que envían poco, como BFD, OSPF o una videollamada.
+
+No estaba en el diseño inicial. La añadimos al descubrir que una sola descarga podía desestabilizar la red entera; la historia completa, con sus medidas, está en la sección~\ref{sec:prob-qos}.
+
+\section{Resumen de protocolos y alternativas}
+\begin{small}
+\begin{longtable}{@{}P{2.7cm}P{2.9cm}P{3.6cm}P{5.7cm}@{}}
+\caption{Decisiones principales del diseño lógico.}\\
+\toprule \textbf{Función} & \textbf{Elegido} & \textbf{Alternativas} & \textbf{Por qué} \\ \midrule \endfirsthead
+\toprule \textbf{Función} & \textbf{Elegido} & \textbf{Alternativas} & \textbf{Por qué} \\ \midrule \endhead
+\bottomrule \endfoot
+Encaminamiento & OSPFv2 y v3 & Rutas estáticas, RIP, BGP & Reacciona solo a los fallos y reparte carga. BGP es para hablar entre organizaciones \\
+Detección de fallos & BFD & Bajar los temporizadores de OSPF & Detecta en 1,2 s con paquetes mínimos \\
+Bucles de nivel 2 & RSTP & STP clásico & Se recupera en segundos y no en 30--50 \\
+Pasarela & VRRP & HSRP, GLBP & Estándar abierto \\
+DHCP en HQ & Central con \textit{relay} & En los equipos de distribución & Gestión en un solo sitio \\
+Entre sedes & WireGuard + OSPF & IPsec, GRE & Menos parámetros que puedan no coincidir; GRE no cifra \\
+Firewall & Activo/pasivo & Activo/activo & Caminos simétricos sin sincronizar todo el estado \\
+Congestión & FQ-CoDel & Colas por prioridad & No obliga a clasificar cada aplicación \\
+\end{longtable}
+\end{small}

@@ -18,7 +18,7 @@
         "computes": [],
         "drawings": [
             {
-                "drawing_id": "a3fb0b66-3109-403a-aad1-7d6ca166de6c",
+                "drawing_id": "ddc77944-beec-4f85-b6fb-03a35070e556",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"1560\" height=\"240\"><rect width=\"1560\" height=\"240\" fill=\"#f4f4f4\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#7f7f7f\" /></svg>",
@@ -27,7 +27,7 @@
                 "z": 0
             },
             {
-                "drawing_id": "b63eaf13-494c-493c-bf8e-5694d2f18e0b",
+                "drawing_id": "aa886248-df35-4654-919a-ae55e12ce7db",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"193\" height=\"26\"><text font-family=\"TypeWriter\" font-size=\"13.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">INTERNET (simulado)</text></svg>",
@@ -36,25 +36,25 @@
                 "z": 2
             },
             {
-                "drawing_id": "17663a7c-418f-4a88-a421-f5839ff36119",
+                "drawing_id": "ea0b411d-1dd7-43f0-88ec-04c59c095d01",
                 "locked": false,
                 "rotation": 0,
-                "svg": "<svg width=\"3750\" height=\"1920\"><rect width=\"3750\" height=\"1920\" fill=\"#aaffff\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#ff5500\" /></svg>",
-                "x": -2960,
+                "svg": "<svg width=\"3870\" height=\"1920\"><rect width=\"3870\" height=\"1920\" fill=\"#aaffff\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#ff5500\" /></svg>",
+                "x": -3080,
                 "y": -880,
                 "z": -1
             },
             {
-                "drawing_id": "0bc28286-1b19-450b-9729-9119b162c34a",
+                "drawing_id": "9bfdfd0f-acda-46fd-96c5-3ad8dd4ffba4",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"659\" height=\"28\"><text font-family=\"TypeWriter\" font-size=\"14.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">SEDE CENTRAL (HQ) - 200 puestos - IPv4 + IPv6 - todo duplicado</text></svg>",
-                "x": -2945,
+                "x": -3065,
                 "y": -868,
                 "z": 2
             },
             {
-                "drawing_id": "98541bd6-0818-46a6-984d-2b07d5b7bc6f",
+                "drawing_id": "3528b793-65b5-4c49-a36a-7db8eddfc485",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"520\" height=\"440\"><rect width=\"520\" height=\"440\" fill=\"#fff4d6\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#b8860b\" /></svg>",
@@ -63,7 +63,7 @@
                 "z": 0
             },
             {
-                "drawing_id": "08fe0ec3-e100-4b34-aec9-792a5dadaa5b",
+                "drawing_id": "e6783b1b-6240-4b44-a7f1-b2ea2f874c43",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"125\" height=\"25\"><text font-family=\"TypeWriter\" font-size=\"12.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">DMZ (VLAN 90)</text></svg>",
@@ -72,7 +72,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "635a88f1-cdb9-4193-b29e-4892b8dec3d6",
+                "drawing_id": "c5267f37-0ca9-4f68-ae8a-e8af9f5dde87",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"1310\" height=\"1000\"><rect width=\"1310\" height=\"1000\" fill=\"#eaf7ee\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#1e6e32\" /></svg>",
@@ -81,7 +81,7 @@
                 "z": 0
             },
             {
-                "drawing_id": "42361939-bba1-4d74-979b-a72b7898b353",
+                "drawing_id": "70d6f4c0-adee-461f-8573-6fd27b355c64",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"407\" height=\"28\"><text font-family=\"TypeWriter\" font-size=\"14.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">SUCURSAL B1 - 50 puestos - IPv4 + IPv6</text></svg>",
@@ -90,7 +90,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "993f3bd8-aa72-4ab2-994c-2cb1597a7fa5",
+                "drawing_id": "16cbedcd-3a8e-41b6-8c2c-7ccfc387feee",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"800\" height=\"1000\"><rect width=\"800\" height=\"1000\" fill=\"#fdf0e6\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#a65a1e\" /></svg>",
@@ -99,7 +99,7 @@
                 "z": 0
             },
             {
-                "drawing_id": "a8af7190-e169-42fc-94f4-0a6b48052208",
+                "drawing_id": "3273b2c6-6513-4591-a808-c81972ad878a",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"386\" height=\"28\"><text font-family=\"TypeWriter\" font-size=\"14.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">SUCURSAL B2 - 10 puestos - solo IPv4</text></svg>",
@@ -108,7 +108,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "3b10de49-f5d4-4bbb-a816-0a50634fa584",
+                "drawing_id": "12c11e27-a787-408a-8dc4-919785fcf40e",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"2135\" height=\"575\"><rect width=\"2135\" height=\"575\" fill=\"#ffff7f\" fill-opacity=\"1.0\" stroke-width=\"2\" stroke=\"#ff5500\" /></svg>",
@@ -117,7 +117,7 @@
                 "z": 0
             },
             {
-                "drawing_id": "519f0398-bafd-4c7a-9df8-4e42d4b9fecc",
+                "drawing_id": "aee61e96-19e9-4b26-b8c1-48da9ec10bcb",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"188\" height=\"25\"><text font-family=\"TypeWriter\" font-size=\"12.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">SERVIDORES Y GESTI\u00d3N</text></svg>",
@@ -126,61 +126,70 @@
                 "z": 2
             },
             {
-                "drawing_id": "c2b6fbb3-8649-4504-8b47-3a15901d4e2a",
+                "drawing_id": "3325cf2b-2ab1-4e25-ada9-b00941033741",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"49\" height=\"23\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">BORDE</text></svg>",
-                "x": -2945,
+                "x": -3065,
                 "y": -760,
                 "z": 2
             },
             {
-                "drawing_id": "a1969a36-d647-48f4-8595-7a1c5b97dc72",
+                "drawing_id": "dc8fe600-fabf-4911-8006-038b2fe01038",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"82\" height=\"23\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">SEGURIDAD</text></svg>",
-                "x": -2945,
+                "x": -3065,
                 "y": -460,
                 "z": 2
             },
             {
-                "drawing_id": "94ae95ec-4e95-45cd-aecb-e47372ee2eea",
+                "drawing_id": "c07122d2-9852-492a-bfd0-8012bb44d703",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"148\" height=\"23\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">CORE (multilayer)</text></svg>",
-                "x": -2945,
+                "x": -3065,
                 "y": -160,
                 "z": 2
             },
             {
-                "drawing_id": "ebc01b60-7a13-47ee-8b37-5a146e21f538",
+                "drawing_id": "87f2ed7c-5345-422b-817f-1acd28b77371",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"214\" height=\"23\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">DISTRIBUCI\u00d3N (multilayer)</text></svg>",
-                "x": -2945,
+                "x": -3065,
                 "y": 140,
                 "z": 2
             },
             {
-                "drawing_id": "e30bafd1-fefc-4a00-bba9-38c30f8b2bd8",
+                "drawing_id": "b527d8b6-afee-44c1-8d56-b86dcb0a3c23",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"181\" height=\"23\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">ACCESO (Open vSwitch)</text></svg>",
-                "x": -2945,
+                "x": -3065,
                 "y": 550,
                 "z": 2
             },
             {
-                "drawing_id": "e08655f0-423e-43bb-a11f-ed76125705f4",
+                "drawing_id": "5009ca6c-5611-4100-9211-1569c861fcb0",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"173\" height=\"23\"><text font-family=\"TypeWriter\" font-size=\"11.0\" font-weight=\"bold\" fill=\"#000000\" fill-opacity=\"1.0\">EQUIPOS / SERVIDORES</text></svg>",
-                "x": -2945,
+                "x": -3065,
                 "y": 870,
                 "z": 2
             },
             {
-                "drawing_id": "26ef16ca-c99b-47a9-8b35-3e8331a74c64",
+                "drawing_id": "dac96a7b-7ddc-4b69-b88c-40088261e53a",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<svg width=\"120\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V10 con Firefox</text></svg>",
+                "x": -2826,
+                "y": 944,
+                "z": 2
+            },
+            {
+                "drawing_id": "afa84b04-ca66-4d4f-8a94-1da02f9d3ad2",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"143\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V10 Investig. (60)</text></svg>",
@@ -189,7 +198,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "981deb28-e443-4cd7-a98c-557683f9e079",
+                "drawing_id": "fb9f9e7e-2ae2-409e-9ef3-5e3f60e33d6b",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"143\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V20 Comercial (35)</text></svg>",
@@ -198,7 +207,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "6e6e168a-306a-4083-882f-2fae32eb6ccd",
+                "drawing_id": "9b84e043-8e87-4beb-98f4-9bac861876b2",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"120\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V30 Ventas (35)</text></svg>",
@@ -207,7 +216,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "d94c7105-3964-47b9-9e4d-4b5725354413",
+                "drawing_id": "b481a337-d721-4980-8523-a6f2025227ae",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"120\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V40 Cursos (30)</text></svg>",
@@ -216,7 +225,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "00cc6c63-80b9-46fd-9596-bfbbfc05168b",
+                "drawing_id": "5147b335-6219-4b1f-99ea-5c87fbc74ea3",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"128\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V50 Soporte (40)</text></svg>",
@@ -225,7 +234,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "7b1842c4-8c60-4f80-a497-afb9810fe998",
+                "drawing_id": "27cff6a3-1943-4fa8-afa0-127896ed72ac",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"105\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V60 Invitados</text></svg>",
@@ -234,7 +243,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "5833e678-1c44-4a23-9c5d-3c9598f1b03c",
+                "drawing_id": "794e15d1-8bd2-469a-bf14-7a904ec555a1",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"143\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">Wi-Fi corp./invit.</text></svg>",
@@ -243,7 +252,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "0d1a1d77-a965-4329-b0a5-8d8bce93745a",
+                "drawing_id": "0cfc9c17-6c80-4820-8367-a2696b76a25c",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"98\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V70 Almac. 1</text></svg>",
@@ -252,7 +261,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "72bdd797-473d-471e-a017-593e812383a6",
+                "drawing_id": "b6df3994-f74a-4e79-8ecb-26e84f4366a2",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"105\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V80 C\u00f3mputo 1</text></svg>",
@@ -261,7 +270,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "e8fb4270-0f6f-4b7a-8176-d32bc19dc967",
+                "drawing_id": "a3383b72-2d32-4063-9880-853f8e199222",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"83\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V70 DHCP 1</text></svg>",
@@ -270,7 +279,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "0eaa66b3-6dc1-44af-97bd-d27bebf13d35",
+                "drawing_id": "7d50ef25-d498-4b7d-973b-e3e0224e40bc",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"113\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V99 Prometheus</text></svg>",
@@ -279,7 +288,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "495f21a3-3693-46fd-8417-d1e994433915",
+                "drawing_id": "e2f9bfda-10f8-4dad-b255-2eb9019149fc",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"90\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V99 Grafana</text></svg>",
@@ -288,7 +297,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "d149f94f-5167-4c35-8b80-be67fe8ef19b",
+                "drawing_id": "0d8552fc-13ff-4db3-bd87-1e82ed55b29a",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"83\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V99 Syslog</text></svg>",
@@ -297,7 +306,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "901cad66-b643-447d-8316-c7c639664d15",
+                "drawing_id": "a5e5b7f6-3883-43a1-a00a-13e5836d0ead",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"120\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V99 Loki (SIEM)</text></svg>",
@@ -306,7 +315,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "54f93350-1066-4371-a545-7ccb21c162ba",
+                "drawing_id": "0af98563-f3ed-40a7-84cc-3ae9374df0d2",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"98\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V70 Almac. 2</text></svg>",
@@ -315,7 +324,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "f33a5411-f949-45bd-b5fa-426638ffaee3",
+                "drawing_id": "3e98367d-8473-44f9-bf0c-782efdce9da3",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"105\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V80 C\u00f3mputo 2</text></svg>",
@@ -324,7 +333,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "9cd776f5-97cf-4d89-bd01-fb22174fea4d",
+                "drawing_id": "2e761cbf-e686-45eb-a30d-f94fc68210bf",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"83\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V70 DHCP 2</text></svg>",
@@ -333,7 +342,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "32fea096-1285-4c00-80ef-88999b809f8d",
+                "drawing_id": "80770704-81ec-4f5b-85c4-d40b4f1d734b",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"113\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V99 FreeRADIUS</text></svg>",
@@ -342,7 +351,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "905e0ea4-7cf0-4c59-86ec-914d3ed2f545",
+                "drawing_id": "ededb0be-5e09-4851-ab09-daa1f73a0f8a",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"128\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V99 Export. SNMP</text></svg>",
@@ -351,7 +360,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "c58017c7-9ad6-475b-9d1d-be07e2c92472",
+                "drawing_id": "9afeeeda-6ffb-41f1-9342-fb0beb71f2aa",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"143\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V10 Investig. (15)</text></svg>",
@@ -360,7 +369,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "cd4b9d1b-550c-4d56-95fb-d300f0287dfb",
+                "drawing_id": "c978c01a-50c4-40d4-ae22-f0b7a86e25db",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"135\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V20 Comercial (8)</text></svg>",
@@ -369,7 +378,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "5e46e07d-657f-4b8a-af99-3a3061139486",
+                "drawing_id": "41dc9d4f-1acc-481a-bb61-335e3a8d9c42",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"120\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V30 Ventas (10)</text></svg>",
@@ -378,7 +387,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "d194c7aa-c9a7-42ec-84ad-c2533ba305cd",
+                "drawing_id": "1d0f8cd6-8888-44e7-9a9e-10c4aad6313a",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"113\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V40 Cursos (7)</text></svg>",
@@ -387,7 +396,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "549a0c15-45bc-41d5-b2d7-6b046b24932e",
+                "drawing_id": "21566631-9f01-4ef1-b53c-d358a0d95c0a",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"128\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V50 Soporte (10)</text></svg>",
@@ -396,7 +405,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "1490a424-8ebc-4b00-a91e-67e268895845",
+                "drawing_id": "999704e7-9c9a-4b5d-b6cd-f8f6bc7262be",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"105\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V60 Invitados</text></svg>",
@@ -405,7 +414,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "1972f55e-4de0-460a-aab3-698fe29e654c",
+                "drawing_id": "52078ded-266d-4db6-913a-5d225f149602",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"143\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">Wi-Fi corp./invit.</text></svg>",
@@ -414,7 +423,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "9ba4df3c-2aac-4609-b57d-40e088d9a20a",
+                "drawing_id": "706df350-d189-475f-8f18-e859bc5bf225",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"135\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V10 Investig. (6)</text></svg>",
@@ -423,7 +432,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "385193e1-e79e-4803-b480-aafa5d37296e",
+                "drawing_id": "9183860c-e0d7-4746-adfb-c517a6a3a311",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"113\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V40 Cursos (4)</text></svg>",
@@ -432,7 +441,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "cbfba904-0a4f-48fd-b119-2c3504c3278a",
+                "drawing_id": "4f97395d-52b7-4032-af51-d1e6a3acb6c3",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"105\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">V60 Invitados</text></svg>",
@@ -441,7 +450,7 @@
                 "z": 2
             },
             {
-                "drawing_id": "4d1ae78a-dce9-4d3e-b0d6-2efe1dcda363",
+                "drawing_id": "06d128b3-c9ab-4651-a2ca-d53ad347eae4",
                 "locked": false,
                 "rotation": 0,
                 "svg": "<svg width=\"143\" height=\"21\"><text font-family=\"TypeWriter\" font-size=\"10.0\" font-weight=\"normal\" fill=\"#000000\" fill-opacity=\"1.0\">Wi-Fi corp./invit.</text></svg>",
@@ -1383,8 +1392,8 @@
                         "label": {
                             "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
                             "text": "e4",
-                            "x": -41,
-                            "y": 56
+                            "x": -38,
+                            "y": 53
                         },
                         "node_id": "49ae4bbd-abc0-5417-b95b-99db64af7c9b",
                         "port_number": 0
@@ -1394,8 +1403,8 @@
                         "label": {
                             "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
                             "text": "eth0",
-                            "x": 66,
-                            "y": -23
+                            "x": 68,
+                            "y": -21
                         },
                         "node_id": "f43c2a95-38f6-56c0-a078-b78255e10456",
                         "port_number": 0
@@ -1417,8 +1426,8 @@
                         "label": {
                             "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
                             "text": "e4",
-                            "x": -105,
-                            "y": 30
+                            "x": -113,
+                            "y": 31
                         },
                         "node_id": "3f6ae85a-cfa1-5f9d-9776-707d7a3f2aff",
                         "port_number": 0
@@ -1429,7 +1438,7 @@
                             "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
                             "text": "eth1",
                             "x": 70,
-                            "y": 23
+                            "y": 24
                         },
                         "node_id": "f43c2a95-38f6-56c0-a078-b78255e10456",
                         "port_number": 0
@@ -1655,8 +1664,8 @@
                         "label": {
                             "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
                             "text": "eth2",
-                            "x": -37,
-                            "y": 68
+                            "x": -40,
+                            "y": 137
                         },
                         "node_id": "f43c2a95-38f6-56c0-a078-b78255e10456",
                         "port_number": 0
@@ -1689,8 +1698,8 @@
                         "label": {
                             "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
                             "text": "eth3",
-                            "x": -6,
-                            "y": 122
+                            "x": 67,
+                            "y": 137
                         },
                         "node_id": "f43c2a95-38f6-56c0-a078-b78255e10456",
                         "port_number": 0
@@ -1723,8 +1732,8 @@
                         "label": {
                             "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
                             "text": "eth4",
-                            "x": 64,
-                            "y": 68
+                            "x": 67,
+                            "y": 52
                         },
                         "node_id": "f43c2a95-38f6-56c0-a078-b78255e10456",
                         "port_number": 0
@@ -3078,6 +3087,36 @@
                     }
                 ],
                 "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "a292f790-cbf4-4e73-8d60-0b62f7775a07",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 5,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 11.0;font-weight: bold;fill: #7a0000;fill-opacity: 1.0;",
+                            "text": "eth5",
+                            "x": -40,
+                            "y": 52
+                        },
+                        "node_id": "f43c2a95-38f6-56c0-a078-b78255e10456",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "style": "font-family: TypeWriter;font-size: 9.0;font-weight: normal;fill: #202020;fill-opacity: 1.0;",
+                            "text": "",
+                            "x": 0,
+                            "y": 0
+                        },
+                        "node_id": "0a771881-9ae7-4748-bfa9-77dff3de28e1",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
             }
         ],
         "nodes": [
@@ -3566,7 +3605,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "8ff44a7e24259ae8651ff2148c4eacfb2435a4f1c09f3656214a85fb7a0de4e3",
+                    "container_id": "feb4447166b772f41761856d20f03f11e9c867cb380d0bbb8de91f9f0b8e496a",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3609,14 +3648,14 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "211c0cc2f5c0c7c0bcb365cf0e8b86469d41695364861bc5ed3a2e4275a7faff",
+                    "container_id": "dff16eacd4f9dbde7cfe34e839197cdfc421a0a6ff45a2f3dc589d960fee7124",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/etc/nginx/empresa",
                         "/etc/nginx/certs"
                     ],
-                    "image": "nginx:alpine",
+                    "image": "nginx:1.31.8-alpine",
                     "mac_address": "02:42:cf:1c:d4:00",
                     "start_command": "nginx -c /etc/nginx/empresa/nginx.conf -g \"daemon off;\"",
                     "usage": ""
@@ -3935,7 +3974,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "751c0a5f7837cab7468663bcfd4d3f9185e3ff72947ecb7fd627ed712eb5687e",
+                    "container_id": "027dc97cd41c0ee9fefb1679070a6ba00aa3ed6440f56ef662880bfcbec8b977",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -3947,7 +3986,7 @@
                 "symbol": ":/symbols/affinity/square/green/switch.svg",
                 "template_id": "7b8dc427-05ac-4297-a1d5-71a8c349c12f",
                 "width": 60,
-                "x": -2460,
+                "x": -2545,
                 "y": 530,
                 "z": 1
             },
@@ -3978,7 +4017,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "e35f47815cf6a60b450c41d5b1a6b6bf71f31f4b884f4be6e9ded0921344dd56",
+                    "container_id": "5f9478be3c8bf4a26020665c69f339aa3b141c01dfc41c5564e53b92c10c5907",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4021,7 +4060,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "221b8e35d4f569a58ebf2e56dbf9e0161ae354d5cfb126f0d07c8ace3d951d47",
+                    "container_id": "c602683609bfdbfc5c217fff09ca464005b78091d295caf794cfe5a95de00f19",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4064,7 +4103,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "6c30d8690b980f1e9d70d6a293d2f6e41ff12c9f2c3d30645bb31abcb4a7bf7b",
+                    "container_id": "e1f4e1bc0e1f73d07f4a0a1147fe8fa0b8ca0f20f56e3953c27a5f1779b43262",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4107,11 +4146,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "4ebaaa987034d02b7221ab630ecf978382a063b1b3708fc2597fdb9be1af25d3",
+                    "container_id": "3d28ad51a1eecc1df6fba8fe98468bdb3d7feb83802da6b4c9f01f02ae067fe5",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:41:62:3f:00",
                     "start_command": null,
                     "usage": ""
@@ -4150,11 +4189,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "9056d4e07e519069b664719ffed7123497e6f3fa083343002fa772c6b43ea48c",
+                    "container_id": "56306edf9e2f3ed5187271eded4119f7f75172126e237c64b47aa8bdc71457dd",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:88:6e:e4:00",
                     "start_command": null,
                     "usage": ""
@@ -4193,11 +4232,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "01e09f5257f7fa007f3a31bdd4271254245ce29b4bea70a52580b1fe2adc17f5",
+                    "container_id": "be6c0640df7a83064ea703a2038211d6a5de0c0b4cdd66102e20801fd7d0e2b1",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:45:93:05:00",
                     "start_command": null,
                     "usage": ""
@@ -4236,11 +4275,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "367482d0962d90cd946120951805789a142a8b332c86c80fb1b4f10d696ae732",
+                    "container_id": "f81de8d6d38d07004ebcdaa178d19ad899be7b5e00250dc80af6a27770b214fc",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:ab:a1:a2:00",
                     "start_command": null,
                     "usage": ""
@@ -4279,11 +4318,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "7dbd58812827d2df7adf57d0b83575608191b092b035bfd7830714412ba6bfd1",
+                    "container_id": "8207574da889535797f9d97f1dfceae6139541989de73938e925efba9a5ef4e0",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:38:2f:ff:00",
                     "start_command": null,
                     "usage": ""
@@ -4322,11 +4361,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "9ddac2e5af501894ba1c5a3e7bcfa6d0a0b9b18b932a42a0e2c4a6588e38a428",
+                    "container_id": "8666686c2600166d2b49ec5318b127dc43d1473fddef565e4b248a10bc0d0249",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:e8:65:3e:00",
                     "start_command": null,
                     "usage": ""
@@ -4365,13 +4404,13 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "048c265e4e13ddcc72134c99dcf6932c25b3a6c3da7fb41dac3c19bc1140ac22",
+                    "container_id": "daace6f8f8d54809116eecb5e392cf335cf1c291e5d18523a1ae411d8cc3e3d0",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/data"
                     ],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:d4:28:47:00",
                     "start_command": null,
                     "usage": ""
@@ -4410,11 +4449,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "ca0dbfff1b750d4736220c71bf7200611f6ab8a2d963742608457fd5078e02da",
+                    "container_id": "d9c81692701ef1f18d37aac3b0b1705df7d318354b4b8dfb33deafa3a79be110",
                     "environment": "",
                     "extra_hosts": "",
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:2b:47:d0:00",
                     "start_command": null,
                     "usage": ""
@@ -4453,11 +4492,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "b175ab34ff4ff098613bb044d79c8727a5f83c9f8794de7b161b69636b04386d",
+                    "container_id": "6e21dc1817593c7c053558cb3bbdf41589fa3e77a3b88d1aa7b79fdbb5241795",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:22:df:bd:00",
                     "start_command": null,
                     "usage": ""
@@ -4496,14 +4535,14 @@
                     "console_http_path": "/",
                     "console_http_port": 9090,
                     "console_resolution": "1024x768",
-                    "container_id": "75c2a31ee04a74d8a1ee54fe8d5b356b56a360f2efbb806ad200851a28c01ffc",
+                    "container_id": "4280e74db0f7e74516f1f4817e354884232cc8a1c1a1c85d506a9ef3adfcfa9d",
                     "environment": "SHELL=/bin/sh",
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/data",
                         "/var/run"
                     ],
-                    "image": "prom/prometheus:latest",
+                    "image": "prom/prometheus:v3.16.0",
                     "mac_address": "02:42:d6:a1:4c:00",
                     "start_command": "--config.file=/data/prometheus.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=7d --web.enable-lifecycle",
                     "usage": ""
@@ -4542,13 +4581,13 @@
                     "console_http_path": "/",
                     "console_http_port": 3000,
                     "console_resolution": "1024x768",
-                    "container_id": "ef567aba0420da46f0414cb5b894eb467b5bdd94db8aecb9b140e6bdec226e84",
+                    "container_id": "55f4db21445016f07c5f52d93fe132c9fd1da87d4dc0bb7b53a6a941b6406a60",
                     "environment": "GF_SECURITY_ADMIN_USER=admin\nGF_SECURITY_ADMIN_PASSWORD__FILE=/data/admin_pass\nGF_PATHS_PROVISIONING=/data/provisioning\nGF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/data/dashboards/red_rac.json\nGF_ANALYTICS_REPORTING_ENABLED=false\nGF_ANALYTICS_CHECK_FOR_UPDATES=false\nGF_USERS_DEFAULT_LANGUAGE=es-ES\nSHELL=/bin/sh",
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/data"
                     ],
-                    "image": "grafana/grafana:latest",
+                    "image": "grafana/grafana:13.3.0",
                     "mac_address": "02:42:08:eb:50:00",
                     "start_command": null,
                     "usage": ""
@@ -4587,11 +4626,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "0696aad9bd407849f793d2b19552030498145ac7ecc5c38fe9855f1625ec3347",
+                    "container_id": "0bc9a7b31119bda34ef92af2c7b06d1db493d37a674439a579a29818cd0a7bd4",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:87:4d:34:00",
                     "start_command": null,
                     "usage": ""
@@ -4630,11 +4669,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "ea88eae84c70a1a3de3c65c7c2091564be343da4e4815a2f8f59f5bbf02d6c6e",
+                    "container_id": "e090f431df7ec1e65bc4eeb2fba2b5649fade5cbd8f099349aaee78cc6035285",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:85:57:dc:00",
                     "start_command": null,
                     "usage": ""
@@ -4673,13 +4712,13 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "cd5d73900a5ec21d60bc2988e3503c4565cd032bd9d48ad278aea55fe1629d81",
+                    "container_id": "c64a230a6e5e6a68749dfbe7a00faff663df8c9566eb484066c2f28c8f68c982",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/data"
                     ],
-                    "image": "freeradius/freeradius-server:latest",
+                    "image": "freeradius/freeradius-server:3.2.10",
                     "mac_address": "02:42:57:9d:16:00",
                     "start_command": "sh -c \"cp /data/clients.conf /etc/freeradius/clients.conf && cp /data/authorize /etc/freeradius/mods-config/files/authorize && exec freeradius -f -l stdout\"",
                     "usage": ""
@@ -4858,7 +4897,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "1d656eb2a31c727df8fd81ed7572d4b98b4b0b277966946b3186c0394ca99203",
+                    "container_id": "242a6b2d291798e099d1bc7ad7b60ed561a7854d32d29d62c19ac85777e2bb30",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4901,7 +4940,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "a134d5086b17fe9d2a623acbfcacd7647d60ee6c0bc9f30b793b6573662a990a",
+                    "container_id": "3c77fa5bc23a7677308fc0fb0d075fd7013e8f9a94baf9a6a03991cc41e00402",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -4944,11 +4983,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "aad9380ec2df822432e1b22c03e5f6ff34b7f9ab6ae55f26798f0c0b55069e1f",
+                    "container_id": "454bfc53c017eb7275b180193a092dbc5e9dd1fca1e7e48a0f1af47430da78cc",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:bb:72:69:00",
                     "start_command": null,
                     "usage": ""
@@ -4987,11 +5026,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "fb5bb8a1f57fb16b1ac1025a1e776406ff93788a833655b7a4f598d0c549cf42",
+                    "container_id": "b1e4acecb6a42b3ce14453db1cd402eb2bb9b40b271647653c909322a160925c",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:84:49:34:00",
                     "start_command": null,
                     "usage": ""
@@ -5030,11 +5069,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "74c0eed392e43513243b0d919e6e1ab4cdae22128b187921450b1cfcf7cce677",
+                    "container_id": "16caca98387d9f67294917c2ce5ec6a262aaeaa8badda5c6e79465fd77c21105",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:4d:0c:d6:00",
                     "start_command": null,
                     "usage": ""
@@ -5073,11 +5112,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "08b67b8af569f12587ce523f49052288fffed514328c2b5520192b3a9bb3ded0",
+                    "container_id": "5c7835b1916a395c01a7c3065beaa8f4f50f9ce8be2bed2fb402d37e42f0514a",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:01:1a:3f:00",
                     "start_command": null,
                     "usage": ""
@@ -5116,11 +5155,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "5cb5fc02149792dee8eb544c66efb56217cec64dd4ea25fa2404315da5fee770",
+                    "container_id": "eeb5be224304ea792dc3e0e6165d8118f058de3abe524c7a8ff341c5ce37f3b7",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:eb:af:4e:00",
                     "start_command": null,
                     "usage": ""
@@ -5159,11 +5198,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "67ed4746b1d12538011b816bf77bab0409072e88d8f9394a196a7c6f47d00efa",
+                    "container_id": "e0a14e02a2fed731e39581be3050729103c6df940a26a621fe580ea027138466",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:bc:52:8d:00",
                     "start_command": null,
                     "usage": ""
@@ -5202,13 +5241,13 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "b8f9752eece789d009f06a11ac6481948c1fe5fa70cc396ca6b2e39f81d37e7f",
+                    "container_id": "310f76ad8e7733a3917f9393e30ee720bebe6bb317ebdf3892e23ebcb25ce044",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/data"
                     ],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:c0:4c:f6:00",
                     "start_command": null,
                     "usage": ""
@@ -5387,7 +5426,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "aa7a93b289c430827e25175f8e258790f057964f5344be11f95bbc8066931784",
+                    "container_id": "f663418ad9c1b51f56f12ac93fd937eedd580481c90c0e1b47dbaf885601ea46",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -5430,7 +5469,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "21f9e993e57fcb47bd12f00f39f12cd7846725cd93dafeaaac71ff0857151823",
+                    "container_id": "3f2611f1b29020975ee1c72c1054ad88803b7332038780a3c8d1271f175f9ec5",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -5473,11 +5512,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "e4eff54b60c131413d0fec430e8fed0c4ea0d6d4f4289708e5a1c05e0e12caba",
+                    "container_id": "3d12a6fafed3485754da4392d85ddd9189f3713a158df5c1e8391d0b113fa058",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:ed:64:ff:00",
                     "start_command": null,
                     "usage": ""
@@ -5516,11 +5555,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "13d1653c34a5b7bd3cf334dc466debab58b06f95e985f2059f2d2a68d938f653",
+                    "container_id": "22fe512853ce534c5a87f268e5bcbeb12f8a6a07842f729638cfe042cbe0adde",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:29:b7:aa:00",
                     "start_command": null,
                     "usage": ""
@@ -5559,11 +5598,11 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "d024959a242af30748b227ad105e66e865cbf440855d68feadfb9eeea91b786d",
+                    "container_id": "ebeb7e7bff0f6c15dcf992bcb31f6fef468d895373dc9cd0927f0673777f7b83",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:32:a2:96:00",
                     "start_command": null,
                     "usage": ""
@@ -5602,13 +5641,13 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "235de0da37f4cc4b724f4de46c9d38ddc1e2c2b9f6a36fe24f3da354f553dc06",
+                    "container_id": "8598fceb44c16d28e64d6ff9749d7cec9e2b4fcf620fa78e2d71e17ae4f49463",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/data"
                     ],
-                    "image": "alpine:latest",
+                    "image": "alpine:3.24.2",
                     "mac_address": "02:42:cb:f6:08:00",
                     "start_command": null,
                     "usage": ""
@@ -5647,7 +5686,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "4f7d5dc292ec03d540c08b7868df783f3adb21384c00b54a0ce329ac145da8a6",
+                    "container_id": "e518cfec456bef3c3327d57d6596d6dd04be6c6eefc57d27f4a1c56445436b11",
                     "environment": "",
                     "extra_hosts": "",
                     "extra_volumes": [],
@@ -5690,7 +5729,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "3d25106d214a09d4731528bffc47314a8b0cf8b4f41f4cc6636f55e80f3737fe",
+                    "container_id": "78a32ec2fc3d3b0da7f2a9543be99c65156b47d6115f4de1cb94ceea12240204",
                     "environment": "",
                     "extra_hosts": "",
                     "extra_volumes": [],
@@ -5733,13 +5772,13 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "5172f384fd609cd40885311531973aa913cfa5e738c00f5f0e596f99d85f64e7",
+                    "container_id": "237d830c0cfb7861df2c3e17204288012a91a8ffa461eba2f59488637bdc3f22",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/data"
                     ],
-                    "image": "prom/snmp-exporter:latest",
+                    "image": "prom/snmp-exporter:v0.31.0",
                     "mac_address": "02:42:40:61:d7:00",
                     "start_command": "--config.file=/etc/snmp_exporter/snmp.yml --config.file=/data/auth.yml",
                     "usage": ""
@@ -5778,14 +5817,14 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "b4beb5ba00e0a7cb89e4b568da1b55735acdbebe7a3bfd4b1e01dc8a808cb814",
+                    "container_id": "b0bb4634f90742d1361849f84b91174dba7142db6203a77f9d14beff67bcd85e",
                     "environment": "",
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/var/log",
                         "/data"
                     ],
-                    "image": "balabit/syslog-ng:latest",
+                    "image": "balabit/syslog-ng:4.13.1",
                     "mac_address": "02:42:55:5e:9e:00",
                     "start_command": "-f /data/syslog-ng.conf",
                     "usage": ""
@@ -5824,13 +5863,13 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "f9149e4a989067b7f123a4d7ef6783bc2e7a43e13d2522f1eda013c085fe783e",
+                    "container_id": "40bdb11ab604c771b3d38a79bc2783a4a4149a861a2c1d2cf5b472864269580d",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [
                         "/etc/wireguard"
                     ],
-                    "image": "procustodibus/wireguard:latest",
+                    "image": "procustodibus/wireguard:v1.0.20260223",
                     "mac_address": "02:42:4f:6b:ec:00",
                     "start_command": null,
                     "usage": ""
@@ -5869,7 +5908,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "cec873c96677a3ca805fdef243163d9e6f13f98f98583184f00c42e05105362e",
+                    "container_id": "a50803be2d1885c3a23ed8656d90359d9360db44bdce6948de5badbbb255957e",
                     "environment": "SHELL=/bin/sh",
                     "extra_hosts": null,
                     "extra_volumes": [
@@ -5915,7 +5954,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "c3da378b77ae2e4ec0da6f48833c69811b592e07cc6e76b887a7a981620efd4e",
+                    "container_id": "2cb4d6852b3540aa0b30a7e1339530e492b888971efd3fe9056e5470578f1709",
                     "environment": "",
                     "extra_hosts": null,
                     "extra_volumes": [
@@ -5932,11 +5971,54 @@
                 "x": -24,
                 "y": -475,
                 "z": 1
+            },
+            {
+                "compute_id": "vm",
+                "console": 5900,
+                "console_auto_start": false,
+                "console_type": "vnc",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 12.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "HQ-NAVEGADOR",
+                    "x": -22,
+                    "y": 63
+                },
+                "locked": false,
+                "name": "HQ-NAVEGADOR",
+                "node_id": "0a771881-9ae7-4748-bfa9-77dff3de28e1",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 1,
+                    "aux": 5103,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1280x800",
+                    "container_id": "906f7e27543d46d9f6e58063c4506301c3b7ffd58054d76a16830b8eeb44b049",
+                    "environment": null,
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "gns3/webterm:latest",
+                    "mac_address": "02:42:77:18:81:00",
+                    "start_command": null,
+                    "usage": ""
+                },
+                "symbol": ":/symbols/firefox.svg",
+                "template_id": null,
+                "width": 65,
+                "x": -2802,
+                "y": 850,
+                "z": 1
             }
         ]
     },
     "type": "topology",
     "variables": null,
     "version": "2.2.61",
-    "zoom": 36
+    "zoom": 18
 }

@@ -36,3 +36,13 @@ __pycache__/
 
 # Copia que GNS3 crea al guardar el proyecto
 *.gns3.backup
+
+# --- Auxiliares de LaTeX ---
+memoria/*.aux
+memoria/*.log
+memoria/*.toc
+memoria/*.out
+memoria/*.lof
+memoria/*.lot
+memoria/c1.txt
+memoria/*.listing

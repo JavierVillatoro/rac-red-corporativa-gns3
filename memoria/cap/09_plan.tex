@@ -1,0 +1,40 @@
+\chapter{Planificación y presupuesto}
+
+\section{Desarrollo del proyecto}
+\begin{table}[H]\centering\small
+\caption{Fases de la maqueta. Ninguna empezó hasta probar la anterior.}
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+\textbf{Fecha} & \textbf{Fase} & \textbf{Contenido} \\
+\midrule
+8 nov. & 1 & Topología, direcciones y proveedores \\
+15 nov. & 2 & OSPF en HQ \\
+17 nov. -- 8 dic. & 3 & VLAN, RSTP, VRRP, DHCP central, SLAAC y servidores \\
+17 dic. & 3b, 4 y 5 & Sucursales, firewalls y DMZ, túneles y teletrabajo \\
+17 -- 24 dic. & 6 & Monitorización, RADIUS, SIEM, IDS y Wi-Fi de empleados \\
+24 dic. & 7 & Pruebas de fallo y de carga, BFD y calidad de servicio \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Implantación en la empresa}
+Proponemos ocho semanas. Las sucursales van al final, con HQ ya probada, y cada una se cambia en un fin de semana.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1.32cm,y=0.58cm]
+  \foreach \s in {1,...,8} {\node[et] at (\s-0.5,0.55) {S\s}; \draw[black!12] (\s,0.2) -- (\s,-6.7);}
+  \draw[black!12] (0,0.2) -- (0,-6.7);
+  \foreach \i/\a/\b/\c/\t in {1/0/2/ugrgray/{Compra y recepción},2/1/3/ugrgray/{Cableado y armarios},3/2/4/grafazul/{HQ: core, distribución y acceso},4/3/5/grafazul/{HQ: borde, firewalls y DMZ},5/4/6/grafazul/{Gestión, SIEM e IDS},6/5/7/ugrred/{Sucursales B1 y B2},7/6/8/ugrred/{Pruebas, formación y entrega}}{
+    \node[font=\footnotesize,anchor=east] at (-0.1,-\i+0.4) {\t}; \fill[\c!75,rounded corners=1.5pt] (\a+0.05,-\i+0.1) rectangle (\b-0.05,-\i+0.7);}
+\end{tikzpicture}
+\caption{Plan de implantación.}
+\end{figure}
+
+\section{Presupuesto}
+Los precios de los equipos son los publicados por el fabricante o por tiendas en diciembre de 2026, sin IVA. Los que están en dólares se han contado a razón de un euro por dólar, lo que deja un pequeño colchón para transporte y cambio. Lo marcado como \textit{estimación} es un cálculo nuestro.
+
+\input{cap/tabla_presupuesto}
+
+A esto se añade el \textbf{coste anual}: unos 3.400~€ de soporte y repuestos (el 10\,\% de los equipos, estimado) y las cuotas de los proveedores de Internet, dos por sede, que dependen de la zona.
+
+\textbf{Licencias: cero.} RouterOS viene incluido con cada equipo y el resto del software (Prometheus, Grafana, Loki, Suricata, FreeRADIUS) es libre. Con otro fabricante, las licencias de los firewalls y de la monitorización serían un gasto que se repite cada año.

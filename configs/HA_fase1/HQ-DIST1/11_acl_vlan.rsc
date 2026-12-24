@@ -71,6 +71,8 @@
 /ip firewall filter add chain=forward connection-state=established,related,untracked action=accept comment="conexiones ya abiertas"
 /ip firewall filter add chain=forward protocol=udp dst-address-list=dhcp-srv dst-port=67 action=accept comment="renovaciones DHCP al servidor (todas las VLAN)"
 /ip firewall filter add chain=forward protocol=udp src-address-list=dhcp-srv src-port=67 action=accept comment="respuestas DHCP"
+/ip firewall filter add chain=forward dst-address=10.1.90.10 protocol=tcp dst-port=80,443 action=accept comment="web de la empresa: todos, tambien los invitados"
+/ip firewall filter add chain=forward src-address=10.1.90.10 protocol=tcp src-port=80,443 action=accept comment="respuestas de la web (pueden volver por el otro DIST)"
 /ip firewall filter add chain=forward src-address-list=invitados dst-address-list=internas action=drop log=yes log-prefix="VLAN-GUEST" comment="invitados -> red interna: denegado"
 /ip firewall filter add chain=forward src-address-list=internas dst-address-list=invitados action=drop comment="nadie inicia conexiones hacia los invitados"
 /ip firewall filter add chain=forward dst-address=10.1.80.0/24 src-address-list=computo-ok action=accept comment="computo: Investigacion, Soporte y gestion"
@@ -80,6 +82,8 @@
 /ip firewall filter add chain=forward dst-address=10.1.70.0/24 src-address-list=almacen-ok action=accept comment="almacenamiento: empleados, gestion y teletrabajo"
 /ip firewall filter add chain=forward dst-address=10.1.70.0/24 action=drop log=yes log-prefix="VLAN-STO" comment="almacenamiento: resto denegado"
 /ipv6 firewall filter add chain=forward connection-state=established,related,untracked action=accept
+/ipv6 firewall filter add chain=forward dst-address=2001:db8:1:90::10/128 protocol=tcp dst-port=80,443 action=accept comment="web de la empresa: todos"
+/ipv6 firewall filter add chain=forward src-address=2001:db8:1:90::10/128 protocol=tcp src-port=80,443 action=accept comment="respuestas de la web (pueden volver por el otro DIST)"
 /ipv6 firewall filter add chain=forward src-address-list=invitados dst-address-list=internas action=drop log=yes log-prefix="VLAN6-GUEST" comment="invitados -> red interna"
 /ipv6 firewall filter add chain=forward src-address-list=internas dst-address-list=invitados action=drop
 /ipv6 firewall filter add chain=forward dst-address=fdce:f6ae:a8d8:1080::/64 src-address-list=computo-ok action=accept comment="computo"

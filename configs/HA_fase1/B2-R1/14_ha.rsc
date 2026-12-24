@@ -3,7 +3,8 @@
 # por caido, sin esperar los 40 s de OSPF.
 /routing bfd configuration add interfaces=all min-tx=300ms min-rx=300ms multiplier=4 comment="BFD para OSPF"
 /routing ospf interface-template set [find where !passive] use-bfd=yes
-# A veces, tras arrancar, el bridge no reenvia ninguna trama de VLAN (RX = 0) y deja aislada la sede, aunque RSTP diga
-# "forwarding". Se comprueba cada 10 s: si no ha recibido nada, se reinicia el filtrado de VLAN y se avisa al syslog.
-/system script add name=vigila-bridge source=":if ([/interface get br-b2 rx-packet]=0) do={/interface bridge {set br-b2 vlan-filtering=no;set br-b2 vlan-filtering=yes};:log warning vigila-bridge}"
+# A veces, tras arrancar, uno o varios puertos del bridge no reenvian las VLAN aunque RSTP diga "forwarding", y dejan
+# aislados a los equipos de detras. Cada 10 s se mide lo que sale por cada puerto en 5 s: un puerto sano pasa de 20 tramas
+# (solo VRRP ya da varias por segundo) y uno averiado envia 2-7 (BPDU). Con menos de 12 se reinicia el filtrado y se avisa.
+/system script add name=vigila-bridge source={:local b [/interface bridge port find where forwarding];:local a ({});:local i 0;:local m false;:foreach p in=$b do={:set a ($a,[/interface get [/interface bridge port get $p interface] tx-packet])};:delay 5s;:foreach p in=$b do={:if ([/interface bridge port get $p forwarding] && ([/interface get [/interface bridge port get $p interface] tx-packet]-($a->$i))<12) do={:set m true};:set i ($i+1)};:if ($m) do={/interface bridge set br-b2 vlan-filtering=no;/interface bridge set br-b2 vlan-filtering=yes;:log warning vigila-bridge}}
 /system scheduler add name=vigila-bridge start-time=startup interval=10s on-event="/system script run vigila-bridge"

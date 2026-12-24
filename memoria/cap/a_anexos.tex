@@ -1,0 +1,27 @@
+\chapter{Cómo abrir y comprobar el proyecto}
+\begin{enumerate}
+  \item \textbf{Requisitos:} GNS3 2.2 con su máquina virtual (8~GB de RAM, 4 CPU y virtualización anidada) y conexión a Internet la primera vez, para descargar las imágenes de los contenedores.
+  \item \textbf{Abrir} el fichero \cod{.gns3project} con \textit{File $\rightarrow$ Import portable project}. Lleva los discos de los equipos con toda la configuración.
+  \item \textbf{Arrancar} todos los nodos y esperar unos cinco minutos.
+  \item \textbf{Consolas:} doble clic en cada equipo. Routers: usuario \cod{admin}, clave \cod{admin}.
+  \item \textbf{Paneles:} doble clic en HQ-GRAFANA (mismas credenciales; si propone cambiar la clave, \textit{Skip}).
+  \item \textbf{Navegador:} doble clic en HQ-NAVEGADOR. El aviso de seguridad de la web de la empresa se debe a que su certificado es autofirmado.
+\end{enumerate}
+
+\begin{table}[H]\centering\small
+\caption{Cinco comprobaciones rápidas.}
+\begin{tabularx}{\linewidth}{@{}lP{6.1cm}L@{}}
+\toprule
+\textbf{Equipo} & \textbf{Orden} & \textbf{Resultado esperado} \\
+\midrule
+HQ-PC-INV & \cod{ping 10.1.80.10} & Responde: Investigación llega al cómputo \\
+HQ-PC-COM & \cod{ping 10.1.80.10} & No responde, y sale en el panel de seguridad \\
+HQ-PC-INV & \cod{ping 8.8.8.8} y apagar HQ-FW1 & Se pierden uno o dos y sigue \\
+HQ-CORE1 & \cod{/routing bfd session print} & 10 sesiones en estado \cod{up} \\
+TELETRAB & \cod{wget -O - "http://203.0.113.34/?f=/etc/passwd"} & Aviso del IDS en el panel \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Pruebas de permisos y servicios}\label{an:politicas}
+\input{cap/tabla_politicas}

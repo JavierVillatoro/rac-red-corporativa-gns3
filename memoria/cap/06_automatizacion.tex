@@ -1,0 +1,72 @@
+\chapter{Implementación automatizada}\label{cap:auto}
+
+Configurar 14 routers a mano es lento y, sobre todo, irrepetible: a la semana nadie recuerda qué se tecleó en cada uno. Hemos tratado la configuración como código. Está en ficheros de texto, un programa la aplica y Git guarda cada cambio con su motivo.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.75cm]
+  \node[eqa] (g) {\textbf{Ficheros .rsc}\\uno por router\\y por fase};
+  \node[eqr,right=of g] (p) {\textbf{push\_config.py}\\elige la fase,\\envía y comprueba};
+  \node[eq,right=1.35cm of p] (t) {\textbf{Consola}\\de cada nodo\\en GNS3};
+  \node[eq,right=of t] (r) {\textbf{Router}\\ejecuta línea\\a línea};
+  \node[eq,below=0.7cm of p] (l) {Registro por router:\\órdenes, errores};
+  \draw[fl] (g) -- (p); \draw[fl] (p) -- node[et,above]{Telnet} (t); \draw[fl] (t) -- (r);
+  \draw[fl] (r.south) |- ([yshift=0pt]l.east); \draw[fl] (p) -- (l);
+\end{tikzpicture}
+\caption{Del repositorio al router. Las claves no están en los ficheros: el programa las lee de un archivo local que no se sube.}
+\end{figure}
+
+\section{Los ficheros de configuración}
+Cada router tiene una carpeta con ficheros numerados por fase. Son órdenes normales de RouterOS, las mismas que se escribirían a mano, con comentarios.
+
+\begin{table}[H]\centering\small
+\caption{Fases de configuración: 108 ficheros \texttt{.rsc} y unas 1.900 líneas.}
+\begin{tabularx}{\linewidth}{@{}lL@{\hspace{1em}}lL@{}}
+\toprule
+\textbf{Fase} & \textbf{Contenido} & \textbf{Fase} & \textbf{Contenido} \\
+\midrule
+01 & Direcciones IPv4 e IPv6 & 11 & NAT, firewalls, DMZ y filtros entre VLAN \\
+02 & OSPFv2 y OSPFv3 & 12 & Túneles WireGuard \\
+04--05 & VLAN, RSTP y sus direcciones & 13 & SNMPv3, syslog y RADIUS \\
+06 & VRRP & 14 & BFD y vigilancia del arranque \\
+07--10 & DHCP, SLAAC, servidores y \textit{relay} & 17 & Calidad de servicio \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\linewidth]{rsc.png}
+\caption{Fichero \texttt{02\_ospf.rsc} de HQ-FW1: OSPF para IPv4 y para IPv6.}
+\end{figure}
+
+\section{El programa de envío}
+GNS3 ofrece la consola de cada equipo por \textbf{Telnet}. \cod{push\_config.py} se conecta a ella, inicia sesión, manda las órdenes una a una y \textbf{espera la respuesta de cada una}. Si el router devuelve un error, lo apunta.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{push.png}
+\caption{Aplicación de la fase 04 en los dos equipos de distribución.}
+\end{figure}
+
+Usar Telnet no contradice el capítulo de seguridad: es la consola del simulador, el equivalente a enchufar un cable al equipo, y no pasa por la red de la empresa. En los routers, el servicio Telnet está desactivado. En una red real, el mismo programa trabajaría por SSH.
+
+\section{Pruebas también automáticas}
+Con la red en ficheros, probarla a mano tampoco tenía sentido. Escribimos un programa para cada tipo de prueba:
+
+\begin{table}[H]\centering\small
+\caption{Programas en Python del proyecto. Solo usan la biblioteca estándar.}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+\textbf{Programa} & \textbf{Qué hace} \\
+\midrule
+\cod{push\_config.py} & Aplica una fase en todos los routers a los que afecta \\
+\cod{wg\_pares.py} & Intercambia las claves públicas de los túneles \\
+\cod{subir\_servicios.py} & Configura Prometheus, Grafana, Loki, IDS, RADIUS y syslog por la API de GNS3 \\
+\cod{test\_fase1.py} & 49 pings entre routers, IPv4 e IPv6 \\
+\cod{test\_politicas.py} & 40 pruebas de permisos y servicios desde los equipos finales \\
+\cod{test\_fallos.py} & Apaga un equipo, mide el corte y lo vuelve a encender \\
+\cod{test\_carga.py} & Satura la red y cuenta falsas caídas de vecinos \\
+\cod{test\_seguridad.py} & Lanza ataques inofensivos y comprueba que el SIEM los recoge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La ventaja se nota al cambiar algo. Tras cada modificación repetimos las 40 pruebas en menos de un minuto; a mano habríamos dado por bueno que lo anterior seguía funcionando.

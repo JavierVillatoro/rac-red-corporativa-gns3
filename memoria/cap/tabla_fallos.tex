@@ -1,0 +1,32 @@
+\begin{small}
+\begin{longtable}{@{}lP{6.4cm}rrr@{}}
+\caption{Resultados completos, en segundos de corte.}\label{tab:fallos}\\
+\toprule \textbf{Equipo} & \textbf{Qué se comprueba} & \textbf{Sin BFD} & \textbf{Final} & \textbf{Al volver} \\ \midrule \endfirsthead
+\toprule \textbf{Equipo} & \textbf{Qué se comprueba} & \textbf{Sin BFD} & \textbf{Final} & \textbf{Al volver} \\ \midrule \endhead
+\bottomrule \endfoot
+HQ-FW1 & HQ $\rightarrow$ Internet & 38,6 & \textbf{1,8} & 0,2 \\
+ & HQ $\rightarrow$ web (DMZ) & 39,0 & \textbf{0,4} & 9,8 \\
+ & B1 $\rightarrow$ cómputo de HQ & 38,6 & \textbf{2,0} & 0,4 \\
+ & teletrabajo $\rightarrow$ almacenamiento & 38,6 & \textbf{1,8} & 0,2 \\
+\addlinespace[2pt]
+HQ-BORDER1 & HQ $\rightarrow$ Internet & 0,0 & \textbf{1,6} & 3,0 \\
+ & B1 $\rightarrow$ cómputo de HQ & 34,6 & \textbf{1,6} & 0,0 \\
+ & B2 $\rightarrow$ cómputo de HQ & 34,6 & \textbf{1,6} & 0,0 \\
+\addlinespace[2pt]
+HQ-DIST1 & VLAN 10 (pasarela en DIST1) $\rightarrow$ borde & 3,8 & \textbf{4,2} & 0,0 \\
+ & VLAN 40 (pasarela en DIST2) $\rightarrow$ almacenamiento & 4,0 & \textbf{4,4} & 0,0 \\
+ & VLAN 20 $\rightarrow$ borde por IPv6 & 6,4 & \textbf{4,6} & 0,0 \\
+ & B1 $\rightarrow$ cómputo de HQ & 29,4 & \textbf{4,0} & 0,0 \\
+\addlinespace[2pt]
+HQ-CORE1 & HQ $\rightarrow$ Internet & -- & \textbf{1,4} & 0,2 \\
+ & HQ $\rightarrow$ web & -- & \textbf{2,6} & 0,4 \\
+ & B1 $\rightarrow$ cómputo de HQ & -- & \textbf{0,0} & 0,0 \\
+\addlinespace[2pt]
+B1-R1 & B1 $\rightarrow$ cómputo de HQ & 3,8 & \textbf{5,6} & 0,2 \\
+ & B1 $\rightarrow$ Internet & 4,4 & \textbf{5,2} & 0,2 \\
+ & B1 $\rightarrow$ almacenamiento de HQ & 31,0 & \textbf{5,0} & 0,2 \\
+\addlinespace[2pt]
+B2-R1 & B2 $\rightarrow$ cómputo de HQ & -- & \textbf{5,0} & 0,0 \\
+ & B2 $\rightarrow$ Internet & -- & \textbf{5,0} & 0,2 \\
+\end{longtable}
+\end{small}

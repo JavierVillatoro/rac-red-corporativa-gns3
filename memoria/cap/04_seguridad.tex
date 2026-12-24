@@ -1,0 +1,69 @@
+\chapter{Seguridad}\label{cap:seguridad}
+
+El principio es de \textbf{confianza cero}: lo que no está permitido expresamente se deniega y queda registrado. La defensa se organiza en capas, para que un error en una no deje la red abierta.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.55cm]
+  \node[eqa] (int) {Internet};
+  \node[eq,right=of int] (bor) {\textbf{Borde}\\antisuplantación,\\NAT, solo 80/443\\y WireGuard};
+  \node[eqr,right=of bor] (fw) {\textbf{Firewall}\\política\\entre zonas};
+  \node[eq,right=of fw] (dis) {\textbf{Distribución}\\filtros entre\\departamentos};
+  \node[eqa,right=of dis] (srv) {Servidores\\y puestos};
+  \node[eqr,below=1.0cm of fw] (dmz) {\textbf{DMZ}\\web pública};
+  \node[eq,right=0.9cm of dmz] (ids) {\textbf{IDS}\\copia del tráfico};
+  \draw[fl] (int) -- (bor); \draw[fl] (bor) -- (fw); \draw[fl] (fw) -- (dis); \draw[fl] (dis) -- (srv);
+  \draw[fl] (fw) -- (dmz); \draw[fl,dashed] (dmz) -- (ids);
+\end{tikzpicture}
+\caption{Defensa en profundidad: qué filtra cada capa.}
+\end{figure}
+
+\section{Política de acceso}\label{sec:politica}
+\begin{table}[H]\centering\small
+\caption{Quién puede iniciar conexiones hacia dónde.}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Origen} & \textbf{Internet} & \textbf{Web} & \textbf{Almacen.} & \textbf{Cómputo} & \textbf{Gestión} \\
+\midrule
+Investigación, Soporte & Sí & Sí & Sí & \textbf{Sí} & No \\
+Comercial, Ventas, Cursos & Sí & Sí & Sí & No & No \\
+Invitados & Sí & Sí & No & No & No \\
+Teletrabajador & Propio & Sí & Sí & No & No \\
+Internet & -- & Sí & No & No & No \\
+DMZ (servidor web) & Sí & -- & No & No & No \\
+Gestión (VLAN 99) & Sí & Sí & Sí & Sí & Sí \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El tráfico entre departamentos se enruta en la distribución y no pasa por los firewalls, así que \textbf{se filtra allí}. Los firewalls se ocupan de lo que cruza entre Internet, la DMZ, las sucursales y la red interna.
+
+\begin{consola}{HQ-DIST1: reglas entre VLAN con sus contadores}
+[admin@HQ-DIST1] > /ip firewall filter print stats where chain=forward
+ # CHAIN    ACTION       BYTES  PACKETS
+;;; computo: Investigacion, Soporte y gestion
+ 5 forward  accept     226 800    2 700
+;;; computo: resto denegado
+ 6 forward  drop         3 024       36
+;;; gestion: VLAN 99 y routers
+ 7 forward  accept  11 437 085   19 808
+;;; gestion: resto denegado
+ 8 forward  drop           756        9
+\end{consola}
+
+\section{Zona pública (DMZ)}\label{sec:dmz}
+La web es lo único que se publica. Está en una red propia para que, si alguien la compromete, \textbf{no pueda saltar a la red interna}: la DMZ no puede iniciar conexiones hacia dentro. Se publica en 203.0.113.34, una dirección de la empresa y no de un proveedor, para que siga accesible si cae cualquiera de los dos. El puerto 80 solo redirige a HTTPS.
+
+\section{Firewalls en pareja}
+HQ-FW1 trabaja y HQ-FW2 espera. Comparten la dirección de la DMZ por VRRP, en IPv4 y en IPv6. No los usamos a la vez porque el reparto de carga mandaba la ida por uno y la vuelta por otro, y el segundo la descartaba al no conocer la conexión.
+
+\section{Administración de los equipos}
+\begin{itemize}
+  \item SSH y WinBox solo se admiten desde la VLAN de gestión; Telnet, FTP y la web de administración están desactivados.
+  \item Los administradores se identifican contra \textbf{RADIUS}. Una baja se tramita en un solo sitio, y si RADIUS no responde queda un usuario local.
+  \item La consulta de estado usa \textbf{SNMPv3}, con autenticación y cifrado. Las versiones anteriores envían la clave sin cifrar.
+  \item Los routers de borde no anuncian su modelo ni su versión hacia Internet.
+\end{itemize}
+
+\begin{ideaclave}{Claves de laboratorio}
+En la maqueta, los usuarios que teclea una persona tienen una clave trivial para poder evaluarla con comodidad. En producción serían robustas y distintas en cada equipo.
+\end{ideaclave}

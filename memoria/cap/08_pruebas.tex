@@ -1,0 +1,111 @@
+\chapter{Pruebas}\label{cap:pruebas}
+
+Un diseño redundante que no se ha probado es solo un diseño caro. Todas las pruebas de este capítulo se hicieron en la maqueta de GNS3 con los programas del capítulo~\ref{cap:auto}.
+
+\begin{table}[H]\centering\small
+\caption{Resumen de resultados.}
+\begin{tabularx}{\linewidth}{@{}Lcl@{}}
+\toprule
+\textbf{Prueba} & \textbf{Resultado} & \textbf{Programa} \\
+\midrule
+Conectividad entre routers, IPv4 e IPv6 & 49 de 49 & \cod{test\_fase1.py} \\
+Permisos y servicios desde los equipos & 40 de 40 & \cod{test\_politicas.py} \\
+Recuperación al apagar 6 equipos críticos & Todos recuperan & \cod{test\_fallos.py} \\
+Estabilidad con la red saturada & 0 falsas caídas & \cod{test\_carga.py} \\
+Detección de ataques & 5 de 5 tipos & \cod{test\_seguridad.py} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Redundancia paso a paso}
+Antes de automatizar comprobamos a mano que cada protocolo hacía su trabajo.
+
+\textbf{VRRP.} (1)~Un PC de Investigación hace ping al borde de HQ. (2)~Desactivamos la pasarela virtual de la VLAN~10 en HQ-DIST1. (3)~HQ-DIST2, que era respaldo, pasa a maestro (\cod{RM}) en esa VLAN y el ping continúa.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.94\linewidth]{ppt_vrrp.png}
+\caption{Prueba de VRRP en la VLAN 10.}
+\end{figure}
+
+\textbf{RSTP.} (1)~El mismo ping. (2)~Cortamos el cable entre HQ-DIST1 y SW-HQ-ACC1. (3)~HQ-DIST2 desbloquea el puerto que tenía en reserva, que pasa de \cod{alternate} a \cod{designated}. (4)~Se pierden 4 paquetes de 175, unos 4 segundos.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.97\linewidth]{ppt_rstp.png}
+\caption{Prueba de RSTP: se corta un cable y se activa el de reserva.}
+\end{figure}
+
+\section{Fallo de equipos completos}\label{sec:fallos}
+\textbf{Cómo se mide.} Varios PCs envían 5 pings por segundo a servicios reales mientras el programa apaga un router de golpe. El corte es el hueco más largo sin respuesta. Es el \textbf{caso peor}: en GNS3 los vecinos no ven caer el cable, como sí ocurre casi siempre en un equipo físico.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{graf_fallos.pdf}
+\caption{Peor corte que notan los usuarios al apagar cada equipo, antes y después de activar BFD.}\label{fig:fallos}
+\end{figure}
+
+\input{cap/tabla_fallos}
+
+Con OSPF solo, los cortes rondan los 30--40~s, justo lo que tarda su temporizador. Con BFD bajan un orden de magnitud. Lo que queda ya no depende de OSPF: al caer un equipo de distribución o un router de sucursal también tienen que actuar RSTP y VRRP, que necesitan unos segundos. Es una interpretación nuestra a partir de los temporizadores; no hemos medido cada protocolo por separado.
+
+También medimos la \textbf{vuelta}, cuando el equipo se enciende y recupera su papel. Suele pasar inadvertida; la excepción es HQ-FW1, cuyo regreso deja la web de la DMZ casi 10 segundos sin respuesta. En la práctica se evita devolviéndole el servicio fuera de horario.
+
+Mientras duran las pruebas, la monitorización hace su papel:
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\linewidth,trim=0 830 0 60,clip]{grafana_caida_HQ-BORDER1.png}
+\caption{Grafana con HQ-BORDER1 apagado. B2-R1 también aparece caído porque se vigilaba a través de ese borde.}
+\end{figure}
+
+\section{Permisos entre zonas}
+Los equipos finales intentan 40 conexiones, unas que deben funcionar y otras que no. Tan importante es que Investigación llegue al cómputo como que Comercial no llegue. La lista completa está en el anexo~\ref{an:politicas}.
+
+\begin{consola}{python test\_politicas.py (extracto)}
+OK    Investigacion (HQ) -> computo                        funciona
+OK    Comercial (HQ) -> computo                            bloqueado
+OK    Invitado (HQ) -> almacenamiento                      bloqueado
+OK    Investigacion (B1) -> computo de HQ por el tunel     funciona
+OK    Comercial (B1) -> computo de HQ                      bloqueado
+OK    Internet -> web publica (HTTPS)                      funciona
+OK    Internet -> SSH por la IP publica                    bloqueado
+OK    Teletrabajador -> almacenamiento por WireGuard       funciona
+OK    DMZ -> red interna                                   bloqueado
+40 de 40 correctas
+\end{consola}
+
+\section{Detección de ataques}\label{sec:ataques}
+Desde el equipo del teletrabajador, que está en Internet, lanzamos tres peticiones con patrones de ataque contra la web y un barrido de diez puertos contra el borde. Desde dentro, un invitado, un comercial y el propio servidor web intentan entrar donde no deben.
+
+\begin{consola}{HQ-IDS: avisos de Suricata}
+[**] [1:1000001:1] WEB inyeccion SQL [**] [Priority: 1] {TCP} 10.1.254.2:45878 -> 10.1.90.10:80
+[**] [1:1000002:1] WEB acceso a ficheros del sistema [**] [Priority: 1] {TCP} 10.1.254.2:45880 -> 10.1.90.10:80
+[**] [1:1000003:1] WEB herramienta de escaneo [**] [Priority: 2] {TCP} 10.1.254.2:45884 -> 10.1.90.10:80
+[**] [1:1000005:1] DMZ el servidor web intenta entrar en la red interna [**] {ICMP} 10.1.90.10 -> 10.1.70.10
+\end{consola}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\linewidth]{grafana_seguridad_siem.png}
+\caption{Panel de seguridad tras las pruebas. Abajo a la izquierda, los intentos fallidos del usuario \texttt{intruso} en un router.}
+\end{figure}
+
+Los cinco tipos de evento llegaron clasificados y las alertas del IDS y de accesos fallidos saltaron solas. La captura también enseña una limitación: \textbf{el IDS ve la dirección del borde (10.1.254.2) y no la del atacante}, porque el borde traduce el origen para que la respuesta vuelva por el mismo camino. La dirección real hay que buscarla en el borde.
+
+\section{Disponibilidad}\label{sec:disp}
+Con los tiempos medidos podemos estimar si se cumple el 0,999. Los valores de cada elemento son \textbf{supuestos nuestros} (0,995 por proveedor y 0,999 por equipo), no datos de un fabricante. En serie las disponibilidades se multiplican; en paralelo, $A = 1-\prod(1-A_i)$.
+
+\begin{table}[H]\centering\small
+\caption{Disponibilidad estimada de la conexión de HQ a Internet.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Caso} & \textbf{Disponibilidad} & \textbf{Caída al año} \\
+\midrule
+Sin duplicar nada (proveedor y cinco equipos en serie) & 0,99003 & 87 horas \\
+Todo duplicado, hasta la distribución & 0,99997 & 15 minutos \\
+Lo mismo, visto desde un puesto & 0,99897 & 9,0 horas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A los 15 minutos hay que sumar los cortes de cada conmutación. Con ocho equipos y dos fallos al año en cada uno, \textbf{antes de BFD serían 10 minutos más y ahora, menos de 2}. Según esta estimación, la sede cumple el objetivo con margen.
+
+\textbf{Un puesto concreto no llega}, aunque por poco (0,99897, 9,0 horas frente a 8,76): su conmutador de acceso es el único elemento sin pareja, porque un PC tiene un solo cable. No compensa duplicarlo; sí tener \textbf{un conmutador de repuesto configurado}, que convierte una avería de horas en un cambio de minutos.
+
+Dos avisos. Esto es un cálculo, no una medida: comprobar un 0,999 exigiría meses de funcionamiento real. Y la fórmula supone que los fallos son independientes, y no siempre lo son. Un error de configuración o un corte de luz afectan a la vez a los dos equipos de una pareja.

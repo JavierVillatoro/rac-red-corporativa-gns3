@@ -1,0 +1,67 @@
+\chapter{Problemas encontrados y soluciones}\label{cap:problemas}
+
+Este capítulo recoge lo que no salió a la primera. Los primeros problemas son los que más nos han enseñado; el resto está en una tabla.
+
+\section{Una descarga tumbaba la red}\label{sec:prob-qos}
+\textbf{Qué pasaba.} Con todo probado y BFD activo, abrimos la web de la UGR desde el Firefox de la maqueta (figura~\ref{fig:navegador}). La página cargó a medias y, de pronto, otros equipos se quedaron sin red.
+
+\textbf{La causa.} La licencia gratuita del CHR limita cada interfaz a 1~Mbps, y una sola página la llenaba. Los paquetes de BFD se quedaban atrapados en la cola, los vecinos no los recibían a tiempo y \textbf{se daba por muertos a routers que estaban vivos}. OSPF recalculaba las rutas, el tráfico saltaba a otro enlace, lo llenaba, y vuelta a empezar. Prometheus nos dio la pista: el enlace marcaba 1,1~Mbps y la CPU, menos del 5\,\%.
+
+Es decir, BFD había resuelto un problema y destapado otro. Nuestras pruebas anteriores no lo vieron porque \textbf{medían con la red vacía}.
+
+\textbf{La solución.} Una cola justa (FQ-CoDel) en cada interfaz y un reparto de los túneles para que la suma de las sucursales quepa en el enlace de HQ.
+
+Ajustar el límite tuvo su miga. Empezamos en 900~kbps y parecía bastar, hasta que Firefox se puso a descargar actualizaciones y un ping interno tardó más de 5 segundos. Estábamos tan cerca del tope de la licencia que la cola se formaba en su limitador, que no reparte, y ya no se vaciaba. \textbf{Con 800~kbps, y la misma descarga en marcha, el ping bajó de 5.423 a 11~ms.}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{graf_qos.pdf}
+\caption{La misma carga, 25 segundos inundando la red a propósito, sin y con calidad de servicio. Con QoS se da la mediana de tres medidas.}
+\end{figure}
+
+La carga de la figura es extrema: cuatro equipos envían varias veces más de lo que cabe. Las pérdidas y el retardo no desaparecen, pero en las tres medidas la red se mantuvo en pie, sin una sola falsa caída.
+
+En los equipos reales el límite de 1~Mbps no existe, pero el problema sí: aparecería con el enlace del proveedor lleno. La solución se queda en el diseño.
+
+\section{Puertos que no reenvían al arrancar}
+\textbf{Qué pasaba.} Al apagar B1-R1 la sede seguía funcionando. Al \textbf{encenderlo de nuevo}, B1 se quedó sin red. A B2 le había ocurrido lo mismo una semana antes.
+
+\textbf{Qué averiguamos.} RSTP decía que todo iba bien, pero los dos routers se creían maestros de VRRP, señal de que no se oían. Con el analizador de RouterOS vimos que las tramas de VLAN llegaban al puerto y el \textit{bridge} no recibía ninguna. No depende de la configuración: con la misma, los cuatro routers de sucursal arrancaron bien 8 de 8 veces cuando intentamos repetirlo. La causa interna no la conocemos; podría ser RouterOS al arrancar o las tarjetas de red virtuales.
+
+\textbf{El primer arreglo se quedó corto.} Pusimos una tarea que miraba si el \textit{bridge} había recibido algo desde el arranque. Al importar el proyecto exportado para comprobarlo, solo pasaron 17 de las 40 pruebas: esta vez fallaban \textbf{algunos puertos} de HQ-DIST1. El enlace con HQ-DIST2 funcionaba, así que el \textit{bridge} sí recibía tráfico y la tarea no veía nada raro.
+
+\textbf{La solución.} La tarea mira ahora puerto a puerto: cada 10~s mide lo que sale por cada uno durante 5~s. Un puerto sano envía unas 20 tramas o más, solo con los avisos de VRRP; uno averiado, menos de 8. Si encuentra uno, reinicia el filtrado de VLAN y lo apunta en el syslog. Ese mismo reinicio, hecho a mano, recuperó los cuatro puertos. Después apagamos y encendimos de golpe los seis routers tres veces, con 40 de 40 pruebas en cada una. El fallo no volvió a salir en ellas. En otro arranque la tarea actuó en los dos routers de B1, pero no sabemos si reparó el fallo o fue un aviso de más mientras arrancaban.
+
+\section{Dos equipos con la misma MAC}
+\textbf{Qué pasaba.} En esa misma importación, el PC de Soporte perdía entre el 25 y el 60\,\% de los pings, incluso a su propia pasarela. Los demás equipos del conmutador, ninguno.
+
+\textbf{La causa.} En la tabla de direcciones de SW-HQ-ACC2, la MAC del PC saltaba de un puerto a otro. La tenía también el punto de acceso Wi-Fi, y el DHCP les había dado la misma IP. En el proyecto sus MAC son distintas, pero GNS3 no las había aplicado en ese arranque; no sabemos por qué.
+
+\textbf{La solución.} Cada contenedor fija ahora su propia MAC antes de levantar la red. Lo aplicamos a los 34 con un programa (\cod{fijar\_mac.py}).
+
+\section{Prometheus y Grafana no arrancaban}
+\textbf{Qué pasaba.} Los contenedores figuraban encendidos, pero sus páginas no respondían. En la consola solo aparecía \cod{This account is not available}.
+
+\textbf{La causa.} GNS3 termina de arrancar un contenedor pasando al usuario que define su imagen. En estas, ese usuario no tiene intérprete de órdenes y el servicio moría sin llegar a empezar. El primer intento, forzar el usuario con una variable \cod{GNS3\_USER}, no sirvió porque GNS3 descarta las variables que empiezan por ese nombre.
+
+\textbf{La solución.} Indicar el intérprete con la variable \cod{SHELL=/bin/sh}.
+
+\section{Otros problemas}
+\begin{small}
+\begin{longtable}{@{}P{4.5cm}P{5.1cm}P{5.3cm}@{}}
+\caption{Otros problemas resueltos.}\\
+\toprule \textbf{Síntoma} & \textbf{Causa} & \textbf{Solución} \\ \midrule \endfirsthead
+\toprule \textbf{Síntoma} & \textbf{Causa} & \textbf{Solución} \\ \midrule \endhead
+\bottomrule \endfoot
+Las loopbacks no se anunciaban por OSPF & En RouterOS 7 \cod{passive} no lleva valor; con \cod{passive=yes} la orden fallaba & Corregir los ocho ficheros y revisar los errores tras cada envío \\
+El firewall cortaba conexiones válidas & Con ECMP, la ida iba por un firewall y la vuelta por el otro & Activo/pasivo por coste de OSPF \\
+La web no encontraba su pasarela & VRRP sobre un puerto físico del CHR no recibía el tráfico de la MAC virtual & VRRP sobre un \textit{bridge} \\
+Los servidores no tenían salida por IPv6 & RouterOS no envía RA si no hay prefijo que anunciar & Anunciar el prefijo y desactivar la autoconfiguración en el servidor \\
+HQ-FW2 no salía en Prometheus & Se llega a él a través de HQ-FW1, que lo bloqueaba & Permitir gestión hacia routers \\
+HQ-DIST1 no salía en Prometheus & Respondía con otra dirección & Fijar la loopback como origen de SNMP \\
+Alertas de interfaces caídas sin motivo & Las interfaces VRRP de respaldo figuran como caídas & Excluirlas de la alerta \\
+El teletrabajador perdía el túnel al reiniciar & El servicio de la imagen no arranca dentro de GNS3 & Levantarlo desde la configuración de red \\
+SSH visible desde los departamentos & El router aceptaba la conexión antes de rechazarla & Cerrarlo en el firewall \\
+Los invitados de HQ no abrían la web de la empresa & La regla que los aísla de la red interna incluía la DMZ & Permitir antes la web, en la ida y en la vuelta: la respuesta puede llegar por el otro equipo de distribución \\
+Una clave llegó al repositorio & GNS3 guarda las variables de los contenedores en el fichero del proyecto & Cambiarla y leerla de un fichero local \\
+\end{longtable}
+\end{small}

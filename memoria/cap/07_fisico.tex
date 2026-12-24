@@ -1,0 +1,28 @@
+\chapter{Diseño físico}\label{cap:fisico}
+
+Cada equipo de la maqueta corresponde a uno real. Mantenemos MikroTik porque así \textbf{la configuración probada sirve tal cual}: el sistema operativo es el mismo.
+
+\begin{small}
+\begin{longtable}{@{}P{3.5cm}P{4.3cm}cP{5.9cm}@{}}
+\caption{Equipos propuestos.}\label{tab:equipos}\\
+\toprule \textbf{Función} & \textbf{Modelo} & \textbf{Uds.} & \textbf{Motivo} \\ \midrule \endfirsthead
+\toprule \textbf{Función} & \textbf{Modelo} & \textbf{Uds.} & \textbf{Motivo} \\ \midrule \endhead
+\bottomrule \endfoot
+Borde de HQ & CCR2004-1G-12S+2XS & 2 & Puertos de 10 Gbps, de sobra para 200 Mbps cifrados \\
+Firewall de HQ & CCR2116-12G-4S+ & 2 & El equipo que más procesa: inspecciona todo lo que entra y sale \\
+Core y distribución & CRS326-24S+2Q+RM & 4 & Conmutación por hardware con 24 puertos de 10 Gbps \\
+Acceso de HQ & CRS354-48P-4S+2Q+RM & 5 & 240 puertos con PoE para 200 puestos, impresoras y Wi-Fi \\
+Servidores de HQ & CRS326-24S+2Q+RM & 2 & Servidores a 10 Gbps, cada pareja en un conmutador \\
+DMZ & CRS328-24P-4S+RM & 1 & Admite puerto espejo para el IDS \\
+Routers de sucursal & RB5009UG+S+IN & 4 & Dos por sede \\
+Acceso de B1 & CRS354-48P-4S+2Q+RM & 2 & 96 puertos para 50 puestos \\
+Acceso de B2 & CRS328-24P-4S+RM & 2 & 48 puertos para 10 puestos; dos por redundancia \\
+Wi-Fi & cAP ax (Wi-Fi 6) & 9 & 6 en HQ, 2 en B1 y 1 en B2 \\
+Servidores & Dell PowerEdge R260 & 6 & 2 almacenamiento, 2 cómputo, 1 web, 1 gestión e IDS \\
+SAI & APC SMT1500RMI2UC & 4 & 2 en HQ y 1 por sucursal \\
+\end{longtable}
+\end{small}
+
+Dos diferencias con la maqueta. En HQ hay \textbf{cinco conmutadores de acceso y no dos}, porque hacen falta puertos para 200 puestos; en GNS3 basta con dos para probar el diseño. Y en un equipo real el límite de 1~Mbps por interfaz desaparece, así que la cola de la sección~\ref{sec:qos} se ajusta al 80--95\,\% del caudal contratado con cada proveedor.
+
+\textbf{Colocación.} Los dos equipos de cada pareja van en \textbf{armarios distintos, con alimentación de SAI distintos}. Duplicar un router y enchufar los dos en la misma regleta no sirve de nada. Los dos proveedores deberían entrar además por acometidas diferentes.

@@ -1,0 +1,26 @@
+\chapter{Conclusiones}
+
+La red cumple lo que pedía el enunciado. La disponibilidad de 0,999 que nos pusimos por sede \textbf{se alcanza en la estimación, no está demostrada}: hemos medido lo que tarda la red en recuperarse, pero la frecuencia de los fallos es un supuesto. Lo que más valoramos es lo que hemos aprendido al probarla.
+
+\begin{itemize}
+  \item \textbf{Duplicar no basta.} La red tenía todo por duplicado desde el primer día y aun así tardaba 39 segundos en reaccionar. La redundancia la ponen los equipos; la rapidez, los protocolos y sus tiempos.
+  \item \textbf{Cada mejora hay que probarla con la red cargada.} BFD funcionaba de forma impecable hasta que alguien descargó una página.
+  \item \textbf{La vuelta también es un fallo.} El peor incidente no ocurrió al apagar un router sino al encenderlo.
+  \item \textbf{Automatizar compensa pronto.} Repetir todas las pruebas en un minuto nos permitió cambiar cosas sin miedo hasta el último día.
+\end{itemize}
+
+\section{Limitaciones}
+\begin{itemize}
+  \item No hemos medido rendimiento: la licencia gratuita lo impide. El dimensionado es un cálculo.
+  \item El Wi-Fi está probado en permisos y direcciones, no en radio ni en autenticación.
+  \item El IDS solo vigila la DMZ y no ve dentro de HTTPS.
+  \item La DMZ tiene un solo conmutador y un solo servidor web. Si fallan, cae la web pública, no la red de la empresa.
+  \item El teletrabajador depende de un solo borde. Si cae, tiene que conectarse a mano al otro.
+  \item Los servicios de gestión (Prometheus, Grafana, Loki) no están duplicados: si caen, la red sigue, pero a ciegas.
+\end{itemize}
+
+\section{Mejoras futuras}
+Un segundo servidor web, un segundo extremo para el teletrabajo, descifrar HTTPS en un balanceador para que lo vea el IDS, un DNS interno, duplicar la gestión y autenticar también los puertos de cable con 802.1X.
+
+\section{Herramientas utilizadas}
+GNS3, VMware, Visual Studio Code, Python, Git y GitHub. Nos hemos apoyado además en un asistente de inteligencia artificial (Claude) para escribir y depurar programas y configuraciones y para redactar esta memoria. Los resultados son de pruebas ejecutadas en la maqueta.

@@ -12,6 +12,7 @@
  ["HQ-PC-GUEST", "ping 8.8.8.8", "si", "Invitado (HQ) -> Internet"],
  ["HQ-PC-GUEST", "ping 10.1.70.10", "no", "Invitado (HQ) -> almacenamiento"],
  ["HQ-PC-GUEST", "ping 10.1.254.11", "no", "Invitado (HQ) -> router interno"],
+ ["HQ-PC-GUEST", "web https://10.1.90.10", "si", "Invitado (HQ) -> web de la empresa"],
  ["B1-PC-INV", "ping 10.1.80.10", "si", "Investigacion (B1) -> computo de HQ por el tunel"],
  ["B1-PC-INV", "ping fdce:f6ae:a8d8:1070::10", "si", "Investigacion (B1) -> almacenamiento de HQ por IPv6"],
  ["B1-PC-COM", "ping 10.1.80.10", "no", "Comercial (B1) -> computo de HQ"],

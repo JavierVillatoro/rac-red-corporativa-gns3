@@ -1,6 +1,6 @@
-# Pruebas de politica (24/12/2026 02:15)
+# Pruebas de politica (24/12/2026 02:53)
 
-39 de 39 correctas
+40 de 40 correctas
 
 | Prueba | Orden | Esperado | Resultado | |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@
 | Invitado (HQ) -> Internet | `ping 8.8.8.8` | funciona | funciona | OK |
 | Invitado (HQ) -> almacenamiento | `ping 10.1.70.10` | bloqueado | bloqueado | OK |
 | Invitado (HQ) -> router interno | `ping 10.1.254.11` | bloqueado | bloqueado | OK |
+| Invitado (HQ) -> web de la empresa | `web https://10.1.90.10` | funciona | funciona | OK |
 | Investigacion (B1) -> computo de HQ por el tunel | `ping 10.1.80.10` | funciona | funciona | OK |
 | Investigacion (B1) -> almacenamiento de HQ por IPv6 | `ping fdce:f6ae:a8d8:1070::10` | funciona | funciona | OK |
 | Comercial (B1) -> computo de HQ | `ping 10.1.80.10` | bloqueado | bloqueado | OK |

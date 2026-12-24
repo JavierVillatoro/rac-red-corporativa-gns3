@@ -1,0 +1,71 @@
+\chapter{Requisitos de diseño}
+
+\section{De negocio y técnicos}
+\begin{itemize}
+  \item \textbf{De negocio:} que un fallo no pare la actividad de una sede, que los datos de investigación no estén al alcance de toda la plantilla, que se pueda trabajar desde casa y que el mantenimiento no exija un técnico en cada oficina.
+  \item \textbf{Técnicos:} disponibilidad, seguridad, escalabilidad y gestionabilidad. Nos hemos fijado una \textbf{disponibilidad de 0,999} por sede (8,76 horas de caída al año). El enunciado no da una cifra: esta es nuestra.
+\end{itemize}
+
+\section{Usuarios, servicios y aplicaciones}
+\begin{table}[H]\centering\small
+\caption{Puestos fijos por departamento. El enunciado da el total de cada sede; el reparto es nuestro.}
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+\textbf{Departamento} & \textbf{VLAN} & \textbf{HQ} & \textbf{B1} & \textbf{B2} \\
+\midrule
+Investigación & 10 & 60 & 15 & 6 \\
+Comercial & 20 & 35 & 8 & -- \\
+Ventas & 30 & 35 & 10 & -- \\
+Cursos & 40 & 30 & 7 & 4 \\
+Soporte técnico & 50 & 40 & 10 & -- \\
+\midrule
+\textbf{Total} & & \textbf{200} & \textbf{50} & \textbf{10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A ellos se suman los invitados (VLAN~60 en las tres sedes) y los teletrabajadores. Los servicios propios son el almacenamiento, el cómputo (solo para Investigación y Soporte), la web pública y las herramientas de gestión.
+
+\section{Dimensionado}
+El enunciado fija un pico de 500~kbps por puesto. En el caso peor, con todos los puestos a la vez:
+
+\begin{table}[H]\centering\small
+\caption{Tráfico máximo y enlace propuesto.}
+\begin{tabularx}{\linewidth}{@{}Lrrl@{}}
+\toprule
+\textbf{Tramo} & \textbf{Puestos} & \textbf{Pico} & \textbf{Enlace propuesto} \\
+\midrule
+Conmutador de acceso de HQ (48 puertos) & 48 & 24 Mbps & 10 Gbps (0,2\,\%) \\
+HQ completa, en el core & 200 & 100 Mbps & 10 Gbps (1\,\%) \\
+B1 & 50 & 25 Mbps & 1 Gbps en la sede \\
+B2 & 10 & 5 Mbps & 1 Gbps en la sede \\
+Bordes de HQ: Internet propio y túneles & 260 & 130 Mbps & 200 Mbps por proveedor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La última fila es la que manda: si cae un proveedor de HQ, \textbf{el otro tiene que poder con todo}. Por eso cada enlace se contrata para el total (130~Mbps y un margen del 50\,\%) y no para la mitad.
+
+\needspace{9cm}
+\section{Cobertura del enunciado}
+\begin{small}
+\begin{longtable}{@{}P{5.2cm}P{8.6cm}c@{}}
+\caption{Cada requisito del enunciado y cómo se cubre.}\\
+\toprule \textbf{Requisito} & \textbf{Solución} & \textbf{Sección} \\ \midrule \endfirsthead
+\toprule \textbf{Requisito} & \textbf{Solución} & \textbf{Sección} \\ \midrule \endhead
+\bottomrule \endfoot
+Campus y dos sedes remotas & Tres sedes unidas por túneles cifrados, uno por cada proveedor & \ref{sec:tuneles} \\
+Conexiones de empleados e invitados & Wi-Fi con dos redes separadas en cada sede & \ref{sec:wifi} \\
+Cinco departamentos (dos en B2) & Una VLAN y una subred por departamento & \ref{sec:dir} \\
+Servidores con alta disponibilidad & Parejas repartidas entre dos conmutadores & \ref{sec:l2} \\
+Cómputo solo para Investigación y Soporte & Filtro entre VLAN en la distribución & \ref{sec:politica} \\
+Direcciones dinámicas y estáticas & DHCP con \textit{relay}, SLAAC en IPv6 y fijas en servidores & \ref{sec:dhcp} \\
+Encaminamiento dentro y entre sedes & OSPFv2 y OSPFv3 con BFD & \ref{sec:ospf} \\
+B2 solo IPv4; HQ y B1 con IPv6 & Doble pila en HQ y B1 & \ref{sec:dir} \\
+Web de la empresa pública & Servidor en la DMZ, publicado por HTTPS & \ref{sec:dmz} \\
+Internet para empleados e invitados & Salida local en cada sede, con NAT & \ref{sec:wan} \\
+Teletrabajo & VPN WireGuard hasta HQ & \ref{sec:tuneles} \\
+Comunicaciones seguras & WireGuard, HTTPS, SNMPv3 y SSH & \ref{cap:seguridad} \\
+Monitorización y detección de eventos & Prometheus, Grafana, SIEM e IDS & \ref{cap:gestion} \\
+\end{longtable}
+\end{small}

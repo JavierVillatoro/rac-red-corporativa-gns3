@@ -1,0 +1,16 @@
+\chapter{Objetivo y alcance}
+
+\section{Objetivo principal}
+Dar a la empresa, desde cero, una red que mantenga conectados a sus 260 puestos fijos, a sus invitados y a sus teletrabajadores aunque falle un equipo o un proveedor, que proteja sus servicios y que un equipo técnico pequeño pueda gestionar.
+
+\section{Alcance}
+El proyecto abarca las tres sedes completas: red local (cable y Wi-Fi), interconexión entre sedes, salida a Internet, zona pública (DMZ), servidores y gestión. Quedan fuera las aplicaciones que corran en los servidores, la telefonía y el cableado de los edificios, del que solo se da una estimación.
+
+\section{Punto de partida}
+No hay red previa: el enunciado pide un diseño desde cero, así que no procede caracterizar una red existente. Lo que sí hay que describir es el entorno en el que la hemos construido.
+
+La red está montada en \textbf{GNS3} con 58 nodos y 79 enlaces. Los routers, los firewalls y los conmutadores multicapa son MikroTik CHR 7.22.1, el sistema operativo real de los equipos de esa marca en una máquina virtual. Los conmutadores de acceso son Open vSwitch, y los equipos de usuario y los servidores, contenedores Docker. En la maqueta hay un PC por departamento que representa a todos sus puestos.
+
+\begin{ideaclave}{Por qué GNS3 y no Packet Tracer}
+Packet Tracer imita los comandos de los equipos. GNS3 ejecuta el software de verdad: los fallos que contamos en el capítulo~\ref{cap:problemas} son fallos reales, y buena parte de lo que hemos aprendido viene de resolverlos. El precio es que consume mucha más memoria y que la licencia gratuita del CHR limita cada interfaz a 1~Mbps \cite{chrlic}.
+\end{ideaclave}

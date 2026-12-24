@@ -1,0 +1,47 @@
+\begin{footnotesize}
+\begin{longtable}{@{}rP{7.2cm}P{5.3cm}l@{}}
+\toprule & \textbf{Prueba} & \textbf{Orden} & \textbf{Resultado} \\ \midrule \endhead
+\bottomrule \endfoot
+1 & Investigación (HQ) $\rightarrow$ cómputo & \texttt{ping 10.1.80.10} & Funciona \\
+2 & Soporte (HQ) $\rightarrow$ cómputo & \texttt{ping 10.1.80.10} & Funciona \\
+3 & Comercial (HQ) $\rightarrow$ cómputo & \texttt{ping 10.1.80.10} & Bloqueado \\
+4 & Comercial (HQ) $\rightarrow$ cómputo por IPv6 & \texttt{ping fdce:f6ae:a8d8:1080::10} & Bloqueado \\
+5 & Investigación (HQ) $\rightarrow$ cómputo por IPv6 & \texttt{ping fdce:f6ae:a8d8:1080::10} & Funciona \\
+6 & Comercial (HQ) $\rightarrow$ almacenamiento & \texttt{ping 10.1.70.10} & Funciona \\
+7 & Ventas (HQ) $\rightarrow$ gestión & \texttt{ping 10.1.99.10} & Bloqueado \\
+8 & Ventas (HQ) $\rightarrow$ SSH del router & \texttt{ssh 10.1.10.1} & Bloqueado \\
+9 & Cursos (HQ) $\rightarrow$ Internet & \texttt{ping 8.8.8.8} & Funciona \\
+10 & Cursos (HQ) $\rightarrow$ web de la empresa & \texttt{web 10.1.90.10} & Funciona \\
+11 & Invitado (HQ) $\rightarrow$ Internet & \texttt{ping 8.8.8.8} & Funciona \\
+12 & Invitado (HQ) $\rightarrow$ almacenamiento & \texttt{ping 10.1.70.10} & Bloqueado \\
+13 & Invitado (HQ) $\rightarrow$ router interno & \texttt{ping 10.1.254.11} & Bloqueado \\
+14 & Invitado (HQ) $\rightarrow$ web de la empresa & \texttt{web 10.1.90.10} & Funciona \\
+15 & Investigación (B1) $\rightarrow$ cómputo de HQ por el túnel & \texttt{ping 10.1.80.10} & Funciona \\
+16 & Investigación (B1) $\rightarrow$ almacenamiento de HQ por IPv6 & \texttt{ping fdce:f6ae:a8d8:1070::10} & Funciona \\
+17 & Comercial (B1) $\rightarrow$ cómputo de HQ & \texttt{ping 10.1.80.10} & Bloqueado \\
+18 & Ventas (B1) $\rightarrow$ almacenamiento de HQ & \texttt{ping 10.1.70.10} & Funciona \\
+19 & Invitado (B1) $\rightarrow$ almacenamiento de HQ & \texttt{ping 10.1.70.10} & Bloqueado \\
+20 & Invitado (B1) $\rightarrow$ Internet & \texttt{ping 8.8.8.8} & Funciona \\
+21 & Investigación (B2) $\rightarrow$ cómputo de HQ por el túnel & \texttt{ping 10.1.80.10} & Funciona \\
+22 & Cursos (B2) $\rightarrow$ cómputo de HQ & \texttt{ping 10.1.80.10} & Bloqueado \\
+23 & Cursos (B2) $\rightarrow$ almacenamiento de HQ & \texttt{ping 10.1.70.10} & Funciona \\
+24 & Invitado (B2) $\rightarrow$ almacenamiento de HQ & \texttt{ping 10.1.70.10} & Bloqueado \\
+25 & Invitado (B2) $\rightarrow$ Internet & \texttt{ping 8.8.8.8} & Funciona \\
+26 & Internet $\rightarrow$ web pública (HTTPS) & \texttt{web 203.0.113.34} & Funciona \\
+27 & Internet $\rightarrow$ web pública (HTTP redirige a HTTPS) & \texttt{web http://203.0.113.34} & Funciona \\
+28 & Internet $\rightarrow$ SSH por la IP pública & \texttt{ssh 203.0.113.34} & Bloqueado \\
+29 & Teletrabajador $\rightarrow$ almacenamiento por WireGuard & \texttt{ping 10.1.70.10} & Funciona \\
+30 & Teletrabajador $\rightarrow$ cómputo & \texttt{ping 10.1.80.10} & Bloqueado \\
+31 & DMZ $\rightarrow$ red interna & \texttt{ping 10.1.70.10} & Bloqueado \\
+32 & Wi-Fi de empleados (HQ) $\rightarrow$ almacenamiento & \texttt{ping -I emp 10.1.70.10} & Funciona \\
+33 & Wi-Fi de invitados (HQ) $\rightarrow$ Internet & \texttt{ping -I inv 8.8.8.8} & Funciona \\
+34 & Wi-Fi de invitados (HQ) $\rightarrow$ almacenamiento & \texttt{ping -I inv 10.1.70.10} & Bloqueado \\
+35 & Wi-Fi de empleados (B1) $\rightarrow$ almacenamiento & \texttt{ping -I emp 10.1.70.10} & Funciona \\
+36 & Wi-Fi de invitados (B1) $\rightarrow$ Internet & \texttt{ping -I inv 8.8.8.8} & Funciona \\
+37 & Wi-Fi de invitados (B1) $\rightarrow$ almacenamiento & \texttt{ping -I inv 10.1.70.10} & Bloqueado \\
+38 & Wi-Fi de empleados (B2) $\rightarrow$ almacenamiento & \texttt{ping -I emp 10.1.70.10} & Funciona \\
+39 & Wi-Fi de invitados (B2) $\rightarrow$ Internet & \texttt{ping -I inv 8.8.8.8} & Funciona \\
+40 & Wi-Fi de invitados (B2) $\rightarrow$ almacenamiento & \texttt{ping -I inv 10.1.70.10} & Bloqueado \\
+\end{longtable}
+\end{footnotesize}
+Las 40 dan el resultado previsto.

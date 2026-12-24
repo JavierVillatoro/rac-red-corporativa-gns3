@@ -1,0 +1,181 @@
+% Memoria del proyecto final de RAC. Compilar con pdfLaTeX (dos pasadas).
+\documentclass[11pt,a4paper,oneside]{report}
+
+% ---------- Idioma y codificación ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{csquotes}
+
+% ---------- Tipografía: Times Roman 11 pt, interlineado simple ----------
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}
+\singlespacing
+\usepackage{microtype}
+
+% ---------- Página ----------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% ---------- Paquetes generales ----------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\usepackage[font=small,labelfont={bf,color=ugrred},skip=4pt]{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+\usepackage{needspace}
+\usepackage{float}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings}
+\PassOptionsToPackage{obeyspaces,spaces,hyphens}{url}
+\usepackage{url}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\!}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% ---------- Colores institucionales ----------
+\definecolor{ugrred}{RGB}{200,16,46}
+\definecolor{ugrgray}{RGB}{90,90,90}
+\definecolor{ugrlight}{RGB}{248,232,235}
+\definecolor{ugrblue}{RGB}{31,78,121}
+\definecolor{ugrbluelight}{RGB}{232,240,248}
+\definecolor{grafazul}{RGB}{47,116,181}
+\definecolor{grafgris}{RGB}{125,125,125}
+
+% ---------- Datos del trabajo ----------
+\newcommand{\asignatura}{Redes de Acceso y Corporativas (RAC)}
+\newcommand{\titulo}{Diseño e implementación de una red corporativa}
+\newcommand{\subtitulo}{Tres sedes, alta disponibilidad y seguridad, simuladas en GNS3}
+\newcommand{\centro}{E.T.S. de Ingenierías Informática y de Telecomunicación}
+\hypersetup{pdftitle={\titulo},pdfauthor={F. J. Jiménez Villatoro, M. Romero Jiménez, J. Frías Ariza},pdfsubject={\asignatura}}
+
+% ---------- Títulos de capítulo y sección ----------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{ugrred}}
+  {\large\scshape Capítulo \thechapter}
+  {2pt}
+  {\LARGE\color{black}}[{\color{ugrred}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{-12pt}{14pt}
+\titleformat{\section}{\normalfont\large\bfseries\color{ugrred}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{ugrgray}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{3pt}{0.6em}
+
+% ---------- Encabezados y pies ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ugrgray}\textit{\titulo}}
+\fancyhead[R]{\small\color{ugrgray}\leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Índices ----------
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftdotsep}{2}
+\setlength{\cftbeforechapskip}{4pt}
+
+
+% ---------- Entornos auxiliares ----------
+% Recuadro de idea clave
+\newenvironment{ideaclave}[1]
+  {\par\smallskip\noindent\begin{tikzpicture}\node[draw=ugrred,fill=ugrlight,line width=0.6pt,rounded corners=2pt,inner sep=6pt,text width=\dimexpr\linewidth-14pt\relax]\bgroup\small\textbf{\color{ugrred}#1.}\ }
+  {\egroup;\end{tikzpicture}\par\smallskip}
+
+\definecolor{consfondo}{RGB}{43,43,43}
+\definecolor{constexto}{RGB}{232,200,120}
+\lstset{literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1 {ü}{{\"u}}1 {Á}{{\'A}}1 {Ó}{{\'O}}1 {¿}{{?`}}1}
+% salida de consola
+\newtcblisting{consola}[1]{listing only,colback=consfondo,colframe=consfondo,coltitle=white,colbacktitle=ugrgray,
+  title={\footnotesize\ttfamily #1},fonttitle=\bfseries,boxrule=0pt,arc=1.5pt,left=4pt,right=2pt,top=1pt,bottom=1pt,toptitle=1pt,bottomtitle=1pt,
+  before skip=5pt,after skip=5pt,listing options={basicstyle=\ttfamily\fontsize{7}{8.4}\selectfont\color{constexto},columns=fullflexible,aboveskip=0pt,belowskip=0pt,keepspaces=true,breaklines=true,upquote=true}}
+% fragmento de configuracion
+\newtcblisting{conf}[1]{listing only,colback=black!3,colframe=ugrgray!60,coltitle=black,colbacktitle=black!10,
+  title={\footnotesize\ttfamily #1},boxrule=0.4pt,arc=1.5pt,left=4pt,right=2pt,top=1pt,bottom=1pt,toptitle=1pt,bottomtitle=1pt,
+  before skip=5pt,after skip=5pt,listing options={basicstyle=\ttfamily\fontsize{7.2}{8.8}\selectfont,columns=fullflexible,aboveskip=0pt,belowskip=0pt,keepspaces=true,breaklines=true,upquote=true}}
+\newcommand{\cod}[1]{\texttt{\small #1}}
+\newcommand{\completar}[1]{\textcolor{ugrred}{\textbf{[#1]}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\newenvironment{tabla}[1][\small]{\par#1}{\par}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}
+\tikzset{
+  eq/.style={draw=ugrgray,fill=black!3,rounded corners=2pt,align=center,font=\footnotesize,inner sep=4pt,minimum height=0.75cm},
+  eqr/.style={eq,draw=ugrred,fill=ugrlight},
+  eqa/.style={eq,draw=ugrblue,fill=ugrbluelight},
+  zona/.style={draw=ugrgray,dashed,rounded corners=3pt,inner sep=6pt},
+  fl/.style={-{Stealth[length=2mm]},thick,draw=ugrgray},
+  flr/.style={fl,draw=ugrred},
+  et/.style={font=\scriptsize,align=center,inner sep=1.5pt},
+  num/.style={circle,draw=ugrred,fill=ugrred,text=white,font=\scriptsize\bfseries,inner sep=1.2pt}}
+\graphicspath{{img/}}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+
+\begin{document}
+\begin{titlepage}
+  \newgeometry{top=2.2cm,bottom=2.2cm,left=2.5cm,right=2.5cm}
+  \centering
+  \includegraphics[width=0.62\textwidth]{Universidad_Granada.png}\par
+  \vspace{0.8cm}
+  {\large\scshape \centro\par}
+  \vspace{0.25cm}
+  {\color{ugrred}\rule{0.75\textwidth}{0.8pt}\par}
+  \vspace{0.25cm}
+  {\large \asignatura\par}
+  {\normalsize\color{ugrgray} Memoria del proyecto final\par}
+  \vspace{2.2cm}
+  {\color{ugrred}\rule{\textwidth}{1.2pt}\par}
+  \vspace{0.45cm}
+  {\fontsize{26}{31}\selectfont\bfseries Diseño e implementación\\ de una red corporativa\par}
+  \vspace{0.35cm}
+  {\Large\itshape\color{ugrgray} \subtitulo\par}
+  \vspace{0.45cm}
+  {\color{ugrred}\rule{\textwidth}{1.2pt}\par}
+  \vfill
+  {\large\textbf{Autores}\par}
+  \vspace{0.15cm}
+  {\Large Francisco Javier Jiménez Villatoro\\[2pt] Manuel Romero Jiménez\\[2pt] Jose Frías Ariza\par}
+  \vspace{1.0cm}
+  {\normalsize Curso académico 2026/2027\par}
+  \vspace{0.2cm}
+  {\normalsize\color{ugrgray} Granada, enero de 2027\par}
+  \restoregeometry
+\end{titlepage}
+\pagenumbering{roman}\setcounter{page}{1}
+\input{cap/00_resumen}
+\clearpage
+\tableofcontents
+\cleardoublepage
+\pagenumbering{arabic}\setcounter{page}{1}
+\input{cap/01_objetivo}
+\input{cap/02_requisitos}
+\input{cap/03_logico}
+\input{cap/04_seguridad}
+\input{cap/05_gestion}
+\input{cap/06_automatizacion}
+\input{cap/07_fisico}
+\input{cap/08_pruebas}
+\input{cap/09_plan}
+\input{cap/10_problemas}
+\input{cap/11_conclusiones}
+\input{cap/99_bibliografia}
+\appendix
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{ugrred}}{\large\scshape Anexo \thechapter}{2pt}{\LARGE\color{black}}[{\color{ugrred}\titlerule[0.8pt]}]
+\input{cap/a_anexos}
+\end{document}

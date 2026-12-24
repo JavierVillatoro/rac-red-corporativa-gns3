@@ -1,0 +1,70 @@
+\chapter{Gestión y monitorización}\label{cap:gestion}
+
+Dos preguntas distintas necesitan dos herramientas distintas: \textbf{¿funciona la red?} y \textbf{¿la están atacando?} La primera se responde con números y la segunda con registros. Las dos acaban en Grafana, cada una en su panel. Todos estos equipos están en la VLAN de gestión, donde solo entra el administrador: quien comprometiera la web no podría borrar sus huellas.
+
+\section{Estado de la red: Prometheus y Grafana}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=1.15cm]
+  \node[eqr] (p) {\textbf{Prometheus}\\pregunta cada 15 s,\\guarda y alerta};
+  \node[eq,right=1.5cm of p] (x) {\textbf{HQ-SNMP}\\traduce};
+  \node[eqa,right=3.1cm of x] (r) {12 routers\\de las tres sedes};
+  \node[eq,below=0.8cm of p] (g) {\textbf{Grafana}\\panel de estado};
+  \draw[fl] ([yshift=4pt]p.east) -- node[et,above]{HTTP} ([yshift=4pt]x.west); \draw[fl] ([yshift=-4pt]x.west) -- ([yshift=-4pt]p.east);
+  \draw[fl] ([yshift=4pt]x.east) -- node[et,above]{SNMPv3 cifrado} ([yshift=4pt]r.west); \draw[fl] ([yshift=-4pt]r.west) -- node[et,below]{tráfico, interfaces} ([yshift=-4pt]x.east);
+  \draw[fl] (g) -- node[et,right]{consulta} (p);
+\end{tikzpicture}
+\caption{Prometheus es quien pregunta; los routers solo responden. No modifica nada en la red.}
+\end{figure}
+
+Hay dos alertas: un router que no responde durante 30~s y una interfaz que se cae. Son los fallos más traicioneros en una red duplicada, porque \textbf{los usuarios no los notan} y la red se queda sin reserva sin que nadie lo sepa.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.93\linewidth,trim=0 600 0 40,clip]{grafana_red_normal.png}
+\caption{Panel de estado con la red en orden: 12 de 12 routers, sin alertas. Las oscilaciones de las gráficas son las pruebas de fallo.}
+\end{figure}
+
+\section{Eventos de seguridad: SIEM}
+Un SIEM reúne los registros de todos los equipos, los clasifica y avisa. El nuestro es ligero y se compone de tres piezas:
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=0.95cm]
+  \node[eqa] (a) {12 routers\\y firewalls};
+  \node[eqa,below=0.45cm of a] (i) {HQ-IDS\\(Suricata)};
+  \node[eq,right=1.4cm of a,yshift=-0.6cm] (s) {\textbf{HQ-SYSLOG}\\recibe y clasifica:\\equipo y tipo};
+  \node[eq,right=of s] (l) {\textbf{HQ-LOKI}\\guarda\\30 días};
+  \node[eqr,right=of l] (g) {\textbf{Grafana}\\panel y\\alertas};
+  \draw[fl] (a.east) -- node[et,above,sloped]{syslog} (s.west); \draw[fl] (i.east) -- (s.west); \draw[fl] (s) -- (l); \draw[fl] (l) -- (g);
+\end{tikzpicture}
+\caption{Recorrido de un evento de seguridad, desde el equipo que lo ve hasta la alerta.}
+\end{figure}
+
+Cada regla de los firewalls que deniega algo lleva un prefijo (\cod{VLAN-CPU}, \cod{BORDE-IN}, \cod{FW-DMZ}...). HQ-SYSLOG lo usa para etiquetar el evento, y eso permite ver de un vistazo qué se bloquea, en qué equipo y desde qué dirección.
+
+\begin{table}[H]\centering\small
+\caption{Alertas de seguridad.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Alerta} & \textbf{Condición} & \textbf{Qué puede significar} \\
+\midrule
+Aviso del IDS & Cualquiera, en 5 min & Ataque a la web o servidor comprometido \\
+Accesos fallidos & Más de 2 en 5 min & Alguien prueba claves de un router \\
+Muchos bloqueos & Más de 60 en 1 min & Barrido de puertos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Descartamos Wazuh y Elastic: hacen más, pero necesitan varios gigabytes de memoria y Grafana ya estaba en la red.
+
+\section{Detección de intrusos: IDS}
+\textbf{Suricata} \cite{suricata} vigila la DMZ, y el lugar no es casual. El firewall está obligado a dejar pasar las visitas a la web y no distingue una normal de una inyección SQL; el IDS mira el contenido y sí la distingue. Detrás del firewall solo ve lo que ha conseguido pasar, sin el ruido de los barridos que ya se bloquean fuera.
+
+Recibe una \textbf{copia} del tráfico por un puerto espejo de SW-DMZ. No está en el camino: si falla, la web sigue funcionando. A cambio, avisa pero no corta.
+
+\begin{conf}{HQ-IDS/empresa.rules (dos de las cinco reglas)}
+alert http any any -> 10.1.90.10 any (msg:"WEB acceso a ficheros del sistema"; flow:to_server,established;
+  http.uri.raw; pcre:"/(\.\.\/|%2e%2e|etc\/passwd)/i"; sid:1000002;)
+alert ip 10.1.90.10 any -> [10.1.0.0/16,10.2.0.0/16,10.3.0.0/16,!10.1.90.0/24] any
+  (msg:"DMZ el servidor web intenta entrar en la red interna"; threshold:type limit, track by_src, count 1, seconds 30; sid:1000005;)
+\end{conf}
+
+Tiene un límite que conviene conocer: \textbf{no ve lo que viaja dentro de HTTPS}. Para eso habría que descifrar el tráfico antes, en un balanceador delante del servidor.

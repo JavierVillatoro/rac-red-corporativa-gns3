@@ -1,0 +1,7 @@
+# HQ-NAVEGADOR (Firefox, imagen gns3/webterm) - Edit config del nodo. VLAN 10, IPv4 por DHCP como un PC mas.
+# La directiva evita que Firefox se descargue actualizaciones y paginas de bienvenida al arrancar (24 MB en un enlace de 1 Mbps).
+auto eth0
+iface eth0 inet dhcp
+	hostname HQ-NAVEGADOR
+	pre-up mkdir -p /etc/firefox/policies
+	pre-up echo '{"policies":{"DisableAppUpdate":true,"DisableTelemetry":true,"DisableFirefoxStudies":true,"DisablePocket":true,"ExtensionUpdate":false,"OverrideFirstRunPage":"","OverridePostUpdatePage":"","DontCheckDefaultBrowser":true,"Homepage":{"URL":"https://10.1.90.10","StartPage":"homepage"},"Preferences":{"media.gmp-manager.updateEnabled":false,"browser.safebrowsing.downloads.enabled":false,"browser.safebrowsing.malware.enabled":false,"browser.safebrowsing.phishing.enabled":false,"extensions.systemAddon.update.enabled":false,"datareporting.policy.dataSubmissionEnabled":false,"browser.newtabpage.activity-stream.feeds.topsites":false}}}' > /etc/firefox/policies/policies.json

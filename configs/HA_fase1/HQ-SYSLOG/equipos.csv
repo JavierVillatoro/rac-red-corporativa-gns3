@@ -1,0 +1,14 @@
+10.1.254.1,equipo,HQ-BORDER1
+10.1.254.2,equipo,HQ-BORDER2
+10.1.254.3,equipo,HQ-FW1
+10.1.254.4,equipo,HQ-FW2
+10.1.254.11,equipo,HQ-CORE1
+10.1.254.12,equipo,HQ-CORE2
+10.1.254.21,equipo,HQ-DIST1
+10.1.254.22,equipo,HQ-DIST2
+10.2.254.1,equipo,B1-R1
+10.2.254.2,equipo,B1-R2
+10.3.254.1,equipo,B2-R1
+10.3.254.2,equipo,B2-R2
+10.1.99.15,equipo,HQ-IDS
+otro,equipo,desconocido

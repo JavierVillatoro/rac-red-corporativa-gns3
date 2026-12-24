@@ -15,3 +15,5 @@
 /ipv6 route add dst-address=2001:db8:ffff:2::/64 gateway=2001:db8:ffff:6::2
 /ipv6 route add dst-address=2001:db8:ffff:4::/64 gateway=2001:db8:ffff:6::2
 /ipv6 route add dst-address=2001:db8:ffff:5::/64 gateway=2001:db8:ffff:6::2
+# Sin descubrimiento de vecinos (MNDP/LLDP): no se anuncia el equipo hacia Internet ni se llena el registro.
+/ip neighbor discovery-settings set discover-interface-list=none

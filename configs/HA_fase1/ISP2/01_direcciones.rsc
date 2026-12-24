@@ -10,3 +10,5 @@
 /ipv6 address add address=2001:db8:ffff:6::2/64 interface=ether1 advertise=no comment="peering ISP1-ISP2"
 /ip route add dst-address=0.0.0.0/0 gateway=203.0.113.29
 /ipv6 route add dst-address=::/0 gateway=2001:db8:ffff:6::1
+# Sin descubrimiento de vecinos (MNDP/LLDP): no se anuncia el equipo hacia Internet ni se llena el registro.
+/ip neighbor discovery-settings set discover-interface-list=none

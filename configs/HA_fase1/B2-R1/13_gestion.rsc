@@ -5,7 +5,7 @@
 /snmp community add name=monitor security=private addresses=10.1.99.0/24 read-access=yes write-access=no
 /snmp community set [find name=monitor] authentication-protocol=SHA1 authentication-password="${SNMP_AUTH}"
 /snmp community set [find name=monitor] encryption-protocol=AES encryption-password="${SNMP_PRIV}"
-/snmp set enabled=yes contact="NOC Empresa RAC" location="B2"
+/snmp set enabled=yes contact="NOC Empresa RAC" location="B2" src-address=10.3.254.1
 /system logging action add name=sysloghq target=remote remote=10.1.99.13 remote-port=514 src-address=10.3.254.1
 /system logging add topics=firewall action=sysloghq comment="reglas con log=yes (denegaciones)"
 /system logging add topics=account action=sysloghq comment="entradas y salidas de administradores"
@@ -18,3 +18,5 @@
 /ip service disable telnet,ftp,www,api,api-ssl
 /ip service set ssh address=10.1.99.0/24
 /ip service set winbox address=10.1.99.0/24
+# Sin descubrimiento de vecinos (MNDP/LLDP): no se anuncia el equipo hacia Internet ni se llena el registro.
+/ip neighbor discovery-settings set discover-interface-list=none

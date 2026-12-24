@@ -1,0 +1,56 @@
+# HQ-GRAFANA - Fase 6 (SIEM). Alertas sobre los registros de HQ-LOKI. Se ven en Grafana > Alerting.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: seguridad
+    folder: Red corporativa
+    interval: 30s
+    rules:
+      - uid: seg-ids
+        title: Aviso del IDS en la DMZ
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {tipo: seguridad}
+        annotations: {summary: "Suricata ha detectado actividad sospechosa en la DMZ"}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: loki-rac
+            model: {refId: A, queryType: instant, expr: 'sum(count_over_time({evento="IDS"}[5m]))'}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: A, conditions: [{evaluator: {type: gt, params: [0]}}]}
+      - uid: seg-login
+        title: Varios accesos de administrador fallidos
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {tipo: seguridad}
+        annotations: {summary: "Posible intento de adivinar la clave de un router"}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: loki-rac
+            model: {refId: A, queryType: instant, expr: 'sum(count_over_time({evento="LOGIN-FALLIDO"}[5m]))'}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: A, conditions: [{evaluator: {type: gt, params: [2]}}]}
+      - uid: seg-barrido
+        title: Muchas conexiones bloqueadas
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels: {tipo: seguridad}
+        annotations: {summary: "Mas de 60 conexiones bloqueadas en un minuto: posible escaneo de puertos"}
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: loki-rac
+            model: {refId: A, queryType: instant, expr: 'sum(count_over_time({job="syslog", evento!~"OTROS|LOGIN|LOGIN-FALLIDO|RED|IDS"}[1m]))'}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: A, conditions: [{evaluator: {type: gt, params: [60]}}]}

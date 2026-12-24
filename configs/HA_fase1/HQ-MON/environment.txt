@@ -1,1 +1,1 @@
-GNS3_USER=root
+SHELL=/bin/sh

@@ -1,0 +1,6 @@
+# HQ-IDS: reglas propias para la DMZ. Suricata solo detecta: no corta trafico. En produccion se anadiria el conjunto ET Open.
+alert http any any -> 10.1.90.10 any (msg:"WEB inyeccion SQL"; flow:to_server,established; http.uri; pcre:"/(union[\s+]+select|or[\s+]+1=1|sleep\s*\()/i"; classtype:web-application-attack; sid:1000001; rev:1;)
+alert http any any -> 10.1.90.10 any (msg:"WEB acceso a ficheros del sistema"; flow:to_server,established; http.uri.raw; pcre:"/(\.\.\/|%2e%2e|etc\/passwd)/i"; classtype:web-application-attack; sid:1000002; rev:1;)
+alert http any any -> 10.1.90.10 any (msg:"WEB herramienta de escaneo"; flow:to_server,established; http.user_agent; pcre:"/(sqlmap|nikto|nmap|masscan|dirbuster)/i"; classtype:attempted-recon; sid:1000003; rev:1;)
+alert tcp any any -> 10.1.90.10 [80,443] (msg:"DMZ demasiadas conexiones por segundo"; flow:to_server; flags:S,12; threshold:type both, track by_src, count 60, seconds 10; classtype:attempted-dos; sid:1000004; rev:1;)
+alert ip 10.1.90.10 any -> [10.1.0.0/16,10.2.0.0/16,10.3.0.0/16,!10.1.90.0/24] any (msg:"DMZ el servidor web intenta entrar en la red interna"; flow:to_server; threshold:type limit, track by_src, count 1, seconds 30; classtype:trojan-activity; sid:1000005; rev:1;)

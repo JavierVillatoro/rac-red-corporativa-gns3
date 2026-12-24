@@ -1,0 +1,546 @@
+{
+ "uid": "seg-rac",
+ "title": "Red corporativa RAC - seguridad (SIEM)",
+ "tags": [
+  "rac",
+  "seguridad"
+ ],
+ "timezone": "browser",
+ "refresh": "15s",
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Conexiones bloqueadas",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "sum(count_over_time({job=\"syslog\", evento!~\"OTROS|LOGIN|LOGIN-FALLIDO|RED|IDS\"}[$__range]))",
+     "refId": "A",
+     "queryType": "instant"
+    }
+   ],
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "0"
+    },
+    "overrides": []
+   },
+   "description": "Descartadas por los firewalls, los bordes y los filtros entre VLAN en el periodo elegido"
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Avisos del IDS",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "sum(count_over_time({evento=\"IDS\"}[$__range]))",
+     "refId": "A",
+     "queryType": "instant"
+    }
+   ],
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     },
+     "noValue": "0"
+    },
+    "overrides": []
+   },
+   "description": "Suricata sobre el trafico de la DMZ"
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Accesos de administrador fallidos",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "sum(count_over_time({evento=\"LOGIN-FALLIDO\"}[$__range]))",
+     "refId": "A",
+     "queryType": "instant"
+    }
+   ],
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 1
+       },
+       {
+        "color": "red",
+        "value": 5
+       }
+      ]
+     },
+     "noValue": "0"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Accesos y salidas de administradores",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "sum(count_over_time({evento=\"LOGIN\"}[$__range]))",
+     "refId": "A",
+     "queryType": "instant"
+    }
+   ],
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "0"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Bloqueos por tipo de regla",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 14,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "sum by (evento) (count_over_time({job=\"syslog\", evento!~\"OTROS|LOGIN|LOGIN-FALLIDO|RED|IDS\"}[$__interval]))",
+     "refId": "A",
+     "queryType": "range",
+     "legendFormat": "{{evento}}"
+    }
+   ],
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "calcs": [
+      "sum"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "drawStyle": "bars",
+      "fillOpacity": 80,
+      "stacking": {
+       "mode": "normal"
+      }
+     }
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 6,
+   "type": "table",
+   "title": "Bloqueos por equipo",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 4,
+    "w": 10,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "sort_desc(sum by (equipo) (count_over_time({job=\"syslog\", evento!~\"OTROS|LOGIN|LOGIN-FALLIDO|RED|IDS\"}[$__range])))",
+     "refId": "A",
+     "queryType": "instant"
+    }
+   ],
+   "options": {
+    "showHeader": true,
+    "sortBy": [
+     {
+      "displayName": "Bloqueos",
+      "desc": true
+     }
+    ]
+   },
+   "fieldConfig": {
+    "defaults": {
+     "min": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "orange"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Bloqueos"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "gauge",
+         "mode": "basic",
+         "valueDisplayMode": "text"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true
+      },
+      "renameByName": {
+       "equipo": "Equipo",
+       "Value #A": "Bloqueos",
+       "Value": "Bloqueos"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "table",
+   "title": "Direcciones de origen con mas bloqueos",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 12,
+    "w": 10,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "topk(10, sum by (origen) (count_over_time({job=\"syslog\", evento!~\"OTROS|LOGIN|LOGIN-FALLIDO|RED|IDS\"} | regexp `(?P<origen>\\d+\\.\\d+\\.\\d+\\.\\d+)(:\\d+)?->` | origen!=\"\" [$__range])))",
+     "refId": "A",
+     "queryType": "instant"
+    }
+   ],
+   "options": {
+    "showHeader": true,
+    "sortBy": [
+     {
+      "displayName": "Bloqueos",
+      "desc": true
+     }
+    ]
+   },
+   "fieldConfig": {
+    "defaults": {
+     "min": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "red"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Bloqueos"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "gauge",
+         "mode": "basic",
+         "valueDisplayMode": "text"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true
+      },
+      "renameByName": {
+       "origen": "Direccion de origen",
+       "Value #A": "Bloqueos",
+       "Value": "Bloqueos"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "logs",
+   "title": "Avisos del IDS (Suricata)",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 12,
+    "w": 14,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "{evento=\"IDS\"}",
+     "refId": "A",
+     "queryType": "range"
+    }
+   ],
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "sortOrder": "Descending",
+    "enableLogDetails": true,
+    "dedupStrategy": "none"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   }
+  },
+  {
+   "id": 9,
+   "type": "logs",
+   "title": "Accesos de administradores",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 21,
+    "w": 10,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "{evento=~\"LOGIN|LOGIN-FALLIDO\"}",
+     "refId": "A",
+     "queryType": "range"
+    }
+   ],
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "sortOrder": "Descending",
+    "enableLogDetails": true,
+    "dedupStrategy": "none"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   }
+  },
+  {
+   "id": 10,
+   "type": "logs",
+   "title": "Ultimos bloqueos",
+   "datasource": {
+    "type": "loki",
+    "uid": "loki-rac"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 21,
+    "w": 14,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "loki",
+      "uid": "loki-rac"
+     },
+     "expr": "{job=\"syslog\", evento!~\"OTROS|LOGIN|LOGIN-FALLIDO|RED|IDS\"}",
+     "refId": "A",
+     "queryType": "range"
+    }
+   ],
+   "options": {
+    "showTime": true,
+    "wrapLogMessage": true,
+    "sortOrder": "Descending",
+    "enableLogDetails": true,
+    "dedupStrategy": "none"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   }
+  }
+ ]
+}

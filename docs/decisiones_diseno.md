@@ -192,10 +192,120 @@ B2-R1 y B2-R2 hacen a la vez de borde (R1 por ISP1, R2 por ISP2) y de distribuci
 - *Estado:* apareció tras aplicar la configuración y de nuevo en un arranque (Stop/Start). Después de reiniciar el filtrado no se ha repetido, ni con `/system reboot` ni con Stop/Start. **La causa no está identificada**, así que puede volver a aparecer.
 - *Comprobación rápida al abrir el proyecto:* en B2-R1, `/ping 10.3.255.2 count=3`. Si no responde, aplicar la solución. Vale también para B1, que tendrá el mismo esquema.
 
+## Sede B1 (IPv4 + IPv6)
+
+Mismo esquema que B2 (dos routers que hacen de borde y de distribución, RSTP, VRRP, enlace entre ellos por la VLAN 255), con los cinco departamentos y doble pila.
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| DHCP en los propios routers, con rangos repartidos | La sede sigue dando direcciones aunque caigan los túneles. Cierra la duda que quedaba abierta | *Relay* hacia HQ-DHCP1/2 (sin túnel, la sede se queda sin DHCP) |
+| R1 maestro VRRP en las VLAN 10, 20 y 30; R2 en la 40, 50, 60 y 99 | Reparte la carga entre los dos routers y entre los dos ISP | Un solo maestro |
+| IPv6 como en HQ: usuarios GUA + ULA, invitados solo GUA, gestión solo ULA; RA de los dos routers | Mismo criterio en las dos sedes con IPv6 | — |
+
+**Ficheros:** `SW-B1-ACC1/` y `SW-B1-ACC2/` (`b1_04_vlan_rstp.sh`), `B1-R1/` y `B1-R2/` (`b1_04`, `b1_05`) y `B1-PCs/b1_06_interfaces`.
+
+## Fase 4: perímetro y seguridad
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| Cada sede sale a Internet por sus propios ISP, con PAT en el router de borde | El tráfico a Internet de una sucursal no gasta el túnel ni depende de HQ | Sacar todo por HQ (más control, pero HQ sería un punto único de fallo) |
+| Ruta por defecto con `check-gateway=ping`; en HQ se anuncia por OSPF solo si está activa (`originate-default=if-installed`) | Si un ISP no responde, su ruta se retira y el tráfico va por el otro borde | Ruta estática sin comprobar (seguiría enviando a un ISP caído) |
+| **Firewalls activo/pasivo**: los enlaces de HQ-FW2 tienen coste OSPF 100 | Un firewall con estado tiene que ver la ida y la vuelta de cada conexión. Con reparto de carga (ECMP) la vuelta podía ir por el otro y se descartaba | Activo/activo (exige sincronizar todas las conexiones y, aun así, caminos simétricos) |
+| DMZ propia (VLAN 90) colgada de los dos firewalls, con VRRP en IPv4 y en IPv6 | Si atacan la web, el servidor no está en la red interna y la DMZ no puede iniciar conexiones hacia dentro | Servidor web en la VLAN de servidores |
+| Web publicada con NAT estático `203.0.113.34`, solo puertos 80 y 443; el 80 redirige a HTTPS | Se expone lo mínimo. La dirección pertenece a un bloque de la empresa, así que se alcanza por los dos ISP | Publicar la dirección de un borde (se pierde al caer ese ISP) |
+| La web entrante se marca y se le hace también NAT de origen en el borde | La respuesta vuelve por el mismo borde por el que entró | Dejar que OSPF elija la vuelta (puede salir por el otro borde y perderse la traducción) |
+| Los filtros entre VLAN se aplican en los DIST | El tráfico entre departamentos se enruta ahí y no pasa por los firewalls | Llevar todo el tráfico interno a los firewalls (más saltos y más carga) |
+| Reglas por destino y sin depender del estado en los DIST | Con VRRP repartido, la ida y la vuelta pueden pasar por DIST distintos | Filtro con estado en los DIST |
+| Confianza cero: lo que no se permite se deniega y se registra (`log=yes`) | Deja constancia de cada intento en el syslog central | Permitir por defecto |
+| SSH y Winbox de los DIST cerrados en el firewall a todo lo que no sea gestión (24/12) | `/ip service address` rechaza la sesión, pero acepta antes la conexión TCP: el puerto se veía abierto desde los departamentos | Solo `/ip service` |
+
+**Ficheros:** `11_perimetro.rsc` (bordes y sucursales), `11_firewall.rsc` (HQ-FW1/2), `11_acl_vlan.rsc` (HQ-DIST1/2), `11_rutas.rsc` (ISP) y `HQ-SRV-WEB/`.
+
+**Incidencias:**
+- *VRRP en la DMZ:* sobre la interfaz física del CHR la MAC virtual no recibía tráfico y el servidor web no encontraba su pasarela. Con VRRP sobre un *bridge* (`br-dmz`), como en los DIST, funciona.
+- *IPv6 en la DMZ:* con RA de los dos firewalls, la respuesta podía salir por el que no había visto la conexión. Se usa VRRP también en IPv6, con la pasarela fija `::1`.
+
+## Fase 5: túneles y teletrabajo
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| **WireGuard** entre sedes | Cifrado moderno con muy poca configuración (un par de claves por extremo) e integrado en RouterOS 7 | IPsec/IKEv2 (más parámetros que pueden no coincidir); GRE (no cifra) |
+| Un túnel por sucursal **y por ISP** (R1 con HQ-BORDER1, R2 con HQ-BORDER2) | Si cae un ISP, un borde o un router de sucursal, queda el otro túnel | Un solo túnel por sucursal |
+| OSPF sobre los túneles | Elige el túnel vivo sin intervención y anuncia solo las redes que hacen falta | Rutas estáticas |
+| La VLAN 60 de las sucursales no se anuncia a HQ | Los invitados solo salen a Internet | Anunciarla y filtrar después |
+| Ruta fija hacia el extremo del túnel por su ISP | Evita que el propio túnel se encamine por dentro del túnel | — |
+| Las claves privadas se generan en cada equipo y no salen de él; `wg_pares.py` solo intercambia las públicas | Ninguna clave privada pasa por el repositorio | Generarlas fuera y copiarlas |
+| Teletrabajador con WireGuard contra HQ-BORDER2, limitado a almacenamiento y web | Accede a lo que necesita y a nada más | Darle acceso como si estuviera en la oficina |
+
+**Ficheros:** `12_tuneles.rsc`, `wg_pares.py` y `TELETRAB/09_interfaces`.
+
+**Limitación:** el teletrabajador solo tiene un extremo, HQ-BORDER2. Si cae, hay que cambiar el *endpoint* a mano. Con un segundo túnel hacia HQ-BORDER1 se evitaría.
+
+**Incidencia (24/12):** tras reiniciar, el teletrabajador no tenía túnel. La imagen lo arranca como servicio de OpenRC, que dentro de GNS3 no llega a ejecutarse. Ahora se levanta desde `/etc/network/interfaces` (`post-up`).
+
+## Fase 6: gestión y observabilidad
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| **SNMPv3** con autenticación (SHA1) y cifrado (AES), solo lectura y solo desde la VLAN 99 | Las versiones 1 y 2c envían la comunidad en claro | SNMPv2c |
+| **Prometheus + Grafana** con un exportador SNMP | Guarda el histórico, evalúa alertas y Grafana lo enseña en un panel. Todo libre | Zabbix (más pesado: servidor, agente y base de datos) |
+| Alertas: router sin respuesta (30 s) e interfaz que se cae | Son los dos fallos que comprometen la redundancia sin que un usuario lo note | — |
+| **Syslog central** (syslog-ng) con lo denegado por los firewalls, accesos y errores | Los registros sobreviven aunque se pierda el equipo y se consultan en un solo sitio | Registro local de cada router |
+| **RADIUS** (FreeRADIUS) para los administradores, con `admin` local de respaldo | Altas y bajas en un solo sitio. Si RADIUS no responde se puede entrar igual | Usuarios locales en los 12 routers |
+| SNMP responde con la loopback (`src-address`) | HQ-DIST1 respondía con la dirección de su interfaz en la VLAN 99 y el exportador descartaba la respuesta | — |
+| Regla «gestión → routers» en los firewalls | A HQ-FW2, que es el pasivo, se llega atravesando HQ-FW1, y la política lo denegaba | — |
+| Sin descubrimiento de vecinos (MNDP/LLDP) en los routers de borde y sucursales | No se anuncia el modelo ni la versión hacia Internet, y el syslog deja de llenarse de esos paquetes | Valor de fábrica |
+| La clave de Grafana se lee de un fichero del nodo | En la variable de entorno quedaba escrita en el `.gns3`, que se sube al repositorio | Variable de entorno |
+
+**Ficheros:** `13_gestion.rsc`, `subir_servicios.py` y las carpetas `HQ-MON/`, `HQ-GRAFANA/`, `HQ-SNMP/`, `HQ-SYSLOG/` y `HQ-RADIUS/`.
+
+**Incidencia: Prometheus y Grafana no arrancaban.** La consola decía `This account is not available`. GNS3 termina el arranque con `su` al usuario de la imagen (`nobody`, `grafana`), que no tiene *shell*. Definir `GNS3_USER=root` no servía, porque GNS3 descarta las variables que empiezan por `GNS3_`. Solución: `SHELL=/bin/sh` en el *environment*. A la imagen de Prometheus le faltaba además `/var/run`, que se añadió como volumen.
+
+**Pruebas (24/12/2026):**
+- Prometheus: los 12 routers responden (`up`), las dos reglas de alerta están cargadas y Grafana consulta la fuente de datos sin errores.
+- RADIUS: `netadmin` entra en HQ-CORE1 y en B2-R1 (este por el túnel); `/user active print` lo muestra con la marca `R`.
+- Syslog: llegan mensajes de routers de HQ, B1 y B2.
+
+## Fase 6b: detección de eventos de seguridad y Wi-Fi de empleados
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| **SIEM ligero**: syslog-ng clasifica cada registro (equipo y tipo de evento) y lo envía a Loki; Grafana lo muestra y avisa | El enunciado pide detectar eventos de seguridad en toda la red. Un fichero de texto no se mira. Reutiliza el Grafana que ya había | Wazuh o Elastic (varios GB de RAM); dejar solo el syslog |
+| Tres alertas: aviso del IDS, más de 2 accesos fallidos en 5 min y más de 60 bloqueos en 1 min | Cubren ataque a la web, robo de claves y barrido de puertos | — |
+| **IDS Suricata en la DMZ**, con una copia del tráfico (puerto espejo de SW-DMZ) | La web es lo único expuesto a Internet. Fuera del camino: si falla, no corta el servicio | IPS en línea (un punto de fallo más); OPNsense en lugar de los CHR |
+| Reglas propias (inyección SQL, lectura de ficheros, escáneres, exceso de conexiones, servidor web entrando en la red interna) | Pocas y explicables. En producción se añadiría el conjunto ET Open | Solo ET Open (miles de reglas y falsos positivos) |
+| AP con dos redes: empleados (VLAN 50 en HQ, 10 en B1, 40 en B2) e invitados (VLAN 60) | El enunciado pide conexiones adicionales de trabajadores y de invitados. En un AP real, WPA2/3-Enterprise contra RADIUS daría a cada empleado su VLAN | Solo invitados, como al principio |
+
+**Límites:** el IDS no ve dentro de HTTPS; la radio no se simula.
+
+**Pruebas (24/12/2026), `test_seguridad.py`:** cuatro ataques a la web o desde ella dan cuatro avisos del IDS; el barrido de 10 puertos al borde, 10 bloqueos; también llegan los intentos del invitado, del comercial y del servidor web. Las alertas del IDS y de accesos fallidos se activaron solas. Wi-Fi: 9 de 9 pruebas.
+
+## Fase 7: recuperación ante fallos
+
+| Decisión | Motivo | Alternativas descartadas |
+|---|---|---|
+| **BFD** en todos los vecinos OSPF, también en los túneles (300 ms × 4) | Un equipo que se apaga no siempre tira el enlace del vecino: sin BFD hay que esperar los 40 s de OSPF | Bajar los temporizadores de OSPF (más carga y mínimo de unos segundos); BFD más rápido (en máquinas virtuales daría falsas caídas) |
+| Tarea `vigila-bridge` en los routers con VLAN | Repara sola el fallo de arranque del *bridge* (abajo) | Repararlo a mano |
+
+**Cómo se mide (`test_fallos.py`):** 5 pings por segundo desde varios equipos; se apaga un router de golpe por la API de GNS3 y se cuenta el mayor hueco. Es el caso peor, porque los vecinos no ven caer el enlace. Resultados completos en `docs/resultados/`.
+
+| Equipo | Peor corte sin BFD | Con BFD | Qué manda en el tiempo que queda |
+|---|---|---|---|
+| HQ-FW1 | 39,0 s | 1,6 s | BFD (1,2 s) y el recálculo de OSPF. Web: 3,8 s, por VRRP en la DMZ |
+| HQ-BORDER1 | 34,6 s | 1,6 s | BFD |
+| HQ-DIST1 | 29,4 s | 4,0 s (IPv6: 6,4 s) | VRRP y RSTP. En IPv6, el equipo tiene que descartar la pasarela caída |
+| B1-R1 | 31,0 s | 5,0 s | VRRP y RSTP |
+
+HQ-CORE1 (2,6 s) y B2-R1 (4,0 s) solo se midieron con BFD. El reparto de la última columna es una interpretación: no se ha medido por protocolo.
+
+**Incidencia: la sucursal se quedaba aislada al volver su router.** Es la misma que apareció en B2 el 17/12. Se reprodujo en B1 en una prueba de fallo.
+- *Diagnóstico:* las tramas de VLAN llegaban a `ether2` (`/tool sniffer`), pero el contador de recepción del *bridge* seguía a cero y lo que enviaba no salía por los puertos. RSTP decía `forwarding` y los dos routers se creían maestros VRRP.
+- *Causa:* sin confirmar. Es intermitente: 0 de 8 arranques al intentar repetirlo. Apunta a RouterOS al arrancar o a su combinación con las tarjetas virtuales de QEMU.
+- *Solución:* cada 10 s se mira si el *bridge* ha recibido algo; si no, se reinicia el filtrado de VLAN y se avisa al syslog. Provocado a mano, se recupera perdiendo un ping.
+
 ## Pruebas generales y pendientes
 
 - **Persistencia comprobada (17/11/2026):** tras cerrar y reabrir GNS3, HQ-DIST1 conservaba sus direcciones y sus 6 vecinos OSPF. La configuración se guarda en el disco de cada nodo.
-- **Pendiente:** HQ-MON (Prometheus) no arranca (en rojo) y provoca un aviso de uBridge al iniciar el proyecto. Se revisará en la fase 6 (falta `prometheus.yml` o la imagen Docker).
 - **Pendiente (seguridad):** los puertos libres de los OVS (sin `tag` ni `trunks`) aceptan todas las VLAN. Aquí no tienen cable; en una red real se desactivarían.
 - Añadido `*.gns3.backup` al `.gitignore` (copia que crea GNS3 al guardar).
 - **Prueba de fallo completa (08/12/2026):** HQ-DIST1 parado en GNS3 (Stop) con tres pings continuos (uno por segundo) a las loopbacks de HQ-BORDER1:
@@ -210,9 +320,7 @@ B2-R1 y B2-R2 hacen a la vez de borde (R1 por ISP1, R2 por ISP2) y de distribuci
   - HQ-PC-CUR pierde 5 s aunque su pasarela no cae: RSTP tenía bloqueado el enlace directo SW-HQ-ACC2 → DIST2 (`alternate`), así que su tráfico iba por ACC2 → DIST1 → DIST2. Los ~5 s son lo que tarda RSTP en desbloquearlo (3 BPDUs perdidos de 2 s). Ese coste lo pagan todas las VLAN.
   - VLAN 10: a los ~5 s de RSTP se suman los ~3 s de VRRP; el resto hasta 16 s no se ha medido por protocolo (no se guardaron los registros). No se llegó a los 40 s del *dead-interval* de OSPF: probablemente el reparto ECMP devolvía este ping por DIST2, pero otras conexiones sí podrían esperar 40 s.
   - IPv6: sin VRRP, el equipo tiene que detectar que DIST1 no responde (NUD) antes de usar DIST2; por eso tarda algo más. El corte posterior de 2 s coincide aproximadamente con la caducidad del RA de DIST1 (30 s); es una hipótesis.
+  - *(Repetida el 24/12 con BFD: ver Fase 7.)*
   - **Conclusión:** la alta disponibilidad funciona, pero 16–18 s es mejorable. Pendiente: activar BFD (`03_bfd_opcional.rsc`) y repetir la prueba; si el corte baja, el tiempo era de OSPF, y si no, de RSTP. No se midió la vuelta de DIST1 (*preemption*).
 - **Pendiente:** las concesiones de dnsmasq se guardan dentro del contenedor y se pierden al reiniciarlo. No es grave (los equipos renuevan y dnsmasq comprueba con ping que una IP está libre antes de darla), pero queda anotado.
-- **Pendiente (B1):** decidir si usa DHCP local, como B2, o *relay* hacia HQ-DHCP1/2. Con *relay*, si cae el túnel la sucursal se queda sin DHCP.
-- **Pendiente (B2):** salida a Internet (NAT, con paso al otro ISP si falla uno), túneles con HQ y aislamiento de invitados: hoy la VLAN 60 alcanza las demás, igual que en HQ. B2-AP-WIFI sin configurar.
-- **Pendiente (fase 4):** salida a Internet (NAT en los bordes y ruta por defecto por OSPF) y firewall: hoy HQ-PC-GUEST alcanza los equipos internos porque los DIST enrutan entre todas las VLAN.
-- **Pendiente (fase 4):** Alpine (busybox) no procesa la opción RDNSS del RA; el DNS les llega por DHCPv4. Valorar si hace falta.
+- **Limitación:** Alpine (busybox) no procesa la opción RDNSS del RA; el DNS les llega por DHCPv4. Valorar si hace falta.

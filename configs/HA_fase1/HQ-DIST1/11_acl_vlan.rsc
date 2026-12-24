@@ -88,3 +88,6 @@
 /ipv6 firewall filter add chain=forward dst-address=fdce:f6ae:a8d8:1099::/64 action=drop log=yes log-prefix="VLAN6-MGMT"
 /ipv6 firewall filter add chain=forward dst-address=fdce:f6ae:a8d8:1070::/64 src-address-list=almacen-ok action=accept comment="almacenamiento"
 /ipv6 firewall filter add chain=forward dst-address=fdce:f6ae:a8d8:1070::/64 action=drop log=yes log-prefix="VLAN6-STO"
+# Administracion del propio DIST (SSH, Winbox): solo desde la VLAN 99 y los routers.
+/ip firewall filter add chain=input protocol=tcp dst-port=22,8291 src-address-list=!gestion-ok action=drop log=yes log-prefix="VLAN-ADM" comment="administrar el router: solo gestion"
+/ipv6 firewall filter add chain=input protocol=tcp dst-port=22,8291 src-address-list=!gestion-ok action=drop log=yes log-prefix="VLAN6-ADM" comment="administrar el router: solo gestion"

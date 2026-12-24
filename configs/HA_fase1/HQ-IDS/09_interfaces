@@ -1,0 +1,10 @@
+# HQ-IDS - Fase 6 (IDS). Edit config del nodo (/etc/network/interfaces).
+# eth0: solo escucha la copia del trafico de la DMZ (puerto espejo de SW-DMZ), sin direccion IP. eth1: VLAN 99, para avisar al syslog.
+auto eth0
+iface eth0 inet manual
+	up ip link set eth0 up promisc on
+auto eth1
+iface eth1 inet static
+	address 10.1.99.15
+	netmask 255.255.255.0
+	gateway 10.1.99.1

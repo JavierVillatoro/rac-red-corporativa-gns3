@@ -146,7 +146,7 @@
       "type": "prometheus",
       "uid": "prometheus-rac"
      },
-     "expr": "count(ifOperStatus{job=\"routers\"} == 2 and ifAdminStatus{job=\"routers\"} == 1 and min_over_time(ifOperStatus{job=\"routers\"}[1h]) == 1) or vector(0)",
+     "expr": "count(ifOperStatus{job=\"routers\", ifName!~\"vrrp.*\"} == 2 and ifAdminStatus{job=\"routers\"} == 1 and min_over_time(ifOperStatus{job=\"routers\", ifName!~\"vrrp.*\"}[1h]) == 1) or vector(0)",
      "legendFormat": "",
      "refId": "A"
     }
@@ -416,7 +416,7 @@
       "type": "prometheus",
       "uid": "prometheus-rac"
      },
-     "expr": "ifOperStatus{job=\"routers\"} == 2 and ifAdminStatus{job=\"routers\"} == 1 and min_over_time(ifOperStatus{job=\"routers\"}[1h]) == 1",
+     "expr": "ifOperStatus{job=\"routers\", ifName!~\"vrrp.*\"} == 2 and ifAdminStatus{job=\"routers\"} == 1 and min_over_time(ifOperStatus{job=\"routers\", ifName!~\"vrrp.*\"}[1h]) == 1",
      "legendFormat": "",
      "refId": "A",
      "format": "table",

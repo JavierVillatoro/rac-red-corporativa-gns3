@@ -1,0 +1,8 @@
+# HQ-GRAFANA - Fase 6 (SIEM). Origen de datos: los registros guardados en HQ-LOKI.
+apiVersion: 1
+datasources:
+  - name: Loki
+    uid: loki-rac
+    type: loki
+    access: proxy
+    url: http://10.1.99.14:3100

@@ -37,7 +37,8 @@ def secretos():
 def render(path):
     t = open(os.path.join(HERE, path), encoding="utf-8").read()
     sec = secretos()
-    for k in re.findall(r"\$\{(\w+)\}", t):
+    claves = re.findall(r"(?m)^(\w+)=", open(os.path.join(HERE, "env.ejemplo"), encoding="utf-8").read())
+    for k in set(re.findall(r"\$\{(\w+)\}", t)) & set(claves):      # las demas ${...} son de syslog-ng, no claves
         if k not in sec:
             raise SystemExit("Falta la variable %s en .env" % k)
         t = t.replace("${%s}" % k, sec[k])
@@ -74,8 +75,10 @@ class GNS3:
         return [n for n in self.req("GET", "/projects/%s/nodes" % self.pid) if n["name"] == name][0]
 
 
-# GNS3_USER=root (en environment): el arranque de GNS3 acaba con "su $GNS3_USER" y los usuarios de las imagenes de
-# Prometheus y Grafana (nobody, grafana) no tienen shell, asi que el servicio no llegaba a arrancar.
+# SHELL=/bin/sh (en environment): el arranque de GNS3 acaba con "su -p <usuario de la imagen>" y los usuarios de
+# Prometheus y Grafana (nobody, grafana) no tienen shell ("This account is not available"). Con -p, su usa $SHELL.
+# (Poner GNS3_USER=root no sirve: GNS3 descarta las variables que empiezan por GNS3_.)
+# La clave de Grafana va en un fichero del nodo (/data/admin_pass) y no en environment, que se guarda en el .gns3.
 # HQ-MON necesita ademas /var/run como volumen: su imagen no lo trae y GNS3 no podia configurar la red (ifup).
 # nodo -> (propiedades, ficheros {ruta en el contenedor: plantilla del repositorio}, tipo de consola, puerto http)
 SERVICIOS = {
@@ -84,12 +87,21 @@ SERVICIOS = {
     "HQ-MON": ({"extra_volumes": ["/data", "/var/run"], "start_command": "HQ-MON/start_command.txt", "environment": "HQ-MON/environment.txt"},
                {"data/prometheus.yml": "HQ-MON/prometheus.yml", "data/alertas.yml": "HQ-MON/alertas.yml"}, "http", 9090),
     "HQ-GRAFANA": ({"extra_volumes": ["/data"], "environment": "HQ-GRAFANA/environment.txt"},
-                   {"data/provisioning/datasources/prometheus.yml": "HQ-GRAFANA/provisioning/datasources/prometheus.yml",
+                   {"data/admin_pass": "HQ-GRAFANA/admin_pass",
+                    "data/provisioning/datasources/prometheus.yml": "HQ-GRAFANA/provisioning/datasources/prometheus.yml",
+                    "data/provisioning/datasources/loki.yml": "HQ-GRAFANA/provisioning/datasources/loki.yml",
+                    "data/provisioning/alerting/seguridad.yml": "HQ-GRAFANA/provisioning/alerting/seguridad.yml",
+                    "data/dashboards/seguridad.json": "HQ-GRAFANA/dashboards/seguridad.json",
                     "data/provisioning/dashboards/rac.yml": "HQ-GRAFANA/provisioning/dashboards/rac.yml",
                     "data/dashboards/red_rac.json": "HQ-GRAFANA/dashboards/red_rac.json"}, "http", 3000),
     "HQ-RADIUS": ({"extra_volumes": ["/data"], "start_command": "HQ-RADIUS/start_command.txt"},
                   {"data/clients.conf": "HQ-RADIUS/clients.conf", "data/authorize": "HQ-RADIUS/authorize"}, "telnet", None),
-    "HQ-SYSLOG": ({"extra_volumes": ["/var/log"]}, {}, "telnet", None),
+    "HQ-LOKI": ({"extra_volumes": ["/data", "/loki"], "start_command": "HQ-LOKI/start_command.txt", "environment": "HQ-LOKI/environment.txt"},
+                {"data/loki.yaml": "HQ-LOKI/loki.yaml"}, "telnet", None),
+    "HQ-SYSLOG": ({"extra_volumes": ["/var/log", "/data"], "start_command": "HQ-SYSLOG/start_command.txt"},
+                  {"data/syslog-ng.conf": "HQ-SYSLOG/syslog-ng.conf", "data/equipos.csv": "HQ-SYSLOG/equipos.csv"}, "telnet", None),
+    "HQ-IDS": ({"extra_volumes": ["/data"], "start_command": "HQ-IDS/start_command.txt"},
+               {"data/arranca.sh": "HQ-IDS/arranca.sh", "data/empresa.rules": "HQ-IDS/empresa.rules"}, "telnet", None),
 }
 
 
@@ -107,6 +119,9 @@ def main():
             p["console_http_port"] = hport
             p["console_http_path"] = "/"
         body = {"properties": p, "console_type": ctype}
+        # GNS3 solo recrea el contenedor si cambia alguna propiedad. Se fuerza, para que tome siempre la configuracion y la clave de .env.
+        g.req("PUT", "/projects/%s/nodes/%s" % (g.pid, nid), {"properties": {"environment": "RECREAR=1"}})
+        body["properties"].setdefault("environment", "")
         g.req("PUT", "/projects/%s/nodes/%s" % (g.pid, nid), body)
         files = dict(files)
         files["etc/network/interfaces"] = "%s/09_interfaces" % name

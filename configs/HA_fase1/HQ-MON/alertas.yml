@@ -9,8 +9,9 @@ groups:
         annotations:
           summary: "{{ $labels.router }} ({{ $labels.sede }}) no responde a SNMP"
       - alert: InterfazCaida
-        # caida ahora, administrativamente activa y que estuvo activa en la ultima hora (asi no avisa de puertos sin cable)
-        expr: ifOperStatus{job="routers"} == 2 and ifAdminStatus{job="routers"} == 1 and min_over_time(ifOperStatus{job="routers"}[1h]) == 1
+        # caida ahora, administrativamente activa y que estuvo activa en la ultima hora (asi no avisa de puertos
+        # sin cable). Sin las VRRP: en el router de respaldo figuran como caidas y es lo normal
+        expr: ifOperStatus{job="routers", ifName!~"vrrp.*"} == 2 and ifAdminStatus{job="routers"} == 1 and min_over_time(ifOperStatus{job="routers", ifName!~"vrrp.*"}[1h]) == 1
         for: 20s
         labels: {severity: aviso}
         annotations:

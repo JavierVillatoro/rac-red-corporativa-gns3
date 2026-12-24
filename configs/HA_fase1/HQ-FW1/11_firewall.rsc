@@ -58,6 +58,7 @@
 /ip firewall filter add chain=forward src-address-list=teletrabajo dst-address=10.1.70.0/24 action=accept comment="teletrabajo -> almacenamiento"
 /ip firewall filter add chain=forward src-address-list=infra dst-address=10.1.99.0/24 protocol=udp dst-port=514,1812,1813 action=accept comment="routers -> syslog y RADIUS"
 /ip firewall filter add chain=forward src-address=10.1.99.0/24 dst-address-list=dmz action=accept comment="gestion -> DMZ"
+/ip firewall filter add chain=forward src-address=10.1.99.0/24 dst-address-list=infra action=accept comment="gestion -> routers (al firewall pasivo se llega por el activo)"
 /ip firewall filter add chain=forward action=drop log=yes log-prefix="FW-DROP" comment="todo lo demas: denegado y registrado"
 /ip firewall filter add chain=input connection-state=established,related,untracked action=accept comment="router: conexiones ya abiertas"
 /ip firewall filter add chain=input connection-state=invalid action=drop

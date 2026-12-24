@@ -1,0 +1,11 @@
+# B2-AP-WIFI - punto de acceso con dos redes. Edit config del nodo (/etc/network/interfaces).
+# emp = Wi-Fi de empleados (VLAN 40, Cursos): en un AP real, WPA2/3-Enterprise contra RADIUS asigna la VLAN de cada empleado.
+# inv = Wi-Fi de invitados (VLAN 60): solo Internet. GNS3 no simula la radio: el nodo hace de cliente en las dos redes.
+auto eth0
+iface eth0 inet manual
+	up chmod +x /data/dhcp.sh
+	up ip link set eth0 up
+	up ip link add link eth0 name emp type vlan id 40 && ip link set emp up
+	up ip link add link eth0 name inv type vlan id 60 && ip link set inv up
+	up udhcpc -i emp -b -s /data/dhcp.sh -x hostname:B2-WIFI-EMP
+	up udhcpc -i inv -b -s /data/dhcp.sh -x hostname:B2-WIFI-INV

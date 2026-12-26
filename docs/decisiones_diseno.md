@@ -304,6 +304,11 @@ HQ-CORE1 (2,6 s) y B2-R1 (4,0 s) solo se midieron con BFD. El reparto de la últ
 - *Primera solución (insuficiente):* mirar cada 10 s si el *bridge* había recibido algo. El 24/12, en la copia importada, fallaron solo los puertos de HQ-DIST1 hacia los conmutadores; el enlace DIST1-DIST2 funcionaba y la tarea no lo vio (17/40 pruebas).
 - *Solución actual:* cada 10 s se miden las tramas que salen por cada puerto en 5 s. Averiado: 2-5 en 4 s; sano: 13 o más en 3 s. Con menos de 12 en 5 s se reinicia el filtrado de VLAN y se avisa al syslog. Reiniciarlo a mano recuperó los puertos. La tarea nueva actuó al arrancar B1-R1 y B1-R2; no se sabe si era el fallo o un aviso de más. No detecta el retraso del enlace DIST1-DIST2 (pendiente, ver README).
 
+**Seguimiento del retraso DIST1-DIST2 (26/12, equipo de Manu).** `medir_dist.py` para y arranca toda la red y mide el enlace en cada arranque.
+- *Resultado:* 0 de 5 arranques con el fallo. La red quedó estable entre 161 y 189 s después de arrancar: 6/6 vecinos OSPF, 6/6 sesiones BFD, sin pérdidas y con medias de 1-18 ms (1-3 ms en reposo). `vigila-bridge` no actuó.
+- *Observación:* con la CPU del GNS3 VM al 100 % (primeros 2,5 minutos) hay pérdidas y retardos altos, que desaparecen al bajar la carga. Es una coincidencia medida, no una causa demostrada del fallo del 24/12.
+- *Límites:* cinco arranques no descartan un fallo intermitente, y el del 24/12 salió en otro equipo y en una copia importada. En esta tanda, un retraso de más de 100 ms se contaba como pérdida (corregido después en el script).
+
 **Incidencia: MAC repetida.** En el mismo arranque, HQ-PC-SOP y HQ-AP-WIFI tenían la misma MAC y la misma IP (25-60 % de pérdidas); la MAC saltaba de puerto en `ovs-appctl fdb/show br0` de SW-HQ-ACC2. GNS3 no aplicó la del proyecto; causa sin confirmar. *Solución:* `fijar_mac.py` la fija en el `/etc/network/interfaces` de los 34 contenedores.
 
 ## Fase 7b: calidad de servicio
